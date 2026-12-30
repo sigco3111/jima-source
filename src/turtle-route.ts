@@ -340,13 +340,13 @@ export function turtlePilot(blocked:Sounding){
     get speed(){return speed},get angle(){return angle},get turn(){return turn},
     get seat(){return stage==='docked'?0:stage==='boarding'?smooth(0,glide,elapsed):stage==='landing'?smooth(glide,0,elapsed):1},
     get instruction(){
-      if(stage==='boarding')return 'Step aboard'
-      if(stage==='launch')return 'Leaving the wharf'
-      if(stage==='return')return plotting?'Finding a clear channel':'Resume sailing'
-      if(stage==='mooring'||stage==='landing')return 'Coming alongside'
-      if(noChannel)return 'No clear channel · Take the helm'
-      if(shoal>0)return 'Shallow water · Turn back'
-      if(stage==='sailing')return 'Return to the wharf'
+      if(stage==='boarding')return '배에 오르기'
+      if(stage==='launch')return '부두를 떠나는 중'
+      if(stage==='return')return plotting?'뱃길 찾는 중':'항해 계속하기'
+      if(stage==='mooring'||stage==='landing')return '접안하는 중'
+      if(noChannel)return '뱃길 없음 · 키를 잡으세요'
+      if(shoal>0)return '얕은 물 · 돌아가세요'
+      if(stage==='sailing')return '부두로 돌아가기'
       return ''
     }}
 }

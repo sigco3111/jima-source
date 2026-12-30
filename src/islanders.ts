@@ -177,38 +177,38 @@ export function islanders(w:World,bounds:Boundaries,voices:ReturnType<typeof mak
     }
     if(r.rehearsal){
       say([
-        'I learnt that step on a moving deck. You have to let your knees go soft.',
-        'Up at the light, we wave twice. Once could just be the wind.',
-        'The little leaves close when they feel a shadow. Come down and see.',
-        'I still remember the steps. My deck was barely wide enough to turn around.'
-      ][id],['Give a wave','Show me the step','Look closer','Show me the stretch'],i=>{
+        '그 발디딤은 흔들리는 갑판에서 배웠어요. 무릎에 힘을 빼야 해요.',
+        '등대 위에서는 두 번 손을 흔들어요. 한 번은 바람 때문일 수도 있거든요.',
+        '작은 잎들은 그늘이 지면 오므라들어요. 내려와서 봐요.',
+        '그 동작은 아직도 기억해요. 내 갑판은 돌아설 만큼도 넓지 않았거든요.'
+      ][id],['손을 흔들어 본다','발디딤을 보여 달라','더 자세히 본다','스트레칭을 보여 달라'],i=>{
         r.hello=0
         r.rehearsal?.select((['wave','step','look','stretch'] as const)[i]??'idle')
       })
     }else if(id===1){
       // Let the free greeting settle into speech before the watch signal.
       r.hello=0
-      const opening=remembers?'I’ll need a new page. After you told me about Yui, I filled the last line in my watch book.':
-        heard?'I’ll need a new page. I’m Isao. They say you washed ashore. I’d like your own account before I put it in ink.'+(!chimed?' I’m still one short.':''):
-        first?'I’ll need a new page. I’m Isao. My watch book has a line for everyone in Haven, but I’ve never seen you before.'+(!chimed?' And I’m still one short.':''):
-        reunion?'My mother’s hand ends here. That crooked line is mine. I was barely tall enough to see over the rail.':
-        home?'Kei’s back. See that tick by his name? I pressed so hard I went through two pages.':
-        chimed?'Listen to the iron tongues. I can still hear them. Keep your eyes on the light out there.':
-        'My mother’s hand ends here. That first crooked line is mine. I wish I could put a tick beside Kei’s name. He’s overdue.'
-      const question=remembers?'What did you write?':reunion?'Yui kept watch, too.':sail?'The red hand on the sail?':home?'Where did the light go?':
-        chimed?'Is that Kei?':chart?'The bells on the chart?':'Who’s overdue?'
-      const answer=remembers?'“Yui kept watch.” And next to your name, just as I promised, “Found safe.”':
-        reunion?'Then I know what to write beside your name. “Found safe.” It’s my turn to keep the light.':
-        sail?'I don’t know who left that red print. The three stars on the little boat’s lantern match the ones in my book.':
-        home?'Beyond the flower beds. The path to the water is where Kei came ashore. Up the lane west of the falls, a little boat caught the light too.':
-        chimed?'That’s the light crossing the bay. Kei knows the turn, if only he can see it through the mist.':
-        chart?'Listen to the iron tongues. A wave first, then a wing, then the sun. That’s how we send a light out for Kei.':
-        'Kei, our sailmaker. The mist hides the turn for home. The three bells in the square can guide him in. There’s a chart in the house on the giant crab.'
-      say(opening,['What’s in the book?',question,'Good watch.'],i=>{
-          if(i===0)say('My grandfather taught me the sky over Okinawa from this drawing. I’ve never been there. See those three stars? They’re on the little boat’s lantern, too.', ['May I see the signal?'],()=>actor.greet())
+      const opening=remembers?'새 장이 필요하겠네요. 유이 이야기를 들은 뒤로 당신 이름 옆 마지막 줄을 채웠어요.':
+        heard?'새 장이 필요하겠네요. 저는 이사오예요. 파도에 밀려왔다고 들었어요. 잉크로 적기 전에 당신 이야기를 직접 듣고 싶네요.'+(!chimed?' 아직 한 사람이 모자라요.':''):
+        first?'새 장이 필요하겠네요. 저는 이사오예요. 이 책에는 헤이븐 사람마다 한 줄씩 있는데, 당신은 처음 봐요.'+(!chimed?' 그리고 아직 한 사람이 모자라요.':''):
+        reunion?'어머니의 손글씨는 여기서 끝나요. 이 비뚤어진 줄이 제 글씨예요. 난간 너머를 겨우 볼 키였거든요.':
+        home?'게이가 돌아왔어요. 이름 옆에 표시 보여요? 너무 세게 눌러서 두 장이 뚫렸어요.':
+        chimed?'쇠 종소리를 들어 봐요. 아직도 들려요. 저 바깥 불빛에서 눈을 떼지 마세요.':
+        '어머니의 손글씨는 여기서 끝나요. 첫 비뚤어진 줄이 제 글씨예요. 게이 이름 옆에도 표시를 하고 싶네요. 돌아올 때가 한참 지났는데.'
+      const question=remembers?'뭐라고 적으셨어요?':reunion?'유이도 함께 지켜봤다':sail?'돛의 붉은 손이요?':home?'그 불빛은 어디로 갔어요?':
+        chimed?'저게 게이인가요?':chart?'도표의 종 순서요?':'누가 아직 안 왔어요?'
+      const answer=remembers?'“유이도 함께 지켜봤다.” 그리고 약속대로 당신 이름 옆에는 “무사히 찾음”이라고 적었어요.':
+        reunion?'이제 당신 이름 옆에 뭘 적을지 알겠어요. “무사히 찾음.” 이번엔 제가 불을 지킬 차례네요.':
+        sail?'저 붉은 손자국을 누가 남겼는지는 몰라요. 작은 배 등불의 세 별이 내 책에 있는 별과 같아요.':
+        home?'꽃밭 너머예요. 물로 가는 길이 게이가 뭍에 닿은 자리예요. 폭포 서쪽 길로 올라가면 작은 배도 빛을 받았어요.':
+        chimed?'저게 만을 가로지르는 불빛이에요. 안개만 뚫고 볼 수 있다면 게이는 그 모퉁이를 알 거예요.':
+        chart?'쇠 종소리를 들어 봐요. 먼저 파도, 다음 날개, 마지막 태양. 게이에게 불빛을 보내는 순서예요.':
+        '게이는 우리 돛 만드는 사람이에요. 안개가 집으로 도는 길을 가려요. 광장의 종 세 개가 그를 인도할 수 있어요. 큰 게 등 위 집에 도표가 있어요.'
+      say(opening,['책에 뭐가 적혀 있어요?',question,'등불 잘 지키세요.'],i=>{
+          if(i===0)say('할아버지가 이 그림으로 오키나와 하늘을 가르쳐 주셨어요. 저는 가 본 적이 없지만요. 저 세 별 보여요? 작은 배의 등불에도 똑같이 있어요.', ['신호를 보여 주시겠어요?'],()=>actor.greet())
           if(i===1){
             if(reunion&&!remembers)told.add(id)
-            say(answer,[reunion?'Thank you, Isao.':chimed?'I see.':'I’ll keep watch.'],()=>{})
+            say(answer,[reunion?'고마워요, 이사오.':chimed?'그렇군요.':'저도 지켜볼게요.'],()=>{})
           }
           if(i===2&&!calm()&&!actor.signalling&&!actor.farewell&&!r.dip&&!r.stretchWeight){
             actor.farewell=new WatchBow()
@@ -216,47 +216,47 @@ export function islanders(w:World,bounds:Boundaries,voices:ReturnType<typeof mak
           }
         })
     }else if(id===2){
-      say(heard?'Oh! I thought you were Isao. Are you the one they say washed up? I’m Rin. Come see the cup leaves!':
-        first?'Oh! I thought you were Isao. I’ve never had to introduce myself before. I’m Rin. I look after the little cup leaves at the nursery.':
-        'The reedlings. They’ve filled every little cup leaf with rain again. Gran calls the leaves boats. I used to float flowers in them.',
-        ['How deep are the cups?', 'Who waters the beds?',reunion?'Did you grow up here?':sail?'What should I photograph?':chimed?'Where’s the little boat?':'Where are the bells?'],i=>{
-          if(i===0)say('Deep enough for a reedling to dip its nose. The smallest leaves catch the first drops.', ['Show me.'],()=>{r.inspect=4.6})
-          if(i===1)say('The reedlings. We clear a path for them, and they carry the rain uphill. They like a bit of music on the way.', ['Like this?'],()=>{r.dance=4.6})
-          if(i===2)say(reunion?'I learnt to swim beneath the glasshouse. Roots fill the basin now, but Gran still calls it the deep pool.':
-            sail?'At the Long Table, take the path beside the Supper Bell to Moon Cape. Try the brass camera in sunlight and moonlight. It’s like two gardens growing in the same soil.':
-            chimed?'Take the lane west of the falls. The little boat sits between the fibre beds and the long supper table.':
-            'In the square, by Spring Hall. Coming over the stone bridge, you’ll see them on your left.', ['Thank you, Rin.'],()=>{})
+      say(heard?'어! 이사오인 줄 알았어요. 파도에 밀려온 그 사람이에요? 저는 린이에요. 잔잎 보러 와요!':
+        first?'어! 이사오인 줄 알았어요. 여기서 자기소개를 해 본 적이 없는데. 저는 린이에요. 모종밭의 작은 잔잎들을 돌봐요.':
+        '갈대새끼들이 또 잔잎마다 비를 담아 놨어요. 할머니는 그 잎을 배라고 불러요. 어릴 때 거기에 꽃을 띄우곤 했어요.',
+        ['잔은 얼마나 깊어요?', '밭에는 누가 물을 줘요?',reunion?'여기서 자라셨어요?':sail?'뭘 찍으면 좋을까요?':chimed?'작은 배는 어디에 있어요?':'종은 어디에 있어요?'],i=>{
+          if(i===0)say('갈대새끼가 코를 담글 만큼 깊어요. 가장 작은 잎이 첫 물방울을 받아요.', ['보여 주세요.'],()=>{r.inspect=4.6})
+          if(i===1)say('갈대새끼들이요. 우리가 길을 내 주면 비를 언덕 위로 날라요. 가는 길에 음악을 좋아해요.', ['이렇게요?'],()=>{r.dance=4.6})
+          if(i===2)say(reunion?'유리온실 밑에서 수영을 배웠어요. 지금은 뿌리가 물골을 채웠지만 할머니는 아직도 깊은 못이라고 불러요.':
+            sail?'긴 식탁에서 저녁 종 옆 길로 달곶까지 가 봐요. 놋쇠 사진기를 햇빛과 달빛에서 각각 써 봐요. 같은 흙에서 자라는 두 정원 같아요.':
+            chimed?'폭포 서쪽 길로 가요. 작은 배는 섬유 밭과 긴 저녁 식탁 사이에 있어요.':
+            '광장이에요, 봄의 집 옆. 돌다리를 건너오면 왼쪽에 보여요.', ['고마워요, 린.'],()=>{})
         })
     }else if(id===3){
       if(!home&&!visiting)return
       // Lower the ambient call while Kei tells the story. The reply
       // needs that same right hand, even on a quick dialogue choice.
       if(!actor.farewell)r.hello=0
-      const opening=!home?'A wing on the water. That’s the pattern I stitch into our sails. I’m Kei.':
-        remembers?'I felt that last bell through the hull. Ever since you told me about Yui, I’ve been thinking about those two stitches.':
-        heard?'I felt that last bell through the hull. I’m Kei. They say you washed up here. Was it you who lit the way home?':
-        first?'I felt that last bell through the hull. I’m Kei, the sailmaker. Was that you at the bells? That light got me home.':
-        'I felt that last bell through the hull. I could barely see my own bow, then that light showed me the turn.'
-      const choices=[home?'What did you see?':'Why a wing?',
-        home?(knowsIsao?'Isao was watching for you.':'Glad you made it back.'):'Lovely sails.']
-      if(sail)choices.push(remembers?'Will her stitches hold?':reunion?'Yui mended my buckle.':'Those blue stitches…')
+      const opening=!home?'물 위의 날개. 우리 돛에 새기는 무늬예요. 저는 게이예요.':
+        remembers?'마지막 종소리를 선체로 느꼈어요. 유이 이야기를 들은 뒤로 그 두 바늘을 계속 생각했어요.':
+        heard?'마지막 종소리를 선체로 느꼈어요. 저는 게이예요. 파도에 밀려왔다고 들었어요. 집으로 가는 길에 불을 밝힌 게 당신인가요?':
+        first?'마지막 종소리를 선체로 느꼈어요. 돛 만드는 게이예요. 종 앞에 있던 게 당신이에요? 그 불빛이 절 집으로 데려왔어요.':
+        '마지막 종소리를 선체로 느꼈어요. 제 뱃머리도 겨우 보이던 때 그 불빛이 돌아갈 길을 보여 줬어요.'
+      const choices=[home?'뭘 보셨어요?':'왜 날개 모양이에요?',
+        home?(knowsIsao?'이사오가 당신을 기다리고 있었어요.':'무사히 돌아오셔서 다행이에요.'):'돛이 참 예뻐요.']
+      if(sail)choices.push(remembers?'그 바느질이 버틸까요?':reunion?'유이가 내 버클을 고쳤어요':'저 파란 바느질은…')
       say(opening,choices,i=>{
           if(i===2&&sail){
             if(reunion&&!remembers)told.add(id)
-            say(remembers?'See how the second stitch takes the strain off the first? Yui knew what she was doing. I’d leave that buckle just as it is.':
-              reunion?'So Yui mended that buckle for you. Funny how a little thread can hold for so long.':
-              'I saw the same pair beside the red hand on the sail. I’d know that neat little repair anywhere. I couldn’t tell you who made it.', ['Thank you, Kei.'],()=>{})
+            say(remembers?'두 번째 바늘이 첫 번째 바늘의 힘을 덜어 주는 거 보여요? 유이는 정말 잘했어요. 그 버클은 그대로 두는 게 좋겠어요.':
+              reunion?'그래서 유이가 그 버클을 고쳐 줬군요. 작은 실 하나가 이렇게 오래 버티다니 신기해요.':
+              '돛의 붉은 손 옆에서 똑같은 바느질을 봤어요. 그 얌전한 꿰맴은 어디서든 알아볼 거예요. 다만 누가 했는지는 말해 줄 수 없어요.', ['고마워요, 게이.'],()=>{})
             return
           }
           if(i===1&&!calm()&&!actor.farewell&&!r.dip&&!r.stretchWeight&&!r.dance&&!r.inspect){
             actor.farewell=new WatchBow('gratitude')
             r.hello=actor.farewell.duration
           }
-          say(i===0?(home?'A wing on the water. I’ve stitched that shape into a hundred sails. First time I’ve seen it fly.':
-            'A wing on the water. Even a scrap of sail can lift a boat when it catches the wind.'):
-            home&&knowsIsao?'I owe him a new pennant. Give me a moment. I can still feel the deck moving.':
-            home?'Thank you. I can still feel the deck moving. Give me a moment to find my land legs.':
-            'Thank you. Here, look at the hem. I sew it twice where the wind pulls hardest.', ['Take your time.'],()=>{r.inspect=4})
+          say(i===0?(home?'물 위의 날개. 그 모양을 백 번도 넘게 돛에 새겼는데, 날아가는 건 처음 봐요.':
+            '물 위의 날개. 돛 조각이라도 바람을 받으면 배를 띄울 수 있어요.'):
+            home&&knowsIsao?'그이에게 새 깃발을 하나 줘야겠어요. 잠깐만요. 아직도 갑판이 흔들리는 것 같아요.':
+            home?'고마워요. 아직 갑판이 흔들리는 것 같아요. 뭍에서 걷는 감각을 찾을 때까지 잠깐만요.':
+            '고마워요. 여기, 단을 봐요. 바람이 가장 세게 당기는 곳은 두 번 꿰매요.', ['천천히 하세요.'],()=>{r.inspect=4})
         })
     }
   }

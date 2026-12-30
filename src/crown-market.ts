@@ -25,26 +25,26 @@ export function marketClear(px:number,pz:number,r=.222){
 // or spend reeds if there's already fruit stored for the kiln.
 function offer(bag:Satchel){
   const stored=(item:'reed'|'braid'|'lens'|'sunplum')=>bag.count(item)+bag.count(item,'chest')
-  if(bag.firing!==null)return 'The kiln is warm. Suzu has put the next basket aside until your glass is cool.'
-  if(bag.has('sunplum'))return 'You have a sunplum in your pouch. One is enough for the kiln, so keep your reeds for the next basket.'
-  if(bag.count('sunplum','chest'))return 'You have a sunplum in the chest. Move it into your pouch before visiting the kiln.'
-  if(!bag.has('reed',2))return 'Suzu trades one sunplum for two spare salt reeds. Look for golden tassels in the southern marsh.'
+  if(bag.firing!==null)return '가마가 따뜻해요. 수즈가 유리가 식을 때까지 다음 바구니를 옆에 두었어요.'
+  if(bag.has('sunplum'))return '주머니에 해살자두가 있어요. 가마에는 하나면 충분하니 갈대는 다음 바구니를 위해 남겨 두세요.'
+  if(bag.count('sunplum','chest'))return '상자에 해살자두가 있어요. 가마에 가기 전에 주머니로 옮기세요.'
+  if(!bag.has('reed',2))return '수즈는 해살자두 하나에 여분 소금 갈대 둘을 바꿔 줘요. 남쪽 습지에서 황금 술을 찾아보세요.'
   if(stored('reed')<4&&!stored('braid')&&!stored('lens'))
-    return 'Keep two salt reeds for Latchback’s braid. Suzu will trade for two more, or you can pick a sunplum in the orchard.'
+    return '래치백의 땋은 줄을 위해 소금 갈대 둘은 남겨 두세요. 수즈가 둘을 더 바꿔 주거나, 과수원에서 해살자두를 딸 수 있어요.'
   return ''
 }
 
 export function crownMarket(w:World,bag:Satchel,calm:()=>boolean,tell:(text:string)=>void):Update{
   const group=at(w.root,[x,lumaY+.032,z],angle)
-  group.name='Suzu’s sunplum cart'
+  group.name='수즈의 해살자두 수레'
   const {details,pivot,beam,left,right,plum,sheaf,glow}=sunplumCart(group)
   const anchor=at(group,[0,1.345,.409])
-  anchor.name='Trade spare reeds for a sunplum'
+  anchor.name='여분 갈대를 해살자두와 바꾼다'
   const point=anchor.getWorldPosition(V()),eye=w.camera.position,ray=V(),forward=V()
   const reach=2.78,radius=.57
   let focus=false,t=3,traded=false
   const enabled=()=>t>=3&&!bag.isOpen&&(eye.x-x)*s+(eye.z-z)*c>.712&&point.distanceToSquared(eye)<=reach*reach
-  const price=()=>offer(bag)?'Sunplum · 2 spare reeds':'Trade 2 reeds for 1 sunplum'
+  const price=()=>offer(bag)?'해살자두 · 여분 갈대 2':'갈대 2개를 해살자두 1개와 바꾼다'
   w.addAction({anchor,radius,reach,enabled,get label(){return price()},focus:on=>{focus=on},
     use(){
       if(!enabled())return
@@ -63,7 +63,7 @@ export function crownMarket(w:World,bag:Satchel,calm:()=>boolean,tell:(text:stri
       if(!bag.use('reed',2))return
       if(!bag.acquire('sunplum')){bag.acquire('reed',2);return}
       t=0;traded=true
-      tell('Two salt reeds for one sunplum. The scale tips and a ripe fruit rolls into your pouch.')
+      tell('소금 갈대 둘에 해살자두 하나. 저울이 기울고 익은 열매가 주머니로 굴러 들어와요.')
       w.sound('chime',point)
     }})
   return (time,dt,viewer)=>{

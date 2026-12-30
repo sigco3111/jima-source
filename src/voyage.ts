@@ -90,7 +90,7 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
   }
   function bells(){
     ask('헤이븐에 종이 세 개 있어. 차례로 울리면 빛이 물 위를 스쳐 건너편 둑까지 간다. 안개 속에서도 보인다.',
-      s.note?['Wave, wing, sun.']:['무슨 순서야?',()=>ask('모모 벤치에 접힌 도표를 펼쳐 봐. 급히 울려야 할 때를 대비해 표시를 그려 뒀어.',
+      s.note?['파도, 날개, 태양.']:['무슨 순서야?',()=>ask('모모 벤치에 접힌 도표를 펼쳐 봐. 급히 울려야 할 때를 대비해 표시를 그려 뒀어.',
         ['찾아볼게요'],leave())],leave())
   }
   function sailLoft(){

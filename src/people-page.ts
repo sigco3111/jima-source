@@ -35,7 +35,7 @@ const harbour=`<svg viewBox="0 0 340 150" aria-hidden="true" fill="none" stroke-
 export function peoplePage(page:HTMLElement,onMap:(place:Place)=>void){
   page.innerHTML=`
     <div class="empty-book" hidden>${harbour}<h3>만난 사람들</h3>
-      <p>When someone tells me their name, I’ll sketch their face here and mark the way to their door.</p>
+      <p>누군가 이름을 알려 주면 여기에 얼굴을 스케치하고, 그 집으로 가는 길을 표시할 거예요.</p>
     </div>
     <article class="person">
       <div class="byline"><span>만난 사람들</span>${starArt}<small></small></div>
@@ -64,7 +64,7 @@ export function peoplePage(page:HTMLElement,onMap:(place:Place)=>void){
   function show(id:number,focus=false){
     const card=cards.find(c=>c.id===id)
     if(!card)return
-    get('.byline small').textContent='No. '+String(cards.indexOf(card)+1).padStart(2,'0')
+    get('.byline small').textContent='번호 '+String(cards.indexOf(card)+1).padStart(2,'0')
     image.setAttribute('aria-label','초상: '+card.name)
     if(!image.style.backgroundImage)image.style.backgroundImage='url("'+portraits+'")'
     image.style.backgroundPosition=(id%8)*100/7+'% '+Math.floor(id/8)*25+'%'
@@ -85,7 +85,7 @@ export function peoplePage(page:HTMLElement,onMap:(place:Place)=>void){
       links.append(button)
     }
     const home=homePin(id)
-    get('.locate span').textContent='Map · '+home.label
+    get('.locate span').textContent='지도 · '+home.label
     get('.locate').onclick=()=>onMap(home)
     const row=controls.get(id)!
     if(focus)row.focus({preventScroll:true})

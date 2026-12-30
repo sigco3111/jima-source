@@ -82,4 +82,4 @@ export function option(key:string,load:()=>Promise<Engine>){
 }
 export const chatModel=/* @__PURE__ */ option('jima.browser.chat',()=>import('./edge-chat.ts'))
 export const voiceModel=/* @__PURE__ */ option('jima.browser.kokoro',()=>import('./edge-kokoro.ts'))
-export function restoreModel(voices=true){chatModel.restore();voiceModel.restore(voices)}
+export function restoreModel(voices=false){chatModel.restore(false);voiceModel.restore(voices)}

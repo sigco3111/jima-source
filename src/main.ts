@@ -163,7 +163,7 @@ async function island(){
   const voice=edgeVoice({
     output:()=>sound.voiceOutput(),quiet:()=>sound.quiet||settings.volume<=0||settings.voiceLevel<=0,
     volume:()=>settings.volume*settings.voiceLevel,onPlayback:active=>sound.speaking(active),
-    enabled:book.getVoices(),onChange:enabled=>{
+    enabled:book.getVoices(false),onChange:enabled=>{
       book.useVoices(enabled)
       if(enabled)voiceModel.enable()
     }
@@ -580,7 +580,7 @@ async function island(){
   // while the remaining actors, rooms and materials are prepared.
   // Restore opt-ins before the title can display or change them. The rest
   // of the island waits for Play, which can be much later.
-  if(typeof __PAGES__!=='undefined'&&__PAGES__)restoreModel(book.getVoices())
+  if(typeof __PAGES__!=='undefined'&&__PAGES__)restoreModel(book.getVoices(false))
   if(shore){
     glaze(root,art,prepared)
     clipLandscape(root)
@@ -618,7 +618,7 @@ async function island(){
   function reunion():boolean{return 'reunion' in trail&&trail.reunion===true}
   const journey=voyage(company,bounds,gait,voices,actions,shoreCast?()=>crew.talk(0):undefined,designs[0],reunion,()=>count===3)
   onPassage=()=>journey.passenger||journey.state==='arrive'||pilot.mode==='back'
-  if(early)await window.jimaBoot?.step(1,8,'Calling the neighbours')
+  if(early)await window.jimaBoot?.step(1,8,'이웃들을 부르는 중')
   const roadside=[...bounds.rocks,...bounds.outside]
   function resumeInput(){
     // A pause menu can open the journal, and the journal can open a photo.
@@ -658,7 +658,7 @@ async function island(){
     ()=>({chimed:count===3,sail:'story' in trail&&trail.story.revealed,reunion:reunion(),chart:journey.record().note}),news.arrival)
   if(riding)journey.previewRide()
   masks.dispose()
-  if(early)await window.jimaBoot?.step(2,8,'Opening the road to Haven')
+  if(early)await window.jimaBoot?.step(2,8,'헤이븐으로 가는 길을 여는 중')
   if(!shoreCast)ticks.push(journey.tick)
   ticks.push(crew.tick)
   // Fit the distant Luma shifts during driver compilation. Their paths
@@ -697,7 +697,7 @@ async function island(){
       seaLanterns(w,bounds.swimBlock,lens.small,()=>reduce,keyWater,boatAt))
     seaMist.keepFrom(atSea)
   }else ticks.push(turtleWharf(w,bounds,()=>reduce))
-  if(early)await window.jimaBoot?.step(3,8,'Following the tide')
+  if(early)await window.jimaBoot?.step(3,8,'조수를 따라가는 중')
   const trail=survey?(surveyTrail=islandTrail({
     wardrobe:job=>workers.push(job),
     warm:group=>fittings.push(gl.compileAsync(group,camera,scene)),
@@ -724,7 +724,7 @@ async function island(){
   // The local audition service is optional. Shared builds have no live
   // text route. Authored choices and puzzle logic still work on their own.
   const inHaven=!survey&&!shoreCast
-  if(early)await window.jimaBoot?.step(4,8,'Crossing the North Bank')
+  if(early)await window.jimaBoot?.step(4,8,'북쪽 기슭을 건너는 중')
   const bank=inHaven?folkGallery(w,bounds):undefined
   const neighbors=inHaven?folkCommunity({w,bounds,art,small:lens.small,voices,prepared,
     introduced:resident=>introductionsBook.met().includes(resident),
@@ -790,18 +790,18 @@ async function island(){
     wildlife.look(undefined,0,false,false)
   }
   mark("life")
-  await window.jimaBoot?.step(early?5:6,8,'Lighting the bay')
+  await window.jimaBoot?.step(early?5:6,8,'만에 불을 밝히는 중')
   glaze(root,art,prepared)
   clipLandscape(root)
   mark("materials")
   // Furnish one house per task while the native decoder owns the
   // screen. No render target stays bound across a resize or pause.
   const furnished:ReturnType<typeof homeStage>[]=[]
-  if(early)await window.jimaBoot?.step(6,8,'Lighting the houses')
+  if(early)await window.jimaBoot?.step(6,8,'집집마다 불을 밝히는 중')
   if(film&&screen?.native){
     for(let i=0;i<doors.length&&film;i++){
       furnished.push(homeStage(w,i,art))
-      await window.jimaBoot?.step(6,8,'Lighting the houses')
+      await window.jimaBoot?.step(6,8,'집집마다 불을 밝히는 중')
     }
   }
   let compiled:Promise<unknown>
@@ -822,7 +822,7 @@ async function island(){
   fittings.length=0
   mark("precompile")
   if(inHaven)uploads.prime(root,crew.cast)
-  await window.jimaBoot?.step(7,8,early?'Arriving on Jima':'Opening the journal')
+  await window.jimaBoot?.step(7,8,early?'지마에 닿는 중':'현장 일지를 펴는 중')
 
   let focused:Action|undefined
   const to=V(),forward=V()

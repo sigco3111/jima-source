@@ -30,8 +30,8 @@ export function fieldGuide(hooks:Hooks){
       <header>
         <h2 id="journal-title" tabindex="-1" autofocus>${bookArt}<span>현장 일지</span></h2>
         <div role="group" aria-label="일지 페이지" class="tabs">
-          <button data-page="chart" aria-pressed="true">${mapArt}Island chart</button>
-          <button data-page="animals" aria-pressed="false">${pawArt}Creatures</button>
+          <button data-page="chart" aria-pressed="true">${mapArt}섬 도표</button>
+          <button data-page="animals" aria-pressed="false">${pawArt}생물</button>
         </div>
         <button class="close" title="닫기 (Esc)" aria-label="일지 닫기">${lineArt('M6 6L18 18M6 18L18 6')}</button>
       </header>
@@ -39,8 +39,8 @@ export function fieldGuide(hooks:Hooks){
         <div class="spread">
           <div class="chart"></div>
           <div class="key">
-            <span>${keyArt.you}You</span><span>${keyArt.star}Marker</span>
-            <span class="bear">${keyArt.bear}Latchback</span><span>${keyArt.dot}Place</span>
+            <span>${keyArt.you}당신</span><span>${keyArt.star}표지</span>
+            <span class="bear">${keyArt.bear}래치백</span><span>${keyArt.dot}장소</span>
           </div>
         </div>
         <div class="margin">
@@ -56,7 +56,7 @@ export function fieldGuide(hooks:Hooks){
       </section>
       <section class="creatures" aria-label="생물 기록" hidden>
         <div class="plates"></div>
-        <button class="locate">${mapArt}Show on chart${lineArt('M3 12H20M13 5L20 12L13 19')}</button>
+        <button class="locate">${mapArt}도표에서 보기${lineArt('M3 12H20M13 5L20 12L13 19')}</button>
       </section>
     </dialog>`
   const get=<T extends HTMLElement=HTMLElement>(selector:string)=>root.querySelector<T>(selector)!

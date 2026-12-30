@@ -2,18 +2,18 @@
 // Keep the cast order in haven-cast. Give someone who's been bumped time to
 // catch their balance before a second stranger can call across the street.
 const apologies=[
-  'Oh, sorry! Mind the step.', 'Pardon me. Go ahead.', 'Oof! Are you all right?', 'Sorry! All yours.',
-  'Pardon my feet, love.', 'Sorry, let me past you.', 'Oh! Give me a little room.', 'Sorry! Too fast again.',
-  'Steady there.', 'Go on, dear.', 'Easy does it.', 'Oops! Sorry about that.',
-  'After you, then.', 'Oh, excuse me.', 'Whew! Close one.', 'Oh! You startled me.',
-  'Sorry, I didn’t see you.', 'Mind your toes.', 'Pardon me. You go first.', 'Oh! My mistake.',
-  'Sorry! Lost my balance.', 'Oh, mind the edge.', 'After you, friend.', 'Oops! Are you okay?',
-  'Easy, easy.', 'Oh! Let me move.', 'Watch your step there.', 'So sorry!',
-  'Go ahead, please.', 'Oh! Pardon me.', 'Oops. All clear!', 'Sorry! You first.',
-  'Oh! Sorry.', 'Right, let’s make room.', 'Careful there!', 'Oh, excuse me!',
-  'Sorry! Didn’t hear you.', 'My fault. You go on.', 'You all right?', 'Oh! Need more room?'
+  '앗, 죄송해요! 발밑 조심하세요.', '실례합니다. 먼저 가세요.', '윽! 괜찮으세요?', '죄송해요! 지나가세요.',
+  '실례, 발 좀 지나갈게요.', '죄송해요, 좀 지나갈게요.', '앗! 조금만 비켜 주세요.', '죄송해요! 또 너무 급했네요.',
+  '조심조심.', '먼저 가세요.', '천천히 해요.', '앗! 죄송해요.',
+  '그럼 먼저 가세요.', '앗, 실례합니다.', '휴! 하마터면.', '앗! 깜짝이야.',
+  '죄송해요, 못 봤어요.', '발가락 조심하세요.', '실례합니다. 먼저 가세요.', '앗! 제 실수예요.',
+  '죄송해요! 중심을 잃었네요.', '앗, 가장자리 조심하세요.', '먼저 가세요, 친구.', '앗! 괜찮아요?',
+  'Easy, easy.', '앗! 제가 비킬게요.', '거기 발밑 조심하세요.', '정말 죄송해요!',
+  '먼저 가세요.', '앗! 실례합니다.', '앗. 이제 괜찮아요!', '죄송해요! 먼저 가세요.',
+  'Oh! Sorry.', '자, 자리 좀 비켜 볼게요.', '거기 조심하세요!', '앗, 실례합니다!',
+  '죄송해요! 못 들었어요.', '제 잘못이에요. 먼저 가세요.', '괜찮으세요?', '앗! 자리가 더 필요해요?'
 ]
-const again=['Sorry about that.', 'After you.', 'Oh! Excuse me.', 'Careful now.']
+const again=['그건 죄송해요.', '먼저 가세요.', '앗! 실례합니다.', '조심하세요.']
 export type Passer={x:number,y:number,z:number,r?:number,visible:boolean,role?:string}
 // Match the collision band on stairs, where the feet can be separated
 // vertically even though the walkers still share a narrow passage.
@@ -59,7 +59,7 @@ export function passingWords(walkers:readonly Passer[],speak:(id:number,text:str
       const line=visits[id]++?again[(id+visits[id])%again.length]:apologies[id]
       last[id]=now
       until=now+4
-      speak(id,line??'Excuse me.')
+      speak(id,line??'실례합니다.')
     }
     // Tight sills have almost no room for two shoulders. Only one resident
     // may soften after sustained contact, never a rail, wall, prop or door.

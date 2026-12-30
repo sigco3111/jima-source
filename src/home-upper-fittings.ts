@@ -75,7 +75,7 @@ function listeningShell(f:Fittings):Motion{
   d.egg([.513,.146,.135],[.071,.066,.058],coral,10,5)
   f.contact(-.142,0,.06,.438,.392)
   f.contact(.553,0,.076,.251,.216)
-  return {point:[-.101,.741,.184],cue:'burble',label:'Listen to the shell',time:3.6,pose(t){
+  return {point:[-.101,.741,.184],cue:'burble',label:'조개 소리를 들어 본다',time:3.6,pose(t){
     shell.rotation.z=-.271+.947*sin(PI*t)**2
     shell.rotation.x=-.063-.151*sin(PI*t)**2
   }}

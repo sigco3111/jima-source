@@ -10,7 +10,7 @@ export const glassDoor={x:220,z:-126}
 const near=['left','middle','right']
 const marks=[1,0,3] // clockwise quarter turns from twelve o'clock
 const matched=marks[0]+4*marks[1]+16*marks[2]
-const inscription='The expedition log. “We lowered the foremast today. By dusk it held up the roof of our first school.”'
+const inscription='탐사 일지. “오늘 앞돛대를 내렸다. 해질녘에는 그것이 우리 첫 학교의 지붕을 받치고 있었다.”'
 
 export function glassPath(w:World,bounds:Pick<Boundaries,'outside'|'block'>,hasLens:()=>boolean,
     tell:(text:string)=>void,reduced:()=>boolean=()=>false){
@@ -46,11 +46,11 @@ export function glassPath(w:World,bounds:Pick<Boundaries,'outside'|'block'>,hasL
   const save=()=>stage===1?64+code():64*stage
   const front=()=>eye.z>z+.35&&Math.abs(eye.x-x)<2.3
   const hint=()=>{
-    if(!stage)return hasLens()?'Use the lens on the middle dial at the Glass Archive, on the ridge north of Luma.':
-      'The Glass Archive needs a lens from Luma’s kiln.'
-    if(stage===1)return 'Point each gold needle at the pearl on its rim.'
-    if(stage===2)return 'Read the log beneath the little ship.'
-    return 'The school roof rests on a ship’s mast.'
+    if(!stage)return hasLens()?'루마 북쪽 능선의 유리 기록관에서 가운데 눈금에 렌즈를 써 보세요.':
+      '유리 기록관에는 루마 가마에서 나온 렌즈가 필요해요.'
+    if(stage===1)return '금빛 바늘을 각각 테두리의 진주 쪽으로 맞추세요.'
+    if(stage===2)return '작은 배 아래의 기록을 읽으세요.'
+    return '학교 지붕은 배의 돛대 위에 놓여 있어요.'
   }
   function action(p:[number,number,number],radius:number,reach:number,enabled:()=>boolean,
                   use:()=>void,focus?:(on:boolean)=>void){
@@ -97,7 +97,7 @@ export function glassPath(w:World,bounds:Pick<Boundaries,'outside'|'block'>,hasL
       tell(inscription)
       pose()
     },table.focus)
-  log.name='Read the expedition log'
+  log.name='탐사 일지를 읽는다'
   function pose(){
     const still=reduced()
     // Finishing a motion is irreversible. Turning motion back on while
@@ -107,12 +107,12 @@ export function glassPath(w:World,bounds:Pick<Boundaries,'outside'|'block'>,hasL
     const pass=lift===1
     if(down!==pass){down=pass;passage(pass)}
     hall.open(lift)
-    socket.name=hasLens()?'Look through the kiln lens':'Inspect the glass dial'
+    socket.name=hasLens()?'가마 렌즈로 들여다본다':'유리 눈금을 살핀다'
     hall.project(stage>0,smooth(0,.62,time-projection))
     for(let i=0;i<3;i++){
       const turn=smooth(0,.39,time-began[i]),right=turn===1&&digits[i]===marks[i]
       hall.dial(i,digits[i]+turn-1,stage>0&&right)
-      controls[i].name='Turn the '+near[i]+' needle'+(right?' · aligned':'')
+      controls[i].name='돌린다: '+near[i]+' needle'+(right?' · aligned':'')
     }
     table.pose(time,stage>=2&&lift>.004,stage===3?smooth(0,2.9,time-reveal):0,still)
   }

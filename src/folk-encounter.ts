@@ -25,7 +25,7 @@ export function folkConversation(i:number,seen:Uint8Array,inHall:boolean,activit
   const speaker=people[i].name,resident=firstNeighbor+i
   function story(){
     const s=folkEncounter(i,seen,inHall,activity)
-    show({speaker,resident,text:s.greeting,choices:[s.question,'See you later.'],select:choice=>{
+    show({speaker,resident,text:s.greeting,choices:[s.question,'또 봐요.'],select:choice=>{
       if(choice===0)show({speaker,resident,text:s.answer,choices:[s.close],select:()=>{}})
     }})
   }

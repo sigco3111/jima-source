@@ -199,7 +199,7 @@ function canvas(root:Group){
   fabric.side=FrontSide
   panel.sheet(24,10,hem,fold,(u,v)=>[u,1-v],true)
   panel.sheet(24,10,hem,fold,(u,v)=>[.004+.014*u,1-v])
-  mount(sail,panel,fabric,'The night watch · three generations',false,false)
+  mount(sail,panel,fabric,'밤 당직 · 삼 대',false,false)
   for(const side of [0,1])line(d,arc(9,v=>hem(side,v)),.011,brass)
   line(d,arc(14,u=>hem(u,1)),.018,night)
   line(d,arc(14,u=>hem(u,.938)),.012,0xc9563a)
@@ -220,7 +220,7 @@ function canvas(root:Group){
     const p=hem(silk[i],silk[i+1])
     d.pos[first*3+i]=p.x;d.pos[first*3+i+1]=p.y;d.pos[first*3+i+2]+=p.z
   }
-  const border=mount(sail,d,'sun','Bound hem',false,false)
+  const border=mount(sail,d,'sun','감친 단',false,false)
   let feed=1
   let developed=false
   function unroll(){
@@ -303,10 +303,10 @@ function lens(root:Group,d:Draw,trim:Draw,s:number){
   drawLeaf(s,wheel,engraving,glow)
   halo.ring([0,0,.014],face,.39,.007,cream,40,3)
   const glass=material('paint')
-  const dial=mount(pivot,wheel,glass,s<0?'Jade leaf':'Violet leaf')
-  const gold=mount(pivot,engraving,'sun','Gold leaf',false,false)
-  const highlight=mount(pivot,halo,'sun','Thumb ring',false,false)
-  const shine=mount(pivot,glow,'sun','Light along the vein',false,false)
+  const dial=mount(pivot,wheel,glass,s<0?'옥잎':'보랏빛 잎')
+  const gold=mount(pivot,engraving,'sun','금빛 잎',false,false)
+  const highlight=mount(pivot,halo,'sun','엄지 고리',false,false)
+  const shine=mount(pivot,glow,'sun','잎맥을 따라 흐르는 빛',false,false)
   return {pivot,highlight,shine,glass,dial,gold}
 }
 
@@ -334,7 +334,7 @@ function brassSocket(root:Group){
   cup.beam([-.043,0,.023],[.043,0,.023],.029,.085,night)
   cup.beam([-.031,0,.038],[.031,0,.038],.006,.058,brass)
   const metal=material('paint')
-  const bowl=mount(anchor,cup,metal,'Empty brass socket')
+  const bowl=mount(anchor,cup,metal,'빈 놋쇠 홈')
   return {anchor,bowl,metal}
 }
 
@@ -390,12 +390,12 @@ export function makeBoat(root:Group,missingLeaf=false){
     return mount(root,g,'sun',name,false,false)
   }
   const port=(s:number)=>[V(s*(half+r),height,front+.04),V(s*watchLantern.x,watchLantern.y,watchLantern.z)]
-  const pearl=light(port(-1),'Pearl of the market',-1,wire)
-  const bridge=light(arc(22,t=>V(mix(-half,half,t),height+r+.093*sin(t*PI),front+.04)),'Brass thread',0,mint)
+  const pearl=light(port(-1),'시장의 진주',-1,wire)
+  const bridge=light(arc(22,t=>V(mix(-half,half,t),height+r+.093*sin(t*PI),front+.04)),'놋쇠 실',0,mint)
   const lantern=light(port(1),'관측등',1,wire)
   const cedarLight=material('wood')
-  mount(root,d,cedarLight,'Keel, gunwale and stays')
-  mount(root,trim,'sun','Warm inlays',false,false)
+  mount(root,d,cedarLight,'용골과 뱃전, 그리고 버팀줄')
+  mount(root,trim,'sun','따뜻한 상감',false,false)
   const illuminate=()=>{
     const twilight=smooth(.27,.91,skyPhase.value)
     cedarLight.color.setScalar(1+2.4*twilight)

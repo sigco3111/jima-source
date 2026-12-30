@@ -59,7 +59,7 @@ export function wildlifePage(page:HTMLElement,log:WildlifeLog,locate:(mark:Mark)
       <p></p>
     </article>
     <div class="register">
-      <h4>${quill}Sightings</h4>
+      <h4>${quill}목격</h4>
       <div class="sightings" role="group" aria-label="스케치 고르기"></div>
       <aside><h4>어디를 볼까</h4><p></p><button>${map}<span></span></button></aside>
     </div>`
@@ -70,7 +70,7 @@ export function wildlifePage(page:HTMLElement,log:WildlifeLog,locate:(mark:Mark)
     const all=log.entries(),i=all.findIndex(e=>e.id===id)
     const [name,place,text]=id?notes[id]:['첫 발자국','조개 해변','생물 가까이에서 잠깐 멈춰 바라봐. 물 위에서는 파도 위의 움직임을 살펴. 본 것을 여기에 그려 둘게.']
     get('.folio span').textContent=place
-    get('.folio small').textContent=id?'Study '+String(i+1).padStart(2,'0'):'현장 기록'
+    get('.folio small').textContent=id?'관찰 '+String(i+1).padStart(2,'0'):'현장 기록'
     get('.drawing').innerHTML=`<svg aria-hidden="true" viewBox="0 0 320 180">${id?artwork[id]:beach}</svg>`
     get('.caption h3').textContent=name
     get('.hour').innerHTML=!id?'':all[i].night?moon+'밤에 처음 봄':sun+'낮에 처음 봄'
@@ -100,13 +100,13 @@ export function wildlifePage(page:HTMLElement,log:WildlifeLog,locate:(mark:Mark)
       }
       entries.append(row)
     }
-    if(!all.length)entries.textContent='No sketches yet'
+    if(!all.length)entries.textContent='아직 스케치가 없어요'
     const lead=fieldLead(all,atSea,exposed)
     guide.hidden=!lead
     if(lead){
       const {mark,label,hint}=lead
       get('aside p').textContent=hint
-      get('aside button span').textContent='Map · '+label
+      get('aside button span').textContent='지도 · '+label
       get('aside button').hidden=atSea
       get('aside button').onclick=()=>locate(mark)
     }

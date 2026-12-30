@@ -486,7 +486,7 @@ function seedlings(w:World,f:Fittings){
     f.contact(1,0,s*.19,.217,.217)
   }
   const dew=dewBower(f)
-  const raise=lever(w,f.group,[0,.278,0],['Wake the dewflowers','Settle the flowers'],'seed',4.12)
+  const raise=lever(w,f.group,[0,.278,0],['이슬꽃 깨우기','꽃 잠재우기'],'seed',4.12)
   return (dt:number)=>{
     const t=raise(dt)
     dew(t)
@@ -576,7 +576,7 @@ function sailcloth(w:World,f:Fittings){
     scroll(d,-.997+s*.016,0,s*.16,.434,.126,s===1?dye:dark,band,f.cloth)
     f.contact(-.997+s*.016,0,s*.16,.287,.182,.63)
   }
-  const pull=lever(w,f.group,[0,.526,0],['Pass the shuttle','Return the shuttle'],'flutter',6.72)
+  const pull=lever(w,f.group,[0,.526,0],['실북 넘기기','실북 되돌리기'],'flutter',6.72)
   return (dt:number)=>{
     const x=mix(-.352,.352,pull(dt))
     shuttle.position.set(x,.522,-.025)

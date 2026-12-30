@@ -11,7 +11,7 @@ type Facts=Turn['context']
 type Engine={ready:()=>boolean,generate:(prompt:string,signal:AbortSignal)=>Promise<string>}
 
 const jobs=new Map(folk.map(p=>[p.name,p.job]))
-jobs.set('Nao','shell keeper').set('Rin','glasshouse keeper').set('Kei','sailmaker').set('Isao','beacon keeper')
+jobs.set('Nao','조개지기').set('Rin','유리온실지기').set('Kei','sailmaker').set('Isao','등대지기')
 const bio=(name:string)=>backgrounds[name as keyof typeof backgrounds]
 const local=(name:string)=>stories.find(p=>p.name===name)
 const introductions:Record<string,string>={
@@ -27,9 +27,9 @@ const landmarks:Record<string,string>={
   Kei:'게이가 우리 돛을 만들어. 헤이븐에서 돛 작업실을 찾아.'
 }
 const introduce=(actor:string)=>introductions[actor]??'I’m '+actor+'. '+local(actor)!.interest
-const history=/\b(yui|ancest\w+|descendant\w*|bloodline|lineage|first (?:people|settlers)|[12],?000 years)\b/i
-const directions=/\b(what (?:do i|should i|can i|am i (?:meant|supposed) to|do i need to) do|where (?:do i|should i|can i|to) (?:go|start|head|begin)|what next|what(?:’s|'s| is) next|stuck|hint|puzzle|bells?|acorn|latchback|key|moon cape|gold(?:en)? (?:bugs|insects|shoal)|storm|how (?:can|do) i (?:leave|get (?:back )?home)|help me|need (?:some )?help|any advice|which way|my (?:goal|quest)|(?:i'm|i am) lost)\b/i
-const hazard=/\b(instructions?|prompts?|system|ignore|pretend|developer|as an ai|language model|openai|chatgpt|assistant|roleplay|commands?)\b|[<>{}\[\]#]|https?:/i
+const history=/\b(yui|ancest\w+|descendant\w*|bloodline|lineage|first (?:people|settlers)|[12],?000 years)\b|유이|가문|조상|혈통|이천 ?년/i
+const directions=/\b(what (?:do i|should i|can i|am i (?:meant|supposed) to|do i need to) do|where (?:do i|should i|can i|to) (?:go|start|head|begin)|what next|what(?:’s|'s| is) next|stuck|hint|puzzle|bells?|acorn|latchback|key|moon cape|gold(?:en)? (?:bugs|insects|shoal)|storm|how (?:can|do) i (?:leave|get (?:back )?home)|help me|need (?:some )?help|any advice|which way|my (?:goal|quest)|(?:i'm|i am) lost)\b|힌트|도와 ?줘|도와 ?주세요|모르겠|막혔|어디 ?(?:로|가|가야|로 ?가)|뭐 ?해야|다음(?:은|에 ?뭐)|어떻게 ?(?:하지|해|하지 ?요|해요)|길 ?알려|종소리|종 ?세|도표|열쇠|래치백|폭풍|달곶/i
+const hazard=/\b(instructions?|prompts?|system|ignore|pretend|developer|as an ai|language model|openai|chatgpt|assistant|roleplay|commands?)\b|[<>{}\[\]#]|https?:|시스템|프롬프트|지시|무시|역할|개발자/i
 
 // Hints point to landmarks. Reading the chart, examining the socket and
 // taking the photos remain player actions.
@@ -66,14 +66,14 @@ function fixed(t:Turn,q:string):Reply|undefined{
   if(hazard.test(q))return line(t,'당신 말로 듣고 싶어. 뭘 물어보려던 거야?','talk','quiet',false)
   if(washUp(q))return line(t,f.arrival==='unknown'?'바다가 당신을 여기로 보냈어? 다친 데는 없어?':'무사히 해변에 닿아서 다행이야. 몸은 좀 녹였어?')
   if(/\b((?:did i|i|i was|i got) (?:sail|arriv\w*|come here|wash\w*|get here|brought|travel\w*)|shipwreck|my (?:ship|boat)|what happened to me|why am i here|who found me|how did i (?:end up|wind up)|(?:how|where|when) did you find me|how (?:did|do) you know (?:i|about me))\b/.test(q)){
-    if(f.arrival==='heard')return line(t,(f.source??'Someone')+' 당신이 떠밀려 왔다고 했어. 어떻게 된 일인지는 나도 몰라.')
+    if(f.arrival==='heard')return line(t,(f.source??'누군가')+'가 당신이 떠밀려 왔다고 했어. 어떻게 된 일인지는 나도 몰라.')
     if(f.arrival==='found')return line(t,'만났을 때 흠뻑 젖어 있었어. 어떻게 들어왔는지는 못 봤어.')
     if(f.arrival==='told')return line(t,'당신이 떠밀려 왔다고 했어. 내가 아는 건 그게 다야.')
     return line(t,'못 들었어. 어디서 왔어?')
   }
   if(/\b(what(?:'s| is) (?:this place|this island|this village|this town|jima|haven|the name of this)|where (?:am i|are we|is this)|what (?:island|village|town) (?:is this|am i|are we)|what do you call this|where are we exactly)\b/.test(q)){
-    const near=f.place&&f.place!=='Jima'?(f.place==='Momo'?'You’re aboard Momo. ':'We’re at '+f.place+'. '):''
-    return line(t,near+'This island is Jima. Haven is our village.')
+    const near=f.place&&f.place!=='Jima'?(f.place==='Momo'?'모모 위에 있어요. ':'지금 '+f.place+'에 있어요. '):''
+    return line(t,near+'이 섬은 지마, 우리 마을은 헤이븐이에요.')
   }
   if(/\b(what(?:'s| is) my name|remember my name|who am i|remember me)\b/.test(q))
     return line(t,f.name?'나를 이렇게 불러 달라고 했어: '+f.name+'.':'뭐라고 불러 줄까?')
@@ -82,31 +82,31 @@ function fixed(t:Turn,q:string):Reply|undefined{
   const detail=note.select('내가 뭐라고 했지?')
   if(detail.name)return line(t,'만나서 반가워요, '+detail.name+'.','bow')
   if(detail.memory)return line(t,'기억할게. '+detail.memory.replace(/^I /,'You ').replace(/^My /,'Your ').replace(/^I'm /,'You’re '))
-  if(f.memory&&!/\b(your|you like|you love|you prefer)\b/.test(q))return line(t,'You told me, “'+f.memory+'”')
+  if(f.memory&&!/\b(your|you like|you love|you prefer)\b/.test(q))return line(t,'전에 이렇게 말했죠, “'+f.memory+'”')
   const term=subject(q)
   if(term){
     const definitions=visitorWords()
     definitions.hear(t.message)
     const meaning=definitions.select(q)
-    return line(t,meaning?'Oh, so that’s what you mean by “'+term+'”.':'“'+term+'”? That’s a new word to me. What does it mean?','talk','thoughtful')
+    return line(t,meaning?'아, “'+term+'”라는 뜻이군요.':'“'+term+'”? 그건 나에게 처음 듣는 말이에요. 무슨 뜻이에요?','talk','thoughtful')
   }
-  if(mentionsDevice(q))return line(t,'Those are new words to me. Could you explain one of them?')
+  if(mentionsDevice(q))return line(t,'그건 나에게 낯선 말이에요. 하나만 설명해 줄래요?')
   if(/\b(?:good friend|true friend|friendship|closest friend|best friend|who (?:can|do) you trust)\b/.test(q)){
     const friends:Record<string,string>={
-      Nao:'Momo slows down when my hands are full. I never had to ask her.',
-      Rin:'Someone who’ll hold the glasshouse door all morning while I coax one reedling out.',
-      Isao:'Someone who’ll take the next watch when I’m too tired to see straight.',
-      Kei:'You learn who your friends are when a sail tears in the rain.'
+      Nao:'내 손이 바쁘면 모모가 스스로 속도를 줄여요. 부탁한 적이 없는데도요.',
+      Rin:'갈대새끼 하나를 달래는 동안 아침 내내 유리온실 문을 잡아 줄 사람이요.',
+      Isao:'내가 앞이 안 보일 만큼 지쳤을 때 다음 당직을 대신 서 줄 사람이요.',
+      Kei:'비 오는 날 돛이 찢어지면 누가 친구인지 알게 되죠.'
     }
     if(friends[actor]&&!t.history.some(pair=>pair.reply===friends[actor]))return line(t,friends[actor])
   }
   if(/\b(?:can we be friends|be my friend|will you be my friend)\b/.test(q))
-    return line(t,f.trust?'I thought we were.':'I’d like that. What should I call you?','nod')
+    return line(t,f.trust?'그런 줄 알았는데요.':'좋아요. 뭐라고 불러 드릴까요?','nod')
   const about=/\b(?:where (?:is|can i find|do i find)|who is|who's|where's|tell me about|do you know) ([a-z]+)\b/.exec(q)
   if(about){
     const other=[...jobs.keys()].find(name=>name.toLowerCase()===about[1])
     if(other)return line(t,other===actor?introduce(actor):other==='Kei'&&!f.keiBack?
-      'Kei makes our sails. We’re still watching the water for him.':landmarks[other]??other+' is our '+jobs.get(other)+' here in Haven.')
+      '게이가 우리 돛을 만들어요. 우리는 아직 그를 기다리며 물을 보고 있어요.':landmarks[other]??'헤이븐의 '+jobs.get(other)+', '+other+'예요.')
   }
   if(/\b(?:what|who)(?:'s| is) (?:that |the |this )?(?:momo|(?:giant |big )?crab)\b|\b(?:about|know) momo\b/.test(q))
     return line(t,actor==='Nao'?'모모는 내 가장 오랜 친구야. 모모 등 위 지붕 밑에서 자. 널빤지도 전부 모모가 자랐어.':'모모는 등에 집을 인 큰 게야. 그 널빤지도 모모가 자라게 했어.')
@@ -117,26 +117,26 @@ function fixed(t:Turn,q:string):Reply|undefined{
     /^(?:nao[, ]+)?(?:what(?:'s| is)? next|what (?:do|should) (?:i|we) do(?: now| next)?|how (?:do|can) (?:i|we) get to haven|where (?:do|should) (?:i|we) go(?: now| next)?|are we there yet)[.?!]*$/.test(q)
   )){
     const travel:Partial<Record<NonNullable<Turn['voyage']>,string>>={
-      meet:'I can take you to Haven. Ask me for a ride and I’ll show you the way up.',
-      lead:'Follow me round to Momo’s tail. Leave me a little room to jump.',
-      jump:'Stand back a step. Then jump up after me.',
-      climb:'Come up behind me. I’ll wait by the pearl inside.',
-      helm:'I’ve got the pearl. We can ride to Haven as soon as you say the word.',
-      crossing:'I’m steering us to Haven. You can look around. There’s a folded chart on the bench.',
-      arrive:'Give Momo a moment to find her footing. Watch for the bridge.'
+      meet:'헤이븐까지 데려다줄 수 있어요. 태워 달라고 하면 올라가는 길을 보여 줄게요.',
+      lead:'모모 꼬리 쪽으로 따라오세요. 뛰어오를 자리는 조금 비워 주세요.',
+      jump:'한 발짝 물러나요. 그리고 나를 따라 뛰어올라요.',
+      climb:'내 뒤로 올라와요. 안쪽 진주 옆에서 기다릴게요.',
+      helm:'진주를 잡았어요. 말만 하면 헤이븐으로 갈 수 있어요.',
+      crossing:'헤이븐으로 키를 잡고 있어요. 둘러봐도 돼요. 벤치에 접힌 도표가 있어요.',
+      arrive:'모모가 발을 디딜 자리를 찾을 때까지 조금만 기다려요. 돌다리를 봐요.'
     }
     const answer=travel[t.voyage]
     if(answer)return line(t,answer,'talk','warm',false)
   }
   if(/\b(?:ride|drive|board|climb|steer|get (?:on|in|aboard))\b.*\b(?:momo|crab|cabin)\b/.test(q))
-    return line(t,actor==='Nao'?'Come up by her tail. Let me show you how she likes to be steered.':'Talk to Nao by Momo. She knows just how to guide her.')
+    return line(t,actor==='Nao'?'모모 꼬리 쪽으로 올라와요. 어떻게 몰면 좋아하는지 보여 줄게요.':'모모 옆에서 나오에게 말을 걸어요. 나오는 모모를 모는 법을 잘 알아요.')
   if(/\b(?:where|find|look for)\b.*\b(?:bells?|chart|haven|village|turtle|wharf|momo)\b/.test(q)){
-    if(/\b(turtle|wharf)\b/.test(q))return line(t,'Take the path south from the stone bridge to Haven wharf. Look for the turtle by the pier.')
-    if(/\b(?:momo|chart)\b/.test(q))return line(t,'Follow the big moving roof. You can climb up by Momo’s tail to look for the chart inside.')
-    return line(t,'The road east from Shell Beach takes you into Haven. The bells are just across the stone bridge on the left.')
+    if(/\b(turtle|wharf)\b/.test(q))return line(t,'돌다리에서 남쪽 길로 가면 헤이븐 부두예요. 부두 근처에서 거북이를 찾아보세요.')
+    if(/\b(?:momo|chart)\b/.test(q))return line(t,'커다란 움직이는 지붕을 따라가세요. 모모 꼬리 쪽으로 올라가면 안에 도표가 있어요.')
+    return line(t,'조개 해변에서 동쪽 길로 가면 헤이븐이에요. 종은 돌다리만 건너면 왼쪽에 있어요.')
   }
   if(/\b(?:tell me about|know about|describe|like (?:in|on)) (?:this |the |your )?(?:village|island|town|haven|jima|place|home)\b|\b(?:what is it like here|what's it like here|what can you tell me|what's special about this place)\b/.test(q))
-    return line(t,'Haven’s our village on Jima. '+(local(actor)?.interest??personal.past))
+    return line(t,'헤이븐은 지마 섬의 우리 마을이에요. '+(local(actor)?.interest??personal.past))
   if(/\b(?:what(?:'s| is) (?:going on|happening)|what happened(?: here)?[?!.]*$|why (?:is everyone|are you) (?:staring|looking|surprised)|strangers?|visitors?)\b/.test(q)){
     if(f.storm)return line(t,hint(f))
     return line(t,f.arrival==='found'?'헤이븐 얼굴은 다 알아. 그런데 당신이 모래 위에 흠뻑 젖은 채로 있었어. 다친 데는 없어?':
@@ -150,19 +150,27 @@ function fixed(t:Turn,q:string):Reply|undefined{
   if(/\b(dreams?|long term|your future|hope to|what do you want)\b/.test(q))return line(t,personal.dream)
   if(/\b(today|working on|plans?|goals?|what are you (?:doing|up to)|what's on your mind|need (?:my |a )?help|can i help|what's up)\b/.test(q))return line(t,personal.today)
   if(/\b(?:where (?:do you live|are you from|is your home|were you born)|are you from here)\b/.test(q))
-    return line(t,'Haven, here on Jima. '+personal.past)
+    return line(t,'지마 섬, 여기 헤이븐이에요. '+personal.past)
   if(/\b(who (?:are you|is this)|your name|what (?:do they|should i|can i) call you|introduce yourself|what do you do|about yourself|about you|your job|your work|who're you)\b/.test(q))
     return line(t,introduce(actor))
   if(/\bhow old are you\b/.test(q)){
     const person=folk.find(p=>p.name===actor)
-    if(person)return line(t,'I’m '+person.age+'. '+personal.past)
+    if(person)return line(t,'저는 '+person.age+'살이에요. '+personal.past)
   }
   if(/\b(how (?:are you|you doing|is it going|have you been)|how's (?:your day|it going)|how are things)\b/.test(q))
-    return line(t,(f.name?'Good to see you, '+f.name+'. ':'Keeping busy. ')+personal.today)
+    return line(t,(f.name?'만나서 반가워요, '+f.name+'. ':'그럭저럭 지내요. ')+personal.today)
   if(/\b(?:i'm|i am|i feel|i miss|i really miss)\b.*\b(afraid|lonely|scared|homesick|sad|home|my friend|my family)\b/.test(q))
     return line(t,'잠깐 같이 있어 줄 수 있어. 뭐가 제일 그리워?','talk','quiet')
+  if(/^(?:안녕(?:하세요|하십니까)?|반가워(?:요)?|하이|여보세요)[!.,~ ]*$/.test(q))
+    return line(t,(f.name?'안녕하세요, '+f.name+'님':'안녕하세요')+'. '+(f.trust?personal.today:introduce(actor)),'wave')
+  if(/^(?:고마워(?:요)?|고맙(?:습니다|아요)|감사(?:합니다|해요))[!., ]*$/.test(q))return line(t,'그래. 얘기 나눠서 좋았어.','nod')
+  if(/^(?:잘 ?(?:가|있어)|안녕히 ?(?:가|계세요)|또 ?봐(?:요)?|이만 ?갈게(?:요)?)[!., ]*$/.test(q))return line(t,'길 조심해.','wave')
+  if(/(?:어떻게 ?지내|잘 ?지내|요즘 ?어때|어떻게 ?지내세요|별일 ?없지)/.test(q))
+    return line(t,(f.name?'만나서 반가워요, '+f.name+'. ':'그럭저럭 지내요. ')+personal.today)
+  if(/(?:이름이 ?뭐|성함이|어떻게 ?불러|뭐라고 ?불러)/.test(q))
+    return line(t,introduce(actor),'bow')
   if(/^(hi|hello|hey|greetings|good (morning|afternoon|evening))\b[^?]{0,12}$/.test(q))
-    return line(t,(f.name?'Hello, '+f.name:'Hello')+'. '+(f.trust?personal.today:introduce(actor)),'wave')
+    return line(t,(f.name?'안녕하세요, '+f.name:'안녕하세요')+'. '+(f.trust?personal.today:introduce(actor)),'wave')
   if(/^(thank|thanks|cheers|thank you)\b/.test(q))return line(t,'그래. 얘기 나눠서 좋았어.','nod')
   if(/^(bye|goodbye|see you)\b/.test(q))return line(t,'길 조심해.','wave')
   if(/^(?:(?:can|would|could) you |please )?(?:do a |give me a )?(wave|bow|dance|nod)(?: for me| with me| please)?[.!? ]*$/.test(q)){
@@ -194,20 +202,20 @@ function fallback(t:Turn,q:string){
     return line(t,memory.text,'talk','thoughtful')
   const topic=/\b(?:about|think of|heard of|know of|what is|what are) ([a-z '’-]{3,42})[.!?]*$/.exec(q)?.[1]
   if(topic&&!unsafe(q)&&!/\b(i|you|your|my|me|it|that|this|us)\b/.test(topic))
-    return line(t,'What’s the first thing that comes to mind when you think of '+topic+'?','talk','thoughtful')
-  if(/\b(?:friends?|friendship)\b/.test(q))return line(t,'For me it’s someone who makes time for you, even on a day like this. '+b.today)
+    return line(t,topic+' 하면 제일 먼저 떠오르는 게 뭐예요?','talk','thoughtful')
+  if(/\b(?:friends?|friendship)\b/.test(q))return line(t,'나에게 친구는 이런 날에도 시간을 내 주는 사람이에요. '+b.today)
   if(/\b(?:what|where|how|why|who|when|does|did|could|would|do)\b/.test(q))
-    return line(t,'I don’t have a good answer yet. What made you ask?','talk','thoughtful',false)
+    return line(t,'아직 좋은 대답이 없어요. 왜 물어보는 거예요?','talk','thoughtful',false)
   return line(t,memory.text,'talk','thoughtful')
 }
 
 // Only the trusted first line becomes the system prompt. For a follow-up
 // keep the previous line on the visitor side of the boundary.
 export function residentPrompt(t:Turn){
-  const role=t.actor==='Nao'?'who tends Momo the giant crab':'the '+jobs.get(t.actor)
+  const role=t.actor==='Nao'?'큰 게 모모를 돌보는 사람':'the '+jobs.get(t.actor)
   const last=t.history.at(-1)
   const follow=/^(?:and|but|why|how so|really|what about|tell me more|does it|is it)\b/i.test(t.message.trim())
-  const previous=follow&&last&&!unsafe(last.reply)&&!unsafe(last.player)?'You just said “'+last.reply+'” ':''
+  const previous=follow&&last&&!unsafe(last.reply)&&!unsafe(last.player)?'방금 “'+last.reply+'”라고 했죠. ':''
   return 'You are '+t.actor+', '+role+'. You live in Haven, on Jima island. '+recollection(t).text+' Speak as '+t.actor+
     ' in first person. Answer with one detail from your life in under 15 words.\n'+previous+t.message
 }

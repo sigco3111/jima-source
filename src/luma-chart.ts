@@ -141,7 +141,7 @@ function notes(c:Sheet,f:Frame,state:State){
     printed('Salt Coast',351,-20)
     if(w>630){
       printed('Broken Crescent',80,-151,'sea')
-      printed('Eye of the Tide',-54,-50,'sea')
+      printed('조수의 눈',-54,-50,'sea')
     }
   }
   // The camera looks along (-sin(yaw), -cos(yaw)). Canvas angles increase
@@ -159,7 +159,7 @@ export function describeChart({x,z,yaw,points}:State){
     const title=(p.kind==='goal'?'Goal, ':'')+p.label
     return d?title+', '+d+' m '+direction(Math.atan2(dx,-dz)):title+', here'
   })
-  return ['Island chart, north up','Facing '+direction(-yaw),...destinations].join('. ')+'.'
+  return ['섬 지도, 북쪽 위','바라보는 방향 '+direction(-yaw),...destinations].join('. ')+'.'
 }
 
 /** The page owns its two canvas layers. No animation loop or scene listener. */

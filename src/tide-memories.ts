@@ -213,7 +213,7 @@ const dial = `
   <path stroke="#64422e" stroke-width="1.3" d="M68 105Q72 69 104 44M109 39L114 36M94 189L104 198M124 208Q137 215 165 215M213 30L219 33M221 34Q235 41 245 53"/>
 `
 
-export const leafArt = `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Latchback’s jade dial with a curved brass inlay on carved oak beside two acorns" viewBox="0 0 360 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+export const leafArt = `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="조각한 참나무 위에 놋쇠를 휘어 넣은 래치백의 옥 눈금판. 옆에 도토리 두 개." viewBox="0 0 360 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
   ${cabinet}
   ${dial}
   <g stroke="#4c532c">

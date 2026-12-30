@@ -187,7 +187,7 @@ function bezel(plate:T.Mesh){
       line(d,[point(b,j===4?.32:.328,.016),point(b,.342,.016)],j===4?.0026:.0015,j===4?gilt:sea)
     }
   }
-  mount(plate,d,'sun','Crescent bezel',false,false)
+  mount(plate,d,'sun','초승달 테두리',false,false)
 }
 
 function glass(root:T.Group){
@@ -203,12 +203,12 @@ function glass(root:T.Group){
     rim.stroke([[s*.169,.011,-.065],[s*.142,.006,-.048],[s*.127,0,-.022]],
       [.018,.012,.025],brass,8,4)
   }
-  mount(clip,d,'sun','Watch lantern · plate clips',false,false)
+  mount(clip,d,'sun','당직 등 · 원판 걸쇠',false,false)
   const halo=new Draw()
   halo.ring([0,0,.013],face,.164,.005,ivory,32,4)
-  const shine=mount(clip,halo,'sun','Window of the watch lantern',false,false)
+  const shine=mount(clip,halo,'sun','당직 등의 창',false,false)
   carrier(rim)
-  mount(casework,rim,'sun','Brass glass carrier',false,false)
+  mount(casework,rim,'sun','놋쇠 유리 홀더',false,false)
   // Set the loop below the pin, clear of the crescent at the fourth stop.
   const loop=.056,offset=loop-.065
   pull.ring([0,offset,0],face,loop,.014,shadow,24,6)
@@ -220,15 +220,15 @@ function glass(root:T.Group){
   pull.stroke([[0,-.083,0],[-.006,-.135,-.008],[.012,-.171,-.015]],[.011,.022,.012],0xd3422b,6,6)
   pull.ring([0,-.099,-.002],[0,1,0],.016,.004,gilt,10,4)
   for(let i=-1;i<=1;i++)line(pull,[[i*.009,-.105,.013],[i*.013-.005,-.136,.013],[i*.012+.009,-.17,-.003]],.002,0xff9c63)
-  mount(lever,pull,'sun','Storm pull',false,false)
+  mount(lever,pull,'sun','폭풍 고리',false,false)
   glint.ring([0,offset,.018],face,loop,.006,0xc1ffff,24,5)
-  const bead=mount(lever,glint,'sun','Silver on brass',false,false)
+  const bead=mount(lever,glint,'sun','놋쇠 위의 은',false,false)
   const shape=new T.CircleGeometry(radius+.004,64)
   const sun=new T.Mesh(shape,new T.MeshBasicMaterial())
   const moon=new T.Mesh(shape,new T.MeshBasicMaterial({transparent:true,depthWrite:false}))
   moon.position.z=.003
-  sun.name='Sunlight on the shore'
-  moon.name='The wolf’s path'
+  sun.name='해변의 햇빛'
+  moon.name='늑대의 길'
   casework.add(sun,moon)
   bezel(moon)
   const pulse=new Draw()
@@ -256,7 +256,7 @@ function glass(root:T.Group){
   stroke([424,639],[413,661],[416,666],[426,663],[440,655])
   pulse.egg(pen(429,625),[.004,.005,.003],gilt,8,4)
   stroke([366,681],[405,676],[450,676],[474,680])
-  const matched=mount(casework,pulse,'sun','Three stars in the rings',false,false)
+  const matched=mount(casework,pulse,'sun','고리 속 세 별',false,false)
   function develop(){
     if(sun.material.map||typeof document==='undefined')return
     for(const item of [sun,moon]){
@@ -329,7 +329,7 @@ export function watchGlass(w:World,enabled:()=>boolean,calm:()=>boolean,tell:(s:
         pose()
       }})
   }
-  action('Hold up the glass',g.clip,()=>!raised,()=>{
+  action('유리를 들어 본다',g.clip,()=>!raised,()=>{
     raised=true;started=now
     w.sound('hatch',root.position)
     tell(turnHint)
@@ -337,20 +337,20 @@ export function watchGlass(w:World,enabled:()=>boolean,calm:()=>boolean,tell:(s:
   // Leave the plates together until the last page is acknowledged.
   // Escape, closing with the pointer, or a reload must all leave a
   // reachable way back in, even if the visitor is looking at the pull.
-  if(letters)action('Read the letters',g.casework,()=>aligned()&&unread(),letters.open,.49)
-  action('Turn the night glass',g.casework,()=>raised&&settled()&&!sight()&&(slot!==0||!unread()),()=>{
+  if(letters)action('글자를 읽는다',g.casework,()=>aligned()&&unread(),letters.open,.49)
+  action('밤 유리를 돌린다',g.casework,()=>raised&&settled()&&!sight()&&(slot!==0||!unread()),()=>{
     slot=(slot+stops-1)%stops
     turned=now
     w.sound(slot===0?'chime':'hatch',root.position)
     if(slot===0)tell(unread()?readHint:pullHint)
     else if(slot===stops-1)tell(turnHint)
   })
-  action('Try the ring',g.lever,()=>raised&&slot!==0&&settled()&&sight(),()=>{
+  action('고리를 당겨 본다',g.lever,()=>raised&&slot!==0&&settled()&&sight(),()=>{
     tug=now
     w.sound('hatch',g.lever.getWorldPosition(V()))
-    tell('The ring catches. '+turnHint)
+    tell('고리가 걸린다. '+turnHint)
   })
-  action('Call the storm',g.lever,()=>aligned()&&!unread()&&sight(),()=>{
+  action('폭풍을 부른다',g.lever,()=>aligned()&&!unread()&&sight(),()=>{
     called=true
     tug=now
     w.sound('hatch',g.lever.getWorldPosition(V()))

@@ -52,11 +52,11 @@ export function photoPrint(source:HTMLCanvasElement,place:string,night:boolean,l
   const card=printPostcard(photo,place,night)
   const host=document.createElement('div'),root=host.attachShadow({mode:'open'})
   root.innerHTML=`<style>${css}</style><dialog aria-labelledby="camera-heading">
-    <header><h2 id="camera-heading">${cameraGlyph}Field camera</h2>
+    <header><h2 id="camera-heading">${cameraGlyph}현장 사진기</h2>
       <button aria-label="섬으로 돌아가기" title="섬으로 돌아가기 (Esc)">${cross}</button></header>
     <figure></figure>
     <footer><div role="group" aria-label="인쇄 스타일"><button autofocus>엽서</button><button>사진</button></div>
-      <button class="save">${down}Save PNG</button><small role="status"></small>
+      <button class="save">${down}PNG로 저장</button><small role="status"></small>
     </footer>
   </dialog>`
   const dialog=root.querySelector('dialog')!,status=dialog.querySelector('small')!

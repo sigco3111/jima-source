@@ -214,7 +214,7 @@ export class Menu{
     this.screen=leaf
     this.down=-1
     const p=this.p,book=this.book
-    const back={label:'Back',action:()=>this.back()}
+    const back={label:'뒤로',action:()=>this.back()}
     const access=(label:string,page:Leaf)=>({label,action:()=>{
       this.parents.set(page,label)
       this.open(page)
@@ -228,26 +228,26 @@ export class Menu{
     }}
     if(leaf==='start'){
       const saved=!!book.latest()
-      entries=[{label:saved?'Continue':'Play',action:()=>{
+      entries=[{label:saved?'계속하기':'플레이',action:()=>{
         // A different tab may have saved or cleared the voyage since the
         // title opened. Never turn Continue into an unrequested new game.
         const page=book.latest()
         if(!!page!==saved)this.open('start')
         else if(page)this.hooks.load(page)
         else this.hooks.begin()
-      }},access('Load','load')]
+      }},access('불러오기','load')]
       if(saved)entries.push(newGame)
-      entries.push(access('Settings','settings'))
+      entries.push(access('설정','settings'))
     }
     if(leaf==='pause'){
       header='JIMA'
-      entries=[{label:'Resume',action:()=>this.hooks.play()}]
+      entries=[{label:'계속하기',action:()=>this.hooks.play()}]
       const openPage=(label:string,show?:()=>void)=>{
         if(show)entries.push({label,action:()=>{this.hooks.play();show()}})
       }
       openPage('현장 일지',this.hooks.openBook)
-      openPage('Satchel',this.hooks.openBag)
-      entries.push(access('Save','save'),access('Load','load'),access('Settings','settings'),access('타이틀로 돌아가기','return'))
+      openPage('가방',this.hooks.openBag)
+      entries.push(access('저장','save'),access('불러오기','load'),access('설정','settings'),access('타이틀로 돌아가기','return'))
     }
     if(leaf==='return'){
       header='타이틀로 돌아갈까요?'
@@ -258,9 +258,9 @@ export class Menu{
       if(!book.local&&leaf==='save')header='이번 접속만'
       for(let i=leaf==='load'?0:1;i<4;i++){
         const s=book.load(i)
-        const date=s?new Date(s.created).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''
+        const date=s?new Date(s.created).toLocaleString('ko-KR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''
         const when=book.sessionOnly(i)?'이번 접속만':date
-        const label=(i?i+'   ':'Auto   ')+(s?place(s,!!this.hooks.openBag)+'   ·   '+when:'Empty')
+        const label=(i?i+'   ':'자동   ')+(s?place(s,!!this.hooks.openBag)+'   ·   '+when:'비어 있음')
         entries.push({label,action:leaf==='load'?(s?()=>this.hooks.load(s):undefined):()=>{
           this.choose=i
           if(s)this.open('replace')
@@ -284,14 +284,14 @@ export class Menu{
       entries=[{label:'일시정지로 돌아가기',action:()=>this.back()}]
     }
     if(leaf==='settings'){
-      header='Settings'
-      entries=[access('Graphics & camera','graphics'),access('Audio','audio'),access('Controls','controls'),
+      header='설정'
+      entries=[access('그래픽과 카메라','graphics'),access('소리','audio'),access('조작','controls'),
         access('기기 내 AI','models'),back]
     }
     if(leaf==='models'){
       header='기기 내 AI'
       const control=(engine:typeof chatModel,name:string,mb:number):Button=>{
-        const label={off:'Download · '+mb+' MB',loading:'Loading · Cancel',ready:'켜짐 · 끄기',retry:'Retry · '+mb+' MB'}[engine.status]
+        const label={off:'내려받기 · '+mb+' MB',loading:'불러오는 중 · 취소',ready:'켜짐 · 끄기',retry:'다시 시도 · '+mb+' MB'}[engine.status]
         return {label:name+'    '+label,small:true,action:()=>{
           engine.toggle()
           if(engine===voiceModel)this.hooks.voice?.setEnabled(engine.status==='loading')
@@ -299,10 +299,10 @@ export class Menu{
         }}
       }
       this.modelState=chatModel.status+voiceModel.status
-      entries=[{label:'이 기기에서 실행'},control(chatModel,'Chat',162),control(voiceModel,'Kokoro',130),back]
+      entries=[{label:'이 기기에서 실행'},control(chatModel,'대화',162),control(voiceModel,'음성',130),back]
     }
     if(leaf==='graphics'||leaf==='audio'){
-      header=leaf==='graphics'?'Graphics & camera':'Audio'
+      header=leaf==='graphics'?'그래픽과 카메라':'소리'
       const control=(label:string,apply:(d:number)=>void)=>({label:'‹   '+label+'   ›',small:true,action:(d:number)=>{
         apply(d)
         book.useSettings(p)
@@ -318,17 +318,17 @@ export class Menu{
       })
       entries=leaf==='audio'?[
         level('전체 음량','volume'),
-        level('Music','music'),
-        ...voice?[level('음성 음량','voiceLevel'),control('Voices    '+(voice.enabled?'On':'Off'),()=>voice.setEnabled(!voice.enabled))]:[],
+        level('음악','music'),
+        ...voice?[level('음성 음량','voiceLevel'),control('음성    '+(voice.enabled?'켜짐':'꺼짐'),()=>voice.setEnabled(!voice.enabled))]:[],
         back
       ]:[
         control('시점 속도    '+swatch(p.sensitivity),d=>p.sensitivity=slide(p.sensitivity,d,.4,2,.1)),
-        control('Motion    '+(p.reduced?'Reduced':'Full'),d=>p.reduced=!p.reduced),
-        control('Detail    '+['Light','Balanced','High','Fine'][i],d=>p.quality=opts[(i+d+opts.length)%opts.length]),
+        control('움직임    '+(p.reduced?'줄임':'전체'),d=>p.reduced=!p.reduced),
+        control('세부 묘사    '+['가볍게','균형','높음','정밀'][i],d=>p.quality=opts[(i+d+opts.length)%opts.length]),
         control('프레임    '+p.frameRate+' FPS',()=>p.frameRate=p.frameRate===30?60:30),
         access('렌즈 설정','camera'),back]
     }
-    if(leaf==='controls'){header='Controls';entries=[back]}
+    if(leaf==='controls'){header='조작';entries=[back]}
     discard(this.body)
     discard(this.heading)
     this.blank=leaf==='controls'

@@ -334,8 +334,8 @@ function entry(room:T.Group):Lining{
     bough(wood,trim,[[s*2.033,-.114,3.259,.116],[s*2.199,.195,3.254,.101],
       [s*2.306,.497,2.978,.048],[s*2.359,.589,2.754,.034]],[.86*s,.08,1],cedar,.794,10)
   }
-  const landing=finish(wood,room,'wood','Landing and steps')
-  finish(trim,room,'paint','Bindings and stair grain')
+  const landing=finish(wood,room,'wood','층계참과 계단')
+  finish(trim,room,'paint','결속과 계단 나뭇결')
   return {board:landing,side:4,courses:[[0,boardsEnd]]}
 }
 // An asymmetric ridge, pinched center and lifted eaves. Tiles, fascia,
@@ -588,11 +588,11 @@ function wall(room:T.Group,side:number,glint:T.Color):Lining{
   if(bow){
     const tide=new Draw()
     tideLine(braces,tide,r,ry,yc)
-    const vein=finish(tide,frame,'sun','Root light',false)
+    const vein=finish(tide,frame,'sun','뿌리 빛',false)
     if(vein.material instanceof T.MeshBasicMaterial)vein.material.color=glint
   }
-  const timber=finish(wood,frame,'wood','Shellwood wall '+side)
-  finish(braces,frame,'paint','Springwood reveal '+side)
+  const timber=finish(wood,frame,'wood','등껍질나무 벽 '+side)
+  finish(braces,frame,'paint','샘나무 창틀 '+side)
   return {board:timber,side,courses:lining}
 }
 function roof(room:T.Group,ribs:Draw){
@@ -687,10 +687,10 @@ function roof(room:T.Group,ribs:Draw){
     ribs.stroke(frame,.101,0xbf8654,9,33)
     ribs.beam([-2.655,2.419,z],[2.655,2.419,z],.138,.161,0xaa6942,top,.23,.098)
   }
-  finish(wood,room,'wood','Sculpted eaves')
+  finish(wood,room,'wood','조각한 처마')
   finish(tiles,room,'paint','바다 유약 비늘')
-  finish(ribs,room,'wood','Ceiling ribs')
-  finish(band,room,'paint','Polished eave ends',false)
+  finish(ribs,room,'wood','천장 늑재')
+  finish(band,room,'paint','매끈한 처마 끝',false)
 }
 // A continuous cup, folded into overlapping-looking scutes. All the
 // ridges start buried in the soft belly and open out beneath the deck.
@@ -909,12 +909,12 @@ function passengerLine(room:T.Group){
   d.egg([0,-.216,0],[.059,.065,.036],0x238684,12,6)
   d.ring([0,-.216,0],front,.06,.009,brass,16,6)
   d.egg([0,-.213,-.035],[.02,.023,.009],sap,8,4)
-  return finish(d,room,'paint','Passage braid')
+  return finish(d,room,'paint','통로의 땋은 줄')
 }
 
 export function createCabin(w:World,bounds:Boundaries,gait?:Gait,onPassage=()=>false):Update{
   const room=at(w.root,[HOME.x,HOME.y,HOME.z],HOME.angle)
-  room.name='The spiral house'
+  room.name='나선의 집'
   const boards=[entry(room)]
   const braid=passengerLine(room)
   const glint=col(0xdf973a)

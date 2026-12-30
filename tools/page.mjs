@@ -68,7 +68,7 @@ function installSplash(){
     meter.removeAttribute('aria-valuetext')
     meter.style.setProperty('--distance','0%')
     cover.className=shore?'shore':''
-    caption.textContent='Gathering the islanders'
+    caption.textContent='마을 사람들을 모으는 중'
     canvas.setAttribute('inert','')
     document.body.appendChild(cover)
   }
@@ -125,7 +125,7 @@ export function gamePage(code,licence,splash=''){
   return `<!DOCTYPE html>
 <!-- Three.js
 ${licence.replaceAll('--','—')} -->
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">

@@ -100,8 +100,8 @@ export function satchelView(bag: Satchel, hooks: SatchelHooks) {
       </div>`).join('')}
     </div>
     <div class="foot">
-      <small>${feedback || 'Move one at a time'}</small>
-      ${hooks.onFollow ? button('follow',icon('paw') + (hooks.following?.() ? 'Wait here' : 'Follow me')) : ''}
+      <small>${feedback || '하나씩 옮기기'}</small>
+      ${hooks.onFollow ? button('follow',icon('paw') + (hooks.following?.() ? '여기서 기다려' : '따라와')) : ''}
     </div>`
   }
 
@@ -110,14 +110,14 @@ export function satchelView(bag: Satchel, hooks: SatchelHooks) {
     return `<div class="list">
       ${kilnRecipe.map(item=>{
         const n = bag.count(item), stored = bag.count(item,'chest')
-        const text = pending ? 'In the kiln' : n ? 'In pouch' : stored ? 'In chest' : 'Missing'
+        const text = pending ? '가마 안' : n ? '주머니 안' : stored ? '상자 안' : 'Missing'
         return `<div class="row">
           ${specimen(item)}<span>${itemName[item]}</span><small>${text}</small>
           ${pending || n ? icon('check') : '<b>−</b>'}
         </div>`
       }).join('')}
     </div>
-    <div class="result">${specimen('lens')}<div><small>${bag.ready ? 'Ready to collect' : pending ? 'Firing' : 'Makes one'}</small><h3>Prism lens</h3></div></div>`
+    <div class="result">${specimen('lens')}<div><small>${bag.ready ? '받을 준비됨' : pending ? '굽는 중' : '하나 만듦'}</small><h3>프리즘 렌즈</h3></div></div>`
   }
 
   function refresh() {

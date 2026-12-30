@@ -383,8 +383,8 @@ function bendCollar(figure:Figure,style:number){
       }else relief.setXYZ(i,x*push*pressure,-pressure,z*push*pressure)
     }
   }
-  relief.name=keeper?'Mantle · front fold':hood?'Hood · left fold':
-    style===8?'Knit · nape roll':style===7?'Shirt · nape tuck':'Collar · compression'
+  relief.name=keeper?'망토 · 앞 접힘':hood?'두건 · 왼쪽 접힘':
+    style===8?'니트 · 뒷목 말림':style===7?'셔츠 · 뒷목 접힘':'Collar · compression'
   const channels=g.morphAttributes.position??=[]
   const start=channels.length
   channels.push(relief)
@@ -402,11 +402,11 @@ function bendCollar(figure:Figure,style:number){
     normals.push(delta)
   }
   if(shear){
-    shear.name=keeper?'Mantle · shoulder fold':'Hood · right fold'
+    shear.name=keeper?'망토 · 어깨 접힘':'두건 · 오른쪽 접힘'
     channels.push(shear)
   }
   if(nape){
-    nape.name=keeper?'Mantle · nape fold':'Hood · nape fold'
+    nape.name=keeper?'망토 · 뒷목 접힘':'두건 · 뒷목 접힘'
     channels.push(nape)
   }
   g.morphTargetsRelative=true

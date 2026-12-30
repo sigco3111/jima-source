@@ -76,7 +76,7 @@ export function livingIndex(){
     for(const [k,b] of buttons.entries())b.setAttribute('aria-pressed',String(k===i))
     const a=fieldNotes[id]
     article.innerHTML=`<figure>
-      <span class="plate" aria-hidden="true">Plate ${['I','II','III','IV'][i]}</span>
+      <span class="plate" aria-hidden="true">도판 ${['I','II','III','IV'][i]}</span>
       <div class="subject" role="img" aria-label="${a.alt}">${a.picture()}</div>
     </figure>
     <section>

@@ -231,7 +231,7 @@ function paper(parent:T.Group,s:Speech,ctx:CanvasRenderingContext2D,w:number,siz
     line(c,s.speaker,13,0,tagW-73,titleSize,'#fff4c2')
   })
   const close=at(page,[w*.5-25,h*.5-1.8,1.94])
-  close.name='Close conversation'
+  close.name='대화 닫기'
   const b=new Draw()
   disk(b,0,0,0,19,graphite)
   disk(b,0,0,.105,17,gold)
@@ -327,7 +327,7 @@ function command(pad:Gamepad,reading=false):ChoiceCommand|''{
 export function makeVoices(canvas:HTMLCanvasElement,camera:T.PerspectiveCamera,
   reduced:()=>boolean,focus:(open:boolean)=>void,voice?:Pick<ResidentVoice,'say'|'stop'>,mute?:()=>void,meet?:(name:string)=>void){
   const scene=new T.Scene()
-  scene.name='Tide letters'
+  scene.name='조수 편지'
   const stage=at(scene),paperwork=at(stage),hints=at(stage)
   const meter=document.createElement('canvas').getContext('2d')!
   const coarse=matchMedia('(pointer: coarse)')

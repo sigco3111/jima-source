@@ -587,7 +587,7 @@ export function createIslets(w:World,survey=true,reefs?:Reef[]):Update {
     })
     const edge = new Mesh(land.foam.geometry(false),foam)
     const detail=new Mesh(land.relief.geometry(),rock)
-    detail.name='Weathered seaward faces'
+    detail.name='바람에 닳은 바다 쪽 면'
     detail.visible=false
     group.add(new Mesh(land.stone.geometry(),rock),edge,detail)
     details.push(detail)
@@ -597,7 +597,7 @@ export function createIslets(w:World,survey=true,reefs?:Reef[]):Update {
 
   // Tangent coordinates in metres. Each landfall has its own rhythm and a long
   // break of open water either side. The first frames the shell from spawn.
-  reef('The eye of the tide',-32.2,117,b=>{
+  reef('조수의 눈',-32.2,117,b=>{
     b.cliff(-14,-6,8.8,5,4,3,.41)
     b.cliff(-4.4,0,20.2,5.35,4.6,2.96,.61)
     b.cliff(4.95,.5,12.1,2.58,2.1,0,.17,true)
@@ -616,7 +616,7 @@ export function createIslets(w:World,survey=true,reefs?:Reef[]):Update {
     b.tree(-.6,22.23,.33,.89)
     b.tree(-2.4,21.58,.29,.65)
   },.88)
-  reef('The last teeth',-21.5,164,b=>{
+  reef('마지막 이빨',-21.5,164,b=>{
     b.cliff(-10,-.5,5.8,3.6,3.1,1,.32)
     b.cliff(-1.9,-2,14.4,4.4,4.2,1.4,.59)
     b.cliff(3,2,7.2,3.7,3.3,1.7,.77)
@@ -626,7 +626,7 @@ export function createIslets(w:World,survey=true,reefs?:Reef[]):Update {
     b.cliff(1.1,3,3.9,3.1,2.2,1.6,.39)
     b.bank(-3.4,3.61,7.2,7.1,0,.35)
   },.87)
-  reef('The broken crescent',42,189,b=>{
+  reef('깨진 초승달',42,189,b=>{
     b.cliff(-28,-15,3.4,4.2,5,.8,.24)
     b.cliff(-18,-2,4,7,3,3,.29)
     b.cliff(-10,1,8.4,5.6,4.1,4.1,.62)
@@ -638,7 +638,7 @@ export function createIslets(w:World,survey=true,reefs?:Reef[]):Update {
   },1,{x:-46,z:15})
   // Keep the eastern stacks off the village shore. The survey has land
   // there, so its version sits farther south, across the sheltered bay.
-  reef('The long jaw',92,127,b=>{
+  reef('긴 턱',92,127,b=>{
     b.cliff(-19,-6,7,1.3,1.6,-1.7,.13)
     b.cliff(-12,-4,10.2,3.5,3.8,-2.3,.17)
     b.cliff(-3,0,16.9,5.3,5,-3.6,-.64)
@@ -651,7 +651,7 @@ export function createIslets(w:World,survey=true,reefs?:Reef[]):Update {
     b.tree(-5.3,18,1,1.16)
     b.tree(-8.1,19.1,.65,.89)
   },1,survey?{x:-36,z:41}:{x:44,z:15})
-  reef('The sleeping school',158,194,b=>{
+  reef('잠든 물고기 떼',158,194,b=>{
     b.cliff(-19,11,6,4,3,-1.8,-.18)
     b.cliff(0,-9,23,7,8,4.7,.36)
     b.cliff(11,-3,16,4.5,4,3.6,.64)
@@ -661,7 +661,7 @@ export function createIslets(w:World,survey=true,reefs?:Reef[]):Update {
     b.cliff(34,2,2.84,1.3,1.9,.69,.24)
     b.cliff(49,-20,3.2,6,4,1,.09)
   })
-  reef('The oculus',-140,116,b=>{
+  reef('둥근 창',-140,116,b=>{
     b.cliff(-17,1,7,3.2,2.6,.7,.19)
     b.cliff(-9,-1,14.3,4.3,3,2.8,.37)
     b.cliff(0,0,16,5.4,3,-1.5,-.12,true)
@@ -673,7 +673,7 @@ export function createIslets(w:World,survey=true,reefs?:Reef[]):Update {
     b.tree(-3.6,15.83,.69,1.32)
     b.tree(-5.5,15.83,.88,.97)
   })
-  reef('Mooring stones',-80,202,b=>{
+  reef('계선돌',-80,202,b=>{
     b.cliff(-22,-2,4.4,5.6,3,1.3,.28)
     b.cliff(-4,0,12,5.1,4,1.7,.12)
     b.cliff(5,3,9,5,4,2,.44)
@@ -693,7 +693,7 @@ export function createIslets(w:World,survey=true,reefs?:Reef[]):Update {
   // A second horizon seen from the three exposed strands. The oyster
   // arch points back towards the salt trail. Leave open water between
   // these small groups so a turn still catches long stretches of sky.
-  reef('Listening stones',6,128,b=>{
+  reef('귀 기울이는 돌',6,128,b=>{
     b.cliff(-17,-3,6.3,3.6,2.4,-.13,.22)
     b.cliff(-9,2,19.3,4.6,4.2,2.1,.43)
     b.cliff(-2,0,27.8,6.1,4.5,3.6,.27)
@@ -701,7 +701,7 @@ export function createIslets(w:World,survey=true,reefs?:Reef[]):Update {
     b.cliff(15,1,4.9,4,2,.9,.36)
     b.cliff(26,2,1.72,2.2,2,0,-.12)
   },1,{x:229,z:-137})
-  reef('Oyster arch',97,124,b=>{
+  reef('굴 아치',97,124,b=>{
     b.cliff(-22,7,3.8,4.6,3,-1.4,.24)
     b.cliff(-11,1,13.4,5.2,3.8,-.67,.27)
     b.cliff(2,1,16.5,8.6,3.8,-.74,-.15,true)
@@ -709,7 +709,7 @@ export function createIslets(w:World,survey=true,reefs?:Reef[]):Update {
     b.cliff(22,1,4.8,3.8,2,1.1,-.28)
     b.cliff(29,-7,1.61,2.1,1.4,.1,.34)
   },1,{x:341,z:-43})
-  reef('Three boats',174,111,b=>{
+  reef('세 척의 배',174,111,b=>{
     b.cliff(-14,2,4.9,6.1,4.8,-.7,-.28)
     b.cliff(-5,1,2.3,3.5,3,-.25,-.14)
     b.cliff(5,-4,9.1,7.6,3.8,-.3,.37)

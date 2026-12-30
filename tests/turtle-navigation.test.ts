@@ -180,7 +180,7 @@ test('a closed channel hands back manual control and the turtle can retry when i
   assert.equal(p.stage,'sailing')
   assert.deepEqual(p.at,start)
   assert.equal(p.speed,0)
-  assert.match(p.instruction,/channel/i)
+  assert.match(p.instruction,/뱃길/)
   const saved=p.record()!
   assert.deepEqual(saved.path,[])
   assert.ok(p.restore(saved))

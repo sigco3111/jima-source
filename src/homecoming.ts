@@ -101,7 +101,7 @@ export function homecoming(lens:Lens,title:()=>void,reprise:()=>void,memory:NaoM
     <section aria-label="헤이븐에서 찍은 사진" aria-hidden="true">
       <figure>
         <div class="side front"><img alt="봄의 집 꽃 아래에서 나오가 이사오, 린, 게이 옆에서 손을 흔든다.">
-          <figcaption>Spring Hall, Haven <small>JIMA</small></figcaption></div>
+          <figcaption>봄의 집, 헤이븐 <small>JIMA</small></figcaption></div>
         <div class="side back" aria-hidden="true">${naoInk}
           <article><p>${familyNote(memory)}</p><p>${last}</p>${naoSignature}</article>
         </div>
@@ -129,9 +129,9 @@ export function homecoming(lens:Lens,title:()=>void,reprise:()=>void,memory:NaoM
   function dismiss(){
     if(!film.active)return
     film.close()
-    host.setAttribute('aria-label','A photograph from Haven')
+    host.setAttribute('aria-label','헤이븐에서 온 사진')
     roll.hidden=frame.hidden=false
-    command.textContent=reading?'View photo':'Read note'
+    command.textContent=reading?'사진 보기':'쪽지 읽기'
     turn.setAttribute('aria-pressed',String(reading))
     exit.textContent='타이틀로 돌아가기'
     roll.focus({preventScroll:true})
@@ -139,10 +139,10 @@ export function homecoming(lens:Lens,title:()=>void,reprise:()=>void,memory:NaoM
   function credits(){
     if(disposed||elapsed<end)return
     if(film.active)return dismiss()
-    host.setAttribute('aria-label','Jima credits')
+    host.setAttribute('aria-label','지마 크레딧')
     roll.hidden=frame.hidden=true
     turn.removeAttribute('aria-pressed')
-    exit.textContent='Back to photo'
+    exit.textContent='사진으로 돌아가기'
     film.open(reduced)
     turn.focus({preventScroll:true})
   }
@@ -155,7 +155,7 @@ export function homecoming(lens:Lens,title:()=>void,reprise:()=>void,memory:NaoM
     if(disposed||elapsed<end)return
     if(film.active)return film.toggle()
     reading=!reading
-    command.textContent=reading?'View photo':'Read note'
+    command.textContent=reading?'사진 보기':'쪽지 읽기'
     front.setAttribute('aria-hidden',String(reading))
     reverse.setAttribute('aria-hidden',String(!reading))
     turn.setAttribute('aria-pressed',String(reading))
@@ -208,7 +208,7 @@ export function homecoming(lens:Lens,title:()=>void,reprise:()=>void,memory:NaoM
         footer.hidden=true
         host.setAttribute('role','dialog')
         host.setAttribute('aria-modal','true')
-        host.setAttribute('aria-label','A photograph from Haven')
+        host.setAttribute('aria-label','헤이븐에서 온 사진')
         host.style.pointerEvents='auto'
         frame.removeAttribute('aria-hidden')
         card.style.pointerEvents='auto'

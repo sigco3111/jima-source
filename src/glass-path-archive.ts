@@ -144,7 +144,7 @@ const pin=(d:Draw,x:number,y:number,z:number,r:number,c:Hue)=>{
 
 function lock(root:Group,marks:number[]){
   const panel=at(root),device=at(panel),work=new Draw(),glow=new Draw(),rays=new Draw()
-  panel.name='Counterweighted seal'
+  panel.name='평형추 봉인'
   // The bronze face sits .1 m in front of the sill.
   work.beam([-1.99,1.69,0],[1.99,1.69,0],.37,3.41,lapis,up,.022)
   for(let i=-5;i<=5;i++){
@@ -163,7 +163,7 @@ function lock(root:Group,marks:number[]){
   const pointers=marks.map((mark,i)=>{
     const x=(i-1)*1.18,y=1.53
     const p=at(panel,[x,y,.32]),needle=new Draw(),gold=new Draw()
-    p.name='Brass needle '+(i+1)
+    p.name='놋쇠 바늘 '+(i+1)
     work.egg([x,y,.24],[.572,.572,.081],lapis,28,8)
     for(const [r,t,c] of [[.56,.027,brass],[.508,.014,rust],[.371,.011,tide],[.344,.011,brass]]){
       work.ring([x,y,.295],face,r,t,c,32,5)
@@ -184,7 +184,7 @@ function lock(root:Group,marks:number[]){
     }
     needle.egg([0,0,.078],[.092,.092,.047],brass,12,6)
     gold.egg([0,0,.111],[.051,.051,.026],shell,10,5)
-    mount(p,needle,'paint','Axle and counterweight',false)
+    mount(p,needle,'paint','축과 평형추',false)
     const hand=material('sun')
     mount(p,gold,hand,'Pointer',false,false)
     const a=mark*PI/2,u=x+.44*sin(a),v=y+.44*cos(a)
@@ -193,10 +193,10 @@ function lock(root:Group,marks:number[]){
     glow.egg([u-.022,v+.021,.425],[.03,.03,.016],0xf2ffff,8,4)
     proof.ring([x,y,.322],face,.515,.023,mint,32,4)
     for(const s of [-1,1])pin(proof,x+s*.186,y+.56,.345,.053,cream)
-    const lit=mount(device,proof,'sun','Sealed circuit',false,false)
+    const lit=mount(device,proof,'sun','봉인된 회로',false,false)
     return {p,lit,hand}
   })
-  mount(device,glow,'sun','Lens projection',false,false)
+  mount(device,glow,'sun','렌즈 투영',false,false)
   // The lens throws a brief fan of light from the middle eye across the seal.
   for(let j=0;j<24;j++){
     const a=j*TAU/24,reach=.76+.23*sin(j*3.2)
@@ -210,10 +210,10 @@ function lock(root:Group,marks:number[]){
   wave.material.transparent=true
   wave.material.depthWrite=false
   wave.material.forceSinglePass=true
-  mount(panel,work,'paint','Hammered bronze and blue enamel')
+  mount(panel,work,'paint','두들긴 청동과 푸른 에나멜')
   const shutter=new Draw()
   shutter.beam([-1.99,1.69,0],[1.99,1.69,0],.37,3.41,lapis,up,.022)
-  const shut=mount(root,shutter,'paint','Far seal',false)
+  const shut=mount(root,shutter,'paint','먼 봉인',false)
   let raised=true,distant=false
   function show(){
     panel.visible=raised&&!distant
@@ -222,7 +222,7 @@ function lock(root:Group,marks:number[]){
   const collar=new Draw()
   collar.ring([0,1.53,.43],face,.157,.028,0xffcd70,22,5)
   const socketLight=material('sun')
-  const socket=mount(panel,collar,socketLight,'Lens socket',false,false)
+  const socket=mount(panel,collar,socketLight,'렌즈 홈',false,false)
   return {
     project(on:boolean,phase:number){
       device.visible=on;socket.visible=!on
@@ -244,8 +244,8 @@ function lock(root:Group,marks:number[]){
 export function archive(root:Group,marks:number[]){
   const shell=new Draw(),trim=new Draw(),lights=new Draw(),detail=at(root)
   rotunda(shell,trim,lights)
-  mount(root,shell,'paint','The tide observatory')
-  mount(root,lights,'sun','Lantern glass',false,false)
-  mount(detail,trim,'paint','Folded bronze leaves',false)
+  mount(root,shell,'paint','조수 관측소')
+  mount(root,lights,'sun','등잔 유리',false,false)
+  mount(detail,trim,'paint','접힌 청동 잎',false)
   return {...lock(root,marks),detail}
 }

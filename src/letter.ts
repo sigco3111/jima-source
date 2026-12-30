@@ -79,7 +79,7 @@ function chart(c:CanvasRenderingContext2D){
 // A folded scrap of a chart, between a jar and the curlfin. The edge on
 // the wooden bench is a hinge. The loose corner catches each footstep.
 export function fieldNote(w:World,open:(speech:Speech)=>void,remember:(turned:boolean)=>void):Update{
-  const desk=w.root.getObjectByName('The spiral house')!
+  const desk=w.root.getObjectByName('나선의 집')!
   const leaf=at(desk,[1.819,.7678,-.365],-1.676)
   const page=print(leaf,240,156,chart,0,4)
   page.material.side=T.DoubleSide
@@ -93,16 +93,16 @@ export function fieldNote(w:World,open:(speech:Speech)=>void,remember:(turned:bo
   page.castShadow=true
   const a=page.geometry.attributes.position
   const anchor=at(leaf,[0,.04,0])
-  anchor.name='Read the folded chart'
+  anchor.name='접힌 도표를 읽는다'
   let hover=0,raised=false
   w.addAction({anchor,reach:2.1,radius:.139,focus:v=>raised=v,use(){
     remember(false)
-    open({speaker:'A note in the margin',text:'Mist over the turn again. Momo, if Kei comes in before I’m back, give me a call. I’ll be on the salve trail.   — Nao',
-      choices:['Turn the chart over','Fold it away'],select:i=>{
+    open({speaker:'여백의 쪽지',text:'또 그 모퉁이에 안개가 꼈어. 모모, 내가 돌아오기 전에 게이가 들어오면 불러 줘. 나는 연고 길에 있을게. — 나오',
+      choices:['도표를 뒤집는다','접어서 넣는다'],select:i=>{
         if(i!==0)return
         remember(true)
-        open({speaker:'The other side',text:'Three little bells. To send a light to the lost, ring them as the day begins. A wave, a wing, and at last the sun.',
-          choices:['Fold it away'],select:()=>{}})
+        open({speaker:'뒷면',text:'작은 종 세 개. 길 잃은 이에게 불빛을 보내려면 날이 밝을 때 이렇게 울려라. 파도, 날개, 그리고 마지막 태양.',
+          choices:['접어서 넣는다'],select:()=>{}})
       }})
   }})
   return (t,dt,eye)=>{

@@ -25,7 +25,7 @@ function setup(reunion=()=>false,chimed=()=>false){
   const pilot=gait.pilot,eye=camera.position,anchor=new Group()
   anchor.name='Guide the guardian'
   const cabin=new Group(),momo=new Group()
-  cabin.name='The spiral house'
+  cabin.name='나선의 집'
   momo.name='Greet Momo'
   root.add(anchor,cabin,momo)
   const pearl:Action={anchor,reach:3.57,radius:.49,use:()=>gait.takePearl(),enabled:()=>!pilot.active}

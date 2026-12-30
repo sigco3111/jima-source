@@ -104,7 +104,7 @@ export function crossingPrint(actions:Controls):Screen|undefined{
     stage.classList.add('interrupted')
     const button=document.createElement('button')
     button.type='button'
-    button.textContent='Retry film'
+    button.textContent='필름 다시 만들기'
     button.onclick=e=>{e.stopPropagation();retry()}
     message.replaceChildren(button)
   }

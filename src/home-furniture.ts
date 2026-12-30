@@ -512,7 +512,7 @@ function seaChest(w:World,id:number,f:Fittings){
   pad(f,[-.347,.404,0],.287,.049,.24,0xffe8cb,main)
   pad(f,[-.347,.503,0],.29,.05,.24,0xffffff,dye,true)
   keepsakes(f,id)
-  const lift=lever(w,f.group,[0,.561,.36],['Open the sea chest','Close the sea chest'],'hatch',5.58,'chest')
+  const lift=lever(w,f.group,[0,.561,.36],['바다 상자 열기','바다 상자 닫기'],'hatch',5.58,'chest')
   return (dt:number)=>{hinge.rotation.x=-1.331*lift(dt)}
 }
 

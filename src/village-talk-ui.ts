@@ -48,7 +48,7 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
             <div class="answers" id="suggestions" role="group" aria-label="추천 답변" hidden></div>
             <div class="entry">
               <button class="compass" type="button" aria-controls="suggestions" aria-expanded="false" aria-keyshortcuts="ArrowUp">${compass}</button>
-              <input id="message" type="text" title="Press / to type. Residents can remember personal details in this save. Say “forget me” to clear them for this person." aria-label="보낼 말" maxlength="240" enterkeyhint="send">
+              <input id="message" type="text" title="입력하려면 / 를 누르세요. 주민들은 이 저장 안에서 개인적인 이야기를 기억합니다. 이 사람에게서 지우려면 “잊어줘”라고 말하세요." aria-label="보낼 말" maxlength="240" enterkeyhint="send">
               <button type="button" class="mic" aria-pressed="false" hidden>${lineArt('M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8 22h8')}${lineArt('M6 6H18V18H6Z')}</button>
               <button type="submit" class="send" aria-label="보내기" disabled><span>보내기</span> ${lineArt('M3 4L22 12L3 20L6 12ZM6 12H15')}</button>
             </div>
@@ -78,7 +78,7 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
       ready()
       if(send&&!draft&&combined.length<=input.maxLength&&!form.hidden)form.requestSubmit()
       else{
-        status(combined.length>input.maxLength?'Shortened to 240 characters. Review before sending.':'Edit your words or send when ready.')
+        status(combined.length>input.maxLength?'240자로 줄였어요. 보내기 전에 확인하세요.':'말을 고치거나 준비되면 보내세요.')
         focusInput()
       }
     },
@@ -88,8 +88,8 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
     recording=active
     transcribing=working
     mic.setAttribute('aria-pressed',String(active))
-    mic.title=active?'Stop and edit':working?'Cancel transcription':'Speak · Sends after 3 seconds of quiet. Tap again to edit.'
-    mic.setAttribute('aria-label',active?'Stop and edit':working?'Cancel transcription':'Speak a reply')
+    mic.title=active?'멈추고 고치기':working?'받아쓰기 취소':'말하기 · 3초 조용하면 보내요. 다시 누르면 고칠 수 있어요.'
+    mic.setAttribute('aria-label',active?'멈추고 고치기':working?'받아쓰기 취소':'Speak a reply')
     ready()
   }
   micState(false,false)
@@ -114,8 +114,8 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
     if(open&&(host.hidden||form.hidden||guide.disabled||composing))return
     answers.hidden=!open
     guide.setAttribute('aria-expanded',String(open))
-    guide.setAttribute('aria-label',open?'Hide suggestions':'Show suggestions')
-    guide.title=open?'Hide suggestions':'Show suggestions (↑)'
+    guide.setAttribute('aria-label',open?'추천 답변 숨기기':'추천 답변 보기')
+    guide.title=open?'추천 답변 숨기기':'추천 답변 보기 (↑)'
     if(open&&moveFocus)highlight(selected)
   }
   function compose(){
@@ -153,7 +153,7 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
   function display(original:boolean){
     reply.textContent=original?story:spoken
     reply.scrollTop=0
-    recall.title=original?'Show latest reply':'Show first line'
+    recall.title=original?'마지막 답 보기':'첫 줄 보기'
     recall.setAttribute('aria-label',recall.title)
     recall.setAttribute('aria-pressed',String(original))
     overflow()
@@ -170,13 +170,13 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
     frame.classList.toggle('short',h<512)
     frame.classList.toggle('tight',h<300)
     if(h<260&&root.activeElement===input)input.scrollIntoView({block:'nearest'})
-    input.placeholder=w<360?'Reply…':w<470?'Say something…':'말 걸기: '+speaker.textContent+'…'
+    input.placeholder=w<360?'Reply…':w<470?'말을 걸어 보세요…':'말 걸기: '+speaker.textContent+'…'
   }
   function focusInput(){input.focus({preventScroll:true})}
   function expand(expanded:boolean,moveFocus=true){
     form.hidden=!expanded
     fold.setAttribute('aria-expanded',String(expanded))
-    fold.title=expanded?'Minimise conversation':'Write a reply'
+    fold.title=expanded?'대화 접기':'Write a reply'
     fold.setAttribute('aria-label',fold.title)
     frame.classList.toggle('folded',!expanded)
     if(!host.hidden)overflow()
@@ -205,7 +205,7 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
   function setVoiced(value:boolean){
     voiced=value
     voice.setAttribute('aria-pressed',String(voiced))
-    voice.title=voiced?'Turn voice off':'Turn voice on'
+    voice.title=voiced?'음성 끄기':'음성 켜기'
   }
   voice.onclick=()=>{
     setVoiced(!voiced)
@@ -272,7 +272,7 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
     more.hidden=scroll<=1
     const last=scroll-reply.scrollTop<2
     more.classList.toggle('last',last)
-    more.title=last?'Start of reply':'Read more'
+    more.title=last?'답변 시작':'더 읽기'
     more.setAttribute('aria-label',more.title)
   }
   function readPage(direction:number){

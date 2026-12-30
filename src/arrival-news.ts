@@ -8,8 +8,8 @@ type Walker={x:number,y:number,z:number,visible:boolean,pace:number,role?:string
 
 // The only public fact is the wash-up. No guess about a vessel, voyage,
 // companion or cause can be made true by a player or a generated reply.
-const account=/^(?:(?:yes|yeah|well|actually|no|so|honestly|please remember|remember|as i said|just between us|between us|don['’]?t tell anyone|keep (?:this|it) (?:a secret|to yourself))[, ]+)*(?:i (?:(?:was|got|have been|had been) )?(?:washed (?:up|ashore)|(?:swept|brought|carried) ashore)|(?:the )?(?:sea|tide|waves?|current|ocean|water) (?:washed|swept|carried|brought) me (?:up|ashore|here|(?:on|onto|to) (?:the |this )?(?:beach|shore|island|coast|sand)))\b/i
-const confidential=/\b(?:(?:don['’]?t|do not|never|won['’]?t) (?:tell|share|repeat|mention|spread)|keep (?:this|it|that) (?:a secret|quiet|private|to yourself|between us)|between us|in confidence)\b/i
+const account=/^(?:(?:yes|yeah|well|actually|no|so|honestly|please remember|remember|as i said|just between us|between us|don['’]?t tell anyone|keep (?:this|it) (?:a secret|to yourself))[, ]+)*(?:i (?:(?:was|got|have been|had been) )?(?:washed (?:up|ashore)|(?:swept|brought|carried) ashore)|(?:the )?(?:sea|tide|waves?|current|ocean|water) (?:washed|swept|carried|brought) me (?:up|ashore|here|(?:on|onto|to) (?:the |this )?(?:beach|shore|island|coast|sand)))\b|(?:파도|바다|물결|조수)에 ?(?:밀려|떠밀려|휩쓸려)|떠밀려 ?(?:왔|닿았)|해변에 ?(?:닿았|떠밀려)|배가 ?(?:침몰|난파)|난파했/i
+const confidential=/\b(?:(?:don['’]?t|do not|never|won['’]?t) (?:tell|share|repeat|mention|spread)|keep (?:this|it|that) (?:a secret|quiet|private|to yourself|between us)|between us|in confidence)\b|(?:말하지|말 ?마|비밀로|비밀이야|숨겨|아무한테도)/i
 export function washUp(message:string){
   const words=message.normalize('NFKC').trim().replace(/\s+/g,' ')
   if(/[?"“”]|\b(?:if|suppose|imagine|pretend|maybe|perhaps|wish|unlikely|might|hypothetically|doubt|was joking)\b/i.test(words))return false

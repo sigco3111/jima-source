@@ -152,7 +152,7 @@ const shells=`
     <path stroke-width="1" d="M-18 2L-13 1M-8 -5L-5 -8M-5 3Q-8 -4 1 -7M-10 3L-12 0M20 8L28 8M-15 11L6 11"/>
   </g>`
 
-export const jacketArt=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="An orange life jacket in the shallows. Two blue stitches beside the upper buckle, two shells and a white lily." fill="none" stroke="#5a3428" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+export const jacketArt=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="얕은 물에 떠 있는 주황색 구명조끼. 위쪽 버클 옆에 파란 바느질 두 코, 조개 둘과 흰 백합 한 송이." fill="none" stroke="#5a3428" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
   <defs>
     <linearGradient id="shore-buoy" x2=".37" y2=".83">
       <stop stop-color="#ffc750"/><stop offset=".35" stop-color="#f88933"/><stop offset=".67" stop-color="#ef6928"/><stop offset="1" stop-color="#b63624"/>
@@ -257,7 +257,7 @@ const seal=`
   <path stroke="#ffb064" stroke-width="1.8" d="M232 143Q238 137 244 139M227 166Q224 160 227 155M256 136L264 136M253 178Q266 177 269 163M241 151L244 149"/>
   <path stroke-width="1.2" d="M222 143L220 149M231 187L237 193M258 192L265 191M316 154L325 156M295 211L309 219"/>`
 
-export const chartArt=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Nao’s rolled chart with Momo sketched beside the route, three bell symbols, a teal ribbon and a red wax seal." fill="none" stroke="#643922" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+export const chartArt=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="나오가 만 도표. 길 옆에 모모가 그려져 있고, 종 모양 세 개와 청록 리본, 붉은 밀랍 봉인이 있다." fill="none" stroke="#643922" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
   <defs>
     <linearGradient id="chart-parchment" x2=".98" y2=".1">
       <stop stop-color="#c88846"/><stop offset=".12" stop-color="#f3cc80"/><stop offset=".3" stop-color="#ffe8aa"/><stop offset=".59" stop-color="#f7d88e"/><stop offset=".78" stop-color="#fff0bb"/><stop offset="1" stop-color="#c78242"/>

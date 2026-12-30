@@ -626,12 +626,12 @@ function paths({w,soil,trim,seed}:Yard){
 
 export function orchards(w:World,b:Boundaries,reduce:()=>boolean){
   const root=at(w.root)
-  root.name='Cradle fibre croft'
+  root.name='요람 섬유 밭'
   const yard:Yard={w,b,root,soil:new Draw(),posts:new Draw(),trim:new Draw(),under:new Draw(),
     crops:[],hem:[],seed:random(7173)}
   const base=w.ground(hubX,hubZ)
   const heart=at(root,[hubX,base,hubZ])
-  heart.name='The spindle moth'
+  heart.name='물레나방'
   b.block(hubX,hubZ,1.794)
   b.block(hubX+2.053,hubZ+1.419,.644)
   // Clear the complete delivery arc even if a visitor walks in while
@@ -649,11 +649,11 @@ export function orchards(w:World,b:Boundaries,reduce:()=>boolean){
   paths(yard)
   boughs(yard)
   const scatter=margins(yard)
-  yard.soil.build(root,'paint',false).name='Crescent beds'
-  yard.posts.build(root,'wood').name='Bound osiers'
-  yard.trim.build(root,'paint').name='Drying cloth'
+  yard.soil.build(root,'paint',false).name='초승달 밭'
+  yard.posts.build(root,'wood').name='묶은 버들가지'
+  yard.trim.build(root,'paint').name='말리는 천'
   const leaves=yard.under.build(root,'leaves',false)
-  leaves.name='Skirt leaves'
+  leaves.name='치마 잎'
   // Keep the pigmented vanes live all the way out to sea. Their vertex
   // colours encode the pleat, rim and tail flex, not a visible dye.
   const silk=at(root)
@@ -662,16 +662,16 @@ export function orchards(w:World,b:Boundaries,reduce:()=>boolean){
   const turn=loom(heart)
   const pull=threads(yard,flowers.tips,base)
   const view=groveHorizon(root,35,47,m=>{
-    if(m.name==='Crescent beds')return .391
-    if(m.name==='Bound osiers'||m.name==='Drying cloth')return .216
+    if(m.name==='초승달 밭')return .391
+    if(m.name==='묶은 버들가지'||m.name==='말리는 천')return .216
     if(m.name==='요람 섬유 · 뿌리 로제트')return .264
     if(m.name==='물레 받침'||m.name==='요람 축')return .192
-    if(m.name.startsWith('Spindle moth · ')&&m.name!=='방추나방 · 비단 빗')return .14
+    if(m.name.startsWith('물레나방 · ')&&m.name!=='방추나방 · 비단 빗')return .14
     return 0
   },silk)
   const skirts=distanceFade(leaves,25,34)
   const target=at(heart,[0,1.028,1.613])
-  target.name='Spin cradle fibre'
+  target.name='요람 섬유 잣기'
   let mode:'rest'|'spin'|'full'|'lift'='rest'
   let elapsed=0,delivered=0,focus=0,attending=false,yaw=0,front=false
   const sound=(cue:'seed'|'flutter'|'pet'|'chime')=>w.sound(cue,target.getWorldPosition(V()))
@@ -689,8 +689,8 @@ export function orchards(w:World,b:Boundaries,reduce:()=>boolean){
   }
   w.addAction(action)
   function prompt(){
-    target.name=action.label=delivered===3?'Cradle basket · full':
-      mode==='full'||mode==='lift'?'Bundle the silk':'Spin cradle fibre'
+    target.name=action.label=delivered===3?'요람 바구니 · 가득':
+      mode==='full'||mode==='lift'?'명주 묶기':'요람 섬유 잣기'
   }
   // Store progress as a fraction of one motion. Changing reduced motion
   // between sessions changes its speed without repeating a delivery.

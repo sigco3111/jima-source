@@ -140,7 +140,7 @@ function sharpener(h:Court){
   filings.geometry.boundingSphere=new T.Sphere(V(-.318,.031,.04),.626)
   const vertices=filings.geometry.getAttribute('position') as T.BufferAttribute
   vertices.setUsage(T.DynamicDrawUsage)
-  const turn=h.action('shears','Hone the shears',shift(hub,.144,.138,.147),'chime',3.39,.58,2.662,true)
+  const turn=h.action('shears','가위를 간다',shift(hub,.144,.138,.147),'chime',3.39,.58,2.662,true)
   h.motion.push((t,calm)=>{
     const age=t-turn.start
     const roll=smooth(0,3.338,age)

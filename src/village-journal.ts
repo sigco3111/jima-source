@@ -43,10 +43,10 @@ export function villageJournal(hooks:{hold:(open:boolean)=>void,met?:()=>readonl
       <header>
         <h2 id="title" tabindex="-1" autofocus aria-label="현장 일지">${bookArt}<span>현장 일지</span></h2>
         <div class="tabs" role="tablist" aria-label="일지 페이지">
-          <button role="tab" id="chart-tab" aria-controls="chart" aria-selected="true">${lineArt('M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21')}Map</button>
-          <button role="tab" id="people-tab" aria-controls="people" aria-selected="false" tabindex="-1">${lineArt('M2 20Q2 14 8 14Q14 14 14 20M11.5 8A3.5 3.5 0 1 1 4.5 8A3.5 3.5 0 1 1 11.5 8ZM15 5Q21 8 15 11M16 14Q21 14 22 20')}People</button>
-          <button role="tab" id="wildlife-tab" aria-controls="wildlife" aria-selected="false" tabindex="-1">${pawArt}Wildlife</button>
-          <button role="tab" id="memories-tab" aria-controls="memories" aria-selected="false" tabindex="-1">${lineArt('M5 5L17 2L21 18L9 21ZM5 9L2 10L5 22L13 20M9 12L11 9L14 11L16 8L18 13L10 15Z')}Memories</button>
+          <button role="tab" id="chart-tab" aria-controls="chart" aria-selected="true">${lineArt('M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21')}지도</button>
+          <button role="tab" id="people-tab" aria-controls="people" aria-selected="false" tabindex="-1">${lineArt('M2 20Q2 14 8 14Q14 14 14 20M11.5 8A3.5 3.5 0 1 1 4.5 8A3.5 3.5 0 1 1 11.5 8ZM15 5Q21 8 15 11M16 14Q21 14 22 20')}사람들</button>
+          <button role="tab" id="wildlife-tab" aria-controls="wildlife" aria-selected="false" tabindex="-1">${pawArt}생물</button>
+          <button role="tab" id="memories-tab" aria-controls="memories" aria-selected="false" tabindex="-1">${lineArt('M5 5L17 2L21 18L9 21ZM5 9L2 10L5 22L13 20M9 12L11 9L14 11L16 8L18 13L10 15Z')}기억</button>
         </div>
         <button class="close" title="닫기 (Esc)" aria-label="일지 닫기">${lineArt('M6 6L18 18M6 18L18 6')}</button>
       </header>
@@ -60,10 +60,10 @@ export function villageJournal(hooks:{hold:(open:boolean)=>void,met?:()=>readonl
           </div>
           <div class="atlas"><canvas role="img"></canvas></div>
           <div class="legend">
-            <span data-key="you">${keyArt.you}<b>당신</b></span><span>${keyArt.star}Selected</span>
+            <span data-key="you">${keyArt.you}<b>당신</b></span><span>${keyArt.star}고른 표지</span>
             <span data-key="course" hidden>${lineArt('M1 12H5M10 12H15M19 12H23M11 9L15 12L11 15')}<b>진행</b></span>
-            <span data-key="momo" class="crab">${pen.momo}Momo</span>
-            <span data-key="bear">${keyArt.bear}Latchback</span><span data-key="place">${keyArt.dot}Place</span>
+            <span data-key="momo" class="crab">${pen.momo}모모</span>
+            <span data-key="bear">${keyArt.bear}래치백</span><span data-key="place">${keyArt.dot}장소</span>
           </div>
         </div>
         <div class="leaf">
@@ -163,10 +163,10 @@ export function villageJournal(hooks:{hold:(open:boolean)=>void,met?:()=>readonl
     else{clearTimeout(timer);timer=undefined}
   }
   function map(){
-    get('.mapbar h3').textContent=sea?'바다 도표':course.hidden?'헤이븐과 해안':'Haven'
-    get('button.course span').textContent=sea?'Haven':'바다 도표'
+    get('.mapbar h3').textContent=sea?'바다 도표':course.hidden?'헤이븐과 해안':'헤이븐'
+    get('button.course span').textContent=sea?'헤이븐':'바다 도표'
     course.setAttribute('aria-label',sea?'헤이븐 지도 보기':'바다 도표 보기')
-    get('[data-key="you"] b').textContent=here.turtle?'Turtle':'You'
+    get('[data-key="you"] b').textContent=here.turtle?'거북이':'당신'
     get('[data-key="course"]').hidden=!sea||!guidedCourse(here)
     get('[data-key="course"] b').textContent=here.goldAwake?'Course':'해 진 뒤'
     zoom.setAttribute('aria-pressed',String(closeup))
@@ -179,7 +179,7 @@ export function villageJournal(hooks:{hold:(open:boolean)=>void,met?:()=>readonl
     sea=showSea
     if(id!=='home'&&id!=='memory')selected=list.find(p=>p.id===id)!
     const {distance,compass,relative,angle,turn,toPier,atShoal}=placeBearing(here,selected)
-    get('.label span').textContent=id==='story'?'지금 이야기':id==='home'?'집 주소':id==='memory'?'Memory':'Landmark'
+    get('.label span').textContent=id==='story'?'지금 이야기':id==='home'?'집 주소':id==='memory'?'기억':'표지'
     get('.label svg').outerHTML=id==='home'?pen.home:starArt
     get('.note h3').textContent=selected.label
     get('.note p').textContent=selected.note
@@ -319,9 +319,9 @@ export function villageJournal(hooks:{hold:(open:boolean)=>void,met?:()=>readonl
   const pad=journalPad(key=>{
     dialog.classList.add('pad')
     if(key==='Escape')close()
-    else if(key==='Map'||key==='People'){
+    else if(key==='지도'||key==='사람들'){
       const current=tabs.findIndex(tab=>tab.tabIndex===0)
-      flip(tabs[(current+(key==='Map'?-1:1)+tabs.length)%tabs.length])
+      flip(tabs[(current+(key==='지도'?-1:1)+tabs.length)%tabs.length])
     }
     else if(key==='Enter'){
       if(root.activeElement instanceof HTMLButtonElement)root.activeElement.click()

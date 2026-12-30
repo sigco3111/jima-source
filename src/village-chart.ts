@@ -34,10 +34,10 @@ function storyNote(read:JournalReading){
   if(!read.turtle||!guidedCourse(read)||!read.goldAwake)return read.goal.note
   // A return can cross the gold lights, but only a piloted turtle dives.
   if(read.turtle.returning)return nearKey(read)?
-    'She’s heading home through the gold lights. Choose “Resume sailing” now to let her dive for the key.':
-    'She’s heading back to the wharf. Choose “Resume sailing” to take the helm and steer towards the gold lights.'
-  return nearKey(read)?'Gold lights gather beneath the shell. Let her dive for the acorn key.':
-    'Follow the gold dashes out from the wharf. The turtle will dive for the key among the lights.'
+    '거북이가 금빛 불빛 사이로 집으로 가고 있어요. 지금 “항해 계속하기”를 골라 열쇠를 향해 잠수하게 해 주세요.':
+    '거북이가 부두로 돌아가고 있어요. “항해 계속하기”를 골라 키를 잡고 금빛 불빛 쪽으로 몰아 주세요.'
+  return nearKey(read)?'조개 아래로 금빛 불빛이 모여요. 도토리 열쇠를 향해 잠수하게 해 주세요.':
+    '부두에서 나가는 금빛 점선을 따라가세요. 거북이가 불빛 사이에서 열쇠를 향해 잠수할 거예요.'
 }
 
 // The footpaths are surveyed in world metres. Only the routes sketched
@@ -76,31 +76,31 @@ export function places(read:JournalReading):Place[]{
   return [
     {...read.goal,id:'story',note:storyNote(read)},
     {id:'momo',x:read.momo.x,z:read.momo.z,label:'Momo',
-      note:'Look for the little red pennant above the cabin. The steps are at the back of the shell.'},
-    {id:'beach',x:POOL.x,z:POOL.z,label:'Tide pool',
-      note:'I woke in the shallows among the lilies. Follow the sand west from Shell Beach to the pool between the rocks.'},
-    {id:'bridge',x:EXPANSE+ford.x,z:ford.z,label:'Stone bridge',
-      note:'The spring runs between the workshops and out to sea. Cross the stone arch to reach the market.'},
+      note:'선실 위의 작은 붉은 깃발을 찾아보세요. 계단은 등껍질 뒤쪽에 있어요.'},
+    {id:'beach',x:POOL.x,z:POOL.z,label:'물웅덩이',
+      note:'백합 사이 얕은 물에서 깨어났어요. 조개 해변에서 서쪽 모래를 따라 바위 사이 물웅덩이로 가세요.'},
+    {id:'bridge',x:EXPANSE+ford.x,z:ford.z,label:'돌다리',
+      note:'샘이 작업실 사이를 지나 바다로 흘러요. 돌아치를 건너면 시장이에요.'},
     {id:'hall',...springHall,label:'Spring Hall',
-      note:'Follow the market lane east. The road runs under the arch. The stairs on the left climb to the homes in the branches.'},
-    {id:'wharf',x:pier.x,z:pier.z,label:'Turtle wharf',
-      note:read.turtle?.returning?'The turtle is taking you back to the wharf. Choose “Resume sailing” to take the helm again.':
-        read.turtle?'Ask the turtle to return to the wharf. It knows the way back through the shallows.':
-        'Past the stone bridge, take the lane between the workshop and the stalls down to the sea. The turtle’s berth is on the right as you walk out on the pier.'},
-    {id:'terrace',x:EXPANSE+30.5,z:-34.5,label:'Upper terrace',
-      note:'Take the uphill lane west of the falls. The well is just below the path to the Long Table.'},
+      note:'시장 길을 따라 동쪽으로 가세요. 길은 아치 아래로 이어져요. 왼쪽 계단을 오르면 나뭇가지 위 집들이 있어요.'},
+    {id:'wharf',x:pier.x,z:pier.z,label:'거북 부두',
+      note:read.turtle?.returning?'거북이가 당신을 부두로 데려다주고 있어요. “항해 계속하기”를 골라 다시 키를 잡으세요.':
+        read.turtle?'거북이에게 부두로 돌아가 달라고 하세요. 얕은 물길을 되돌아가는 길을 알아요.':
+        '돌다리를 지나 작업실과 좌판 사이 길로 바다까지 내려가세요. 부두로 걸어 나가면 오른쪽에 거북이 자리가 있어요.'},
+    {id:'terrace',x:EXPANSE+30.5,z:-34.5,label:'위쪽 테라스',
+      note:'폭포 서쪽 오르막길로 가세요. 우물은 긴 식탁으로 가는 길 바로 아래에 있어요.'},
     {id:'cape',x:exposureVisitor.x,z:exposureVisitor.z,label:'달곶',
       note:read.exposed?
-        'Walk east along the Long Table. Follow the path beside the Supper Bell past the brass camera to the silver wolf.':
-        'Walk east along the Long Table. Take the path beside the Supper Bell and look through the brass camera towards the white lilies.'},
-    {id:'reading',x:EXPANSE+20.18,z:-36.74,label:'West hillside',
-      note:'Turn west at the top of the climb. At the mosaic, take the north path to the reading room or the south path to the tea veranda.'},
-    {id:'bank',x:bankTurn[0],z:bankTurn[1],label:'North bank',
-      note:'Pass the sea almond below the tea veranda. Look for wooden stairs on the houses.'},
+        '긴 식탁을 따라 동쪽으로 걸으세요. 저녁 종 옆 길로 놋쇠 사진기를 지나 은빛 늑대까지 가세요.':
+        '긴 식탁을 따라 동쪽으로 걸으세요. 저녁 종 옆 길에서 놋쇠 사진기로 흰 백합 쪽을 보세요.'},
+    {id:'reading',x:EXPANSE+20.18,z:-36.74,label:'서쪽 언덕',
+      note:'오르막 끝에서 서쪽으로 도세요. 모자이크 앞에서 북쪽 길은 독서실, 남쪽 길은 차 테라스로 이어져요.'},
+    {id:'bank',x:bankTurn[0],z:bankTurn[1],label:'북쪽 기슭',
+      note:'차 테라스 아래 바다 아몬드 나무를 지나세요. 집들의 나무 계단을 찾아보세요.'},
     {id:'fields',x:approachX,z:approachZ,label:'해살골 밭',
-      note:'Where Momo’s trail bends north in Windwood, take the uphill fork. Walk beneath the stone arch to the drying porch.'},
+      note:'바람숲에서 모모의 길이 북쪽으로 휘는 곳, 오르막 갈림길로 가세요. 돌아치 아래로 걸어 말리는 마루로 가세요.'},
     {id:'bear',x:bear.x,z:bear.z,label:'Latchback',
-      note:'Find Latchback beside the drying porch at Sunfold. His round belly door has a brass lock.'}
+      note:'해살골의 말리는 마루 옆에서 래치백을 찾으세요. 동그란 배 문에 놋쇠 자물쇠가 있어요.'}
   ]
 }
 
@@ -109,7 +109,7 @@ export function direction(from:JournalReading,to:Spot){
   const distance=Math.round(Math.hypot(dx,dz)),angle=Math.atan2(dx,-dz)
   const octant=(a:number)=>(Math.round(a*8/TAU)%8+8)%8
   const compass=['N','NE','E','SE','S','SW','W','NW'][octant(angle)]
-  const relative=['Ahead','오른쪽 앞','On your right','오른쪽 뒤','뒤','왼쪽 뒤','On your left','왼쪽 앞'][octant(angle+from.yaw)]
+  const relative=['앞','오른쪽 앞','오른쪽','오른쪽 뒤','뒤','왼쪽 뒤','왼쪽','왼쪽 앞'][octant(angle+from.yaw)]
   const turn=Math.round(Math.atan2(Math.sin(angle+from.yaw),Math.cos(angle+from.yaw))*360/TAU)
   return {distance,compass,relative,angle,turn}
 }

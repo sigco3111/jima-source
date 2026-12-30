@@ -150,7 +150,7 @@ function prow(s:number) {
     <path d="M139 114Q156 85 137 82C121 80 131 99 123 95Q125 77 132 76Q155 64 152 104Z" fill="url(#mem-sail-gold)"/>
   </g>`
 }
-export const sailArt = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="First Boat on the garden terrace. Three handprints on its open sail, with two blue stitches beside the red hand." stroke-linecap="round" stroke-linejoin="round">
+export const sailArt = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="정원 테라스의 첫 배. 펼친 돛에 손자국 세 개가 있고, 붉은 손 옆에 파란 바느질 두 코가 있다." stroke-linecap="round" stroke-linejoin="round">
   ${gold('mem-sail-gold')}
   <path d="M13 117Q30 89 50 89Q58 43 90 56Q122 11 151 35Q206 11 235 29Q278 23 292 59Q308 53 325 77L308 80L346 84Q333 118 311 123L329 134L262 141L51 147Z" fill="#71c4be" opacity=".23"/>
   <path d="M16 104Q30 71 62 77Q71 65 79 69Q94 31 130 51L197 109H13M240 88Q251 47 277 63Q291 48 301 74Q321 65 333 85Z" fill="#fffdf1" opacity=".82"/>
