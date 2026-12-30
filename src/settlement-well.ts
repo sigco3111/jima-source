@@ -126,7 +126,7 @@ function boughs(h:Court,lights:Draw){
       }
     }
   }
-  mount(h.root,bark,barkMaterial(),'The branches of the name tree')
+  mount(h.root,bark,barkMaterial(),'이름나무 가지')
 }
 
 function paving(h:Court){
@@ -225,7 +225,7 @@ function basin(h:Court){
   water.sheet(48,8,(u,v)=>body(TAU*u,.27+1.28*v,.424+.005*sin(12*PI*u+v*11)),(u,v)=>
     col(deep).lerp(col(0x48cfce),.372+.35*sin(PI*v)+.14*sin(17*v+4*PI*u)+.101*cos(8*PI*u-8*v)))
   const glaze=material('sun')
-  mount(h.root,water,glaze,'Collected rain',false,false)
+  mount(h.root,water,glaze,'모은 빗물',false,false)
   h.motion.push((_,_calm,dusk)=>glaze.color.setScalar(.82-.52*dusk))
 }
 
@@ -248,9 +248,9 @@ function feed(h:Court,lights:Draw){
   }
   wheel.egg(V(),[.111,.111,.089],honey,12,6)
   wheel.egg(V(0,0,.071),[.077,.077,.042],foam,10,5)
-  const handle=mount(h.root,wheel,'paint','Brass water gate')
+  const handle=mount(h.root,wheel,'paint','놋쇠 물문')
   handle.position.copy(hub)
-  const response=h.action('water','Water the name tree',hub,'splash',4.6,.48,2.71,true)
+  const response=h.action('water','이름나무에 물 주기',hub,'splash',4.6,.48,2.71,true)
   const channels=new Draw(),fans=new Draw(),rings=new Draw()
   const starts:number[]=[]
   for(const s of [-1,1]){
@@ -281,9 +281,9 @@ function feed(h:Court,lights:Draw){
     }
   }
   const light=material('sun'),flow=material('sun')
-  mount(h.root,lights,light,'Lamps in the family cups',false,false)
-  const fall=mount(h.root,channels,flow,'Water from the two cuttings',false,false)
-  const ripples=mount(h.detail,rings,flow,'Twin ripples',false,false)
+  mount(h.root,lights,light,'가족 잔 속의 등불',false,false)
+  const fall=mount(h.root,channels,flow,'두 꺾꽂이에서 온 물',false,false)
+  const ripples=mount(h.detail,rings,flow,'쌍둥이 물결',false,false)
   const drops=mount(h.detail,fans,flow,'Spray',false,false)
   const colours=fall.geometry.getAttribute('color') as T.BufferAttribute
   const still=colours.array.slice()

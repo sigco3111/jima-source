@@ -4,8 +4,8 @@ import {
 } from './luma-keepsake-kit.ts'
 
 export const courts:Stories={
-  'Kiln records':['Fan the firing samples','seed',
-    'The last tile has a paw mark. A warm Cinderback fell asleep on the test batch and gave us the perfect glaze.',(d,piece)=>{
+  '가마 기록':['소성 견본 부치기','seed',
+    '마지막 타일에 발자국이 있어. 따뜻한 신더백이 시험용 판 위에서 잠들어 우리에게 완벽한 유약을 남겼어.',(d,piece)=>{
     box(d,0,.059,0,.94,.118,.43,plum)
     box(d,0,.133,0,.81,.038,.33,gold)
     for(const i of [-1,0,1]){
@@ -20,8 +20,8 @@ export const courts:Stories={
       },(m,u,h)=>{m.rotation.z=-.445*i*h;m.position.y=(i===0?.052:.034)*h})
     }
   }],
-  'Pot house':['Throw a water jug','burble',
-    'Thumb in the neck, knuckle under the lip. The same dent fits my hand and my grandmother’s.',(d,piece)=>{
+  '도기 집':['물동이 물레질하기','burble',
+    '아가리에 엄지, 입술 밑에 손가락 관절. 그 자국이 내 손에도, 할머니 손에도 맞아.',(d,piece)=>{
     disc(d,0,0,0,.31,.089,sea)
     piece([0,.079,0],p=>{
       disc(p,0,0,0,.344,.061,copper)
@@ -32,8 +32,8 @@ export const courts:Stories={
       p.ring([.177,.394,0],face,.103,.029,lagoon,12,6)
     },(m,u,h,q)=>{m.rotation.y=q*2;m.scale.set(1-.11*h,1+.32*h,1-.11*h)})
   }],
-  'Coopers':['Ease the barrel lid','hatch',
-    'A baby tree in a pickle barrel. By the time it needs a bigger pot, the next barrel will be ready.',(d,piece)=>{
+  'Coopers':['통 뚜껑 열기','hatch',
+    '절임통 속의 어린 나무. 더 큰 화분이 필요할 때면 다음 통이 준비돼 있어.',(d,piece)=>{
     lathe(d,0,0,0,[[.256,0],[.306,.114],[.328,.233],[.304,.352],[.26,.443],[.224,.443],[.24,.29],[0,.245]],
       u=>tint(cedar,.85+.24*cos(TAU*5*u)),20)
     for(const y of [.073,.35])d.ring([0,y,0],up,.301,.026,sea,16,5)
@@ -46,8 +46,8 @@ export const courts:Stories={
       for(let i=0;i<3;i++)turn(p,0,0,i*2.3,()=>lance(p,[0,.207,0],[.26,.37,0],.122,[.025,.081,0],face,leaf,0xddf550))
     },(m,u)=>{m.scale.y=.198+.95*smooth(.205,.397,u)*(1-smooth(.592,.816,u))})
   }],
-  'Dye rooms':['Dip the indigo strip','splash',
-    'The cloth goes in the colour of milk. I still take it to the window to watch the blue climb up.',(d,piece)=>{
+  '염색방':['쪽빛 천 담그기','splash',
+    '천은 우유색으로 들어가. 나는 아직도 창가로 가져가 파란빛이 올라오는 걸 봐.',(d,piece)=>{
     bowl(d,0,0,0,.36,.27,cedar,blue)
     for(const s of [-1,1])line(d,[[s*.29,.13,0],[s*.29,.792,0]],.023,copper)
     piece([0,.736,0],p=>{
@@ -62,8 +62,8 @@ export const courts:Stories={
       m.scale.y=.013+.974*smooth(.193,.549,u)*(1-smooth(.773,1,u))
     })
   }],
-  'Pearl exchange':['Weigh the odd pearl','chime',
-    'The hollow one was a whistle. We gave the seller full weight and listened for it all the way down the street.',(d,piece)=>{
+  '진주 거래소':['이상한 진주 달기','chime',
+    '속이 빈 건 호루라기였어. 값을 다 쳐 주고 거리 끝까지 그 소리를 들었지.',(d,piece)=>{
     disc(d,0,0,0,.209,.064,plum)
     disc(d,0,.046,0,.044,.551,copper)
     bead(d,0,.594,0,.074,red)
@@ -80,8 +80,8 @@ export const courts:Stories={
       else for(const x of [-.056,.056])bead(p,x,-.277,0,.061,gold)
     },(m,u,h,q)=>{const a=tilt(h,q);m.position.set(.371*s*cos(a),.371*s*sin(a),0)})
   }],
-  'Tide baths':['Stir the tide pool','burble',
-    'The warmest pool used to be for aching hands. One winter a frog moved in. We built him his own.',(d,piece)=>{
+  '조수 목욕탕':['조수 웅덩이 휘젓기','burble',
+    '제일 따뜻한 웅덩이는 아픈 손을 위한 거였어. 어느 겨울 개구리가 들어와서 그를 위한 웅덩이를 따로 만들었지.',(d,piece)=>{
     bowl(d,0,0,0,.431,.219,sea,lagoon)
     for(let i=0;i<11;i++)bead(d,.418*sin(i*TAU/11),.21,.418*cos(i*TAU/11),.072,i%2?0x87969b:0xb6aba1)
     piece([-.062,.161,0],p=>{
@@ -97,8 +97,8 @@ export const courts:Stories={
     piece([0,.232,0],p=>p.ring([0,0,0],up,.312,.014,mint,20,4),
       (m,u,h,q)=>{m.scale.setScalar(.22+.78*cos(q*2)**2);m.visible=h>.2},true)
   }],
-  'Dew library':['Raise the pressed leaf','flutter',
-    '“First drop of the morning.” A leaf from each garden, dated by the day its new sail caught water.',(d,piece)=>{
+  '이슬 도서관':['눌러 둔 잎 꺼내기','flutter',
+    '“아침 첫 방울.” 정원마다 잎 하나씩, 새 돛이 물을 받은 날짜를 적어 두었다.',(d,piece)=>{
     for(const s of [-1,1]){
       box(d,s*.222,.038,0,.448,.069,.599,sea)
       box(d,s*.209,.089,0,.4,.05,.55,ivory)
@@ -111,8 +111,8 @@ export const courts:Stories={
       for(const s of [-1,1])bead(p,s*.208,.27,.046,.045,mint)
     },(m,u,h)=>{m.rotation.x=-1.41+1.237*h})
   }],
-  'Salt clock':['Turn the salt clock','seed',
-    'One turn for a cup of tea, three for a loaf. On damp days we eat late.',(d,piece)=>{
+  '소금 시계':['소금 시계 돌리기','seed',
+    '한 바퀴면 차 한 잔, 세 바퀴면 빵 하나. 습한 날엔 늦게 먹는다.',(d,piece)=>{
     frame(d,.597,.833)
     piece([0,.418,.041],p=>{
       for(const s of [-1,1]){
@@ -127,8 +127,8 @@ export const courts:Stories={
     piece([0,.404,.044],p=>line(p,[[0,.127,0],[0,-.143,0]],.013,ivory),
       (m,u,h,q)=>{m.scale.y=h*(.83+.16*sin(q*8))+.003},true)
   }],
-  'West cistern':['Prime the hand pump','splash',
-    'The west garden gets the first bucket. It grew our shade when the wall was still too hot to touch.',(d,piece)=>{
+  '서쪽 물탱크':['손펌프 물 올리기','splash',
+    '서쪽 정원이 첫 양동이를 받는다. 담이 아직 뜨거워 손댈 수 없을 때 그 정원이 우리에게 그늘을 주었다.',(d,piece)=>{
     bowl(d,.182,0,0,.214,.147,sea,lagoon)
     disc(d,-.207,0,0,.161,.092,plum)
     disc(d,-.207,.058,0,.092,.535,lagoon)
@@ -141,8 +141,8 @@ export const courts:Stories={
     piece([.165,.332,0],p=>line(p,[[0,0,0],[0,-.217,0]],.026,mint,5),
       (m,u,h,q)=>{m.scale.set(.294+.706*h, .002+h, .294+.706*h);m.rotation.z=.093*sin(q*3)},true)
   }],
-  'Cloud reader':['Turn the cloud mobile','flutter',
-    '“If the little cloud catches the big one, go home.” My sister invented that rule to get us out of sweeping.',(d,piece)=>{
+  '구름 읽기':['구름 모빌 돌리기','flutter',
+    '“작은 구름이 큰 구름을 잡으면 집에 가자.” 언니가 청소에서 빠져나오려고 만든 규칙이야.',(d,piece)=>{
     disc(d,0,0,0,.23,.047,sea)
     line(d,[[0,.025,0],[0,.05,-.21],[0,.803,-.21],[0,.836,0]],.025,copper)
     piece([0,.729,0],p=>{

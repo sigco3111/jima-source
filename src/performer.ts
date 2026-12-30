@@ -25,7 +25,7 @@ export function actorPortrait(parent:T.Object3D&{shoulderFrame?:T.Quaternion},id
   const bald=look.hair===7
   const cuts=[10,6,12,8,11]
   const cut=cuts[look.hair]??look.hair
-  const hair=bald?undefined:estuaryHair(group,cut,new T.Color(look.hairColor),look.face,look,subject.study,detail,ready?.['Haven hair'])
+  const hair=bald?undefined:estuaryHair(group,cut,new T.Color(look.hairColor),look.face,look,subject.study,detail,ready?.['헤이븐 머리'])
   if(look.accessory)furnish(group,look,subject.study)
   subject.canopy.value=+!!hair
   let started=false

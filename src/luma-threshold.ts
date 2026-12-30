@@ -99,7 +99,7 @@ export function sliding(w:World,city:Group,p:LumaScreen,reduced:()=>boolean):Upd
     const remain=p.target-p.split
     if(remain)p.split+=Math.sign(remain)*Math.min(abs(remain),dt*(reduced()?5.8:1.95))
     if(root.visible){
-      anchor.name=action.label=p.target?'Close the screens':'Open the screens'
+      anchor.name=action.label=p.target?'덧창 닫기':'덧창 열기'
       right.position.x=(.5+p.split)*p.half
       left.position.x=-right.position.x
     }

@@ -88,7 +88,7 @@ function lining(b:Marks,a:LumaLot,id:number){
         t.beam([0,1.8,z+.062],[.64*cos(theta),1.8+.64*sin(theta),z+.062],.046,.048,gold)
       }
       flower(t,0,1.8,z+.092,.211,ivory)
-    }else if(a.name==='Post house'){
+    }else if(a.name==='우체집'){
       // A winged envelope worked in narrow strips of gilt cloth.
       panel(t,0,1.792,z+.021,1.035,.643,ivory)
       for(const s of [-1,1]){

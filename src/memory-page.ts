@@ -27,15 +27,15 @@ export function memoryLocation({id,site}:Memory,state:Recollection):Mark|Place{
     case 'leaf':return 'bear'
     case 'bells':{
       const [x,z]=atShrine(0,-2.02)
-      return mark({x:EXPANSE+x,z},'Cross the stone bridge into Haven. Turn left into the bell court beside the market.')
+      return mark({x:EXPANSE+x,z},'돌다리를 건너 헤이븐으로 들어가. 시장 옆 종의 마당에서 왼쪽으로 돌아.')
     }
     case 'sail':return mark({x:keepsake.x,z:watchPull.z},
-      'Take the uphill lane west of the falls. Face the little boat from the path and look up at the sail.')
+      '폭포 서쪽 오르막길로 가. 길에서 작은 배를 마주 보고 돛을 올려다봐.')
     case 'prints':return mark(exposureVisitor,
-      'Follow the path beside the Supper Bell to Moon Cape. Stand behind the brass camera, facing the wolf.')
+      '저녁 종 옆 길을 따라 달곶으로 가. 놋쇠 사진기 뒤에 서서 늑대를 마주 봐.')
     case 'lantern':return mark(watchPull,state.storm?
-      'From the little boat, take the lane downhill. Follow the road to Shell Beach, then head west to the pool among the lilies.':
-      'Face the lantern on the little boat. Look below the glass and pull the brass ring when you’re ready to call the storm.')
+      '작은 배에서 내리막길로 가. 조개 해변까지 이어진 길을 따라간 다음 서쪽 백합 사이 물웅덩이로 가.':
+      '작은 배의 등잔을 마주 봐. 유리 아래를 보고, 폭풍을 부를 준비가 되면 놋쇠 고리를 당겨.')
   }
 }
 
@@ -49,7 +49,7 @@ export function memoryPage(page:HTMLElement,locate:(to:Mark|Place)=>void){
         <button>${pin}<span></span>${arrows}</button>
       </div>
     </article>
-    <div class="contact" role="group" aria-label="Choose a memory"></div>`
+    <div class="contact" role="group" aria-label="기억 고르기"></div>`
   const strip=page.querySelector<HTMLElement>('.contact')!
   const spread=page.querySelector('article')!,picture=page.querySelector('.watercolour')!
   const title=page.querySelector('h3')!,text=page.querySelector('p')!,detail=page.querySelector('em')!
@@ -89,7 +89,7 @@ export function memoryPage(page:HTMLElement,locate:(to:Mark|Place)=>void){
         text.textContent=memory.text
         detail.textContent=memory.accent
         label.textContent=index(n+1)+'  /  '+memory.site
-        link.querySelector('span')!.textContent='Show on map'
+        link.querySelector('span')!.textContent='지도에서 보기'
         link.onclick=()=>locate(memoryLocation(memory,state))
         select(n)
       }

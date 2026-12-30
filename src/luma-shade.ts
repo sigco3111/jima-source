@@ -180,7 +180,7 @@ export function gateShade(b:Marks,east:boolean){
  * open halls' projecting market counters, including the kitchen court. */
 export function wallShade(b:Marks,a:LumaLot){
   if(a.x>205&&a.x<234||a.w<6||a.d<6)return
-  const tea=a.name==='Tea steps',rng=random(Math.round(a.x*753+a.z*239))
+  const tea=a.name==='차 계단',rng=random(Math.round(a.x*753+a.z*239))
   const d=b.trim,edge=a.w/2-.523
   if(edge<opening(a,true)/2+1.13)return
   turn(d,a.x,a.z+a.face*a.d/2,a.face===1?0:PI,()=>{
@@ -191,7 +191,7 @@ export function wallShade(b:Marks,a:LumaLot){
       if(tea)patch(d,rng,side*(edge-.73),.29,.462,0xffac65)
     }
   })
-  if(a.name==='Sunplum Kitchen'){
+  if(a.name==='해살자두 부엌'){
     turn(d,a.x-a.w/2,a.z,-PI/2,()=>{
       for(const z of [-4.7,-3.71,1.5,4.5,5.13])patch(d,rng,z,.234,.726,0xffbc7d)
     })

@@ -53,7 +53,7 @@ export function fieldWrist(wrist:Joint,base:Joint,roll:Joint,t:number):ReturnTyp
 export function wristFlow(c:Cage,f:Fit){
   const mm=.001*f.scale
   const sets:Joint[][]=[[],[]]
-  const labels=['Elbow','Upper roll','Lower roll','Radius','Carpus','Wrist']
+  const labels=['Elbow','위 롤','아래 롤','Radius','Carpus','Wrist']
   const side:number[]=[]
   let found=0
   for(let i=0;i<c.weights.length&&found<12;i++){

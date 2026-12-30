@@ -265,7 +265,7 @@ export function addSky(root:T.Object3D,art:Art){
     fragmentShader:shader
   })
   const dome=new T.Mesh(new T.SphereGeometry(1,32,16),mat)
-  dome.name='The silk aurora'
+  dome.name='비단 오로라'
   dome.frustumCulled=false
   dome.renderOrder=40
   root.add(dome)

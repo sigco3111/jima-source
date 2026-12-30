@@ -133,22 +133,22 @@ export function havenTrail({w,bounds,art,small,calm,tell,active,ticks,chimed,int
     if(current?.active){
       const {x,z}=w.camera.position
       if(Math.hypot(x-returnClue.x,z-returnClue.z)<3.2)return {...returnClue,
-        note:'Stand among the lilies and look out to sea. Follow the tide when you’re ready to go home.'}
+        note:'백합 사이에 서서 바다를 바라봐. 집으로 갈 준비가 되면 조수를 따라가.'}
       if(x<12)return {...returnClue,
-        note:'From Shell Beach, follow the sand west to the lilies between the rocks.'}
+        note:'조개 해변에서 모래길을 따라 서쪽으로 가면 바위 사이 백합이 나와.'}
       if(x>turningCourt.x-4&&Math.hypot(GUARD.x-turningCourt.x,GUARD.z-turningCourt.z)<1)return {...returnClue,
-        note:'Take the lane down to Momo. Walk around her on the sea side and follow the winding road back to Shell Beach.'}
+        note:'모모에게 내려가는 길로 가. 바다 쪽으로 모모를 한 바퀴 돌고 구불구불한 길을 따라 조개 해변으로 돌아와.'}
       return returnClue
     }
-    if(glass&&ready())return {x:watchVisitor.x,z:watchVisitor.z,label:'The last light',note:glass.note()}
+    if(glass&&ready())return {x:watchVisitor.x,z:watchVisitor.z,label:'마지막 빛',note:glass.note()}
     const clue=tide.destination()
     if(clue)return clue
     if(w.camera.position.x<54&&GUARD.x<54&&!chimed()){
       if(introduced?.())return {...story.goal(),
-        note:'Follow the road east to Haven on foot or ride with Nao. Look left for the three bells just across the stone bridge.'}
+        note:'길을 따라 동쪽으로 걸어가거나 나오와 함께 가. 돌다리 건너 왼쪽에 종 세 개가 보여.'}
       if(!tide.hasLeaf())return {
-        x:GUARD.x,z:GUARD.z,label:'A house on the shore',
-        note:'I saw a roof moving above the trees. Follow the sandy path to the house and look for Nao.'
+        x:GUARD.x,z:GUARD.z,label:'해변가의 집',
+        note:'나무 위로 지붕이 움직이는 걸 봤어. 모래길을 따라 집으로 가서 나오를 찾아.'
       }
     }
     if(story.revealed&&!moon.solved)return moon.destination()

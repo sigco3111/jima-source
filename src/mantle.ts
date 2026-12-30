@@ -188,9 +188,9 @@ export function growMantle(w:World,room:T.Group,height:Profile):Update{
   cluster([-1.696,2.824,-3.282],1.172,12,0xffface,.368)
   cluster([.489,3.035,-3.275],.957,9,0xfff39e,.271)
   cluster([.507,4.136,1.719],1.336,12,0xffcf61)
-  growth.build(room,'leaves',false).name='Garden of the carapace'
-  g.build(room,'wood').name='Living carapace'
-  scales.build(room,'paint').name='Living carapace'
+  growth.build(room,'leaves',false).name='갑각의 정원'
+  g.build(room,'wood').name='살아 있는 갑각'
+  scales.build(room,'paint').name='살아 있는 갑각'
   trim.build(room,'paint',false)
   glass.build(room,'sun',false)
   return ()=>{}

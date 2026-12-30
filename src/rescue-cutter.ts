@@ -453,11 +453,11 @@ function signals(root:T.Group){
   box(scanner,0,-.016,0,1.596,.052,.22,orange)
   const bar=scanner.build(root,'paint')
   bar.position.set(0,4.319,.306)
-  bar.name='Radar sweep'
+  bar.name='레이더 훑기'
   rod(beacon,[0,3.861,2.316],[0,4.009,2.316],.163,0xffbb42,24)
   const flash=new T.MeshBasicMaterial({vertexColors:true})
   const lamp=beacon.build(root,flash,false,false)
-  lamp.name='Forward amber beacon'
+  lamp.name='앞쪽 호박빛 등불'
   const pulse={value:0}
   const flare=new T.Mesh(new T.PlaneGeometry(1.64,1.12),new T.ShaderMaterial({
     uniforms:{pulse},transparent:true,depthWrite:false,blending:T.AdditiveBlending,
@@ -478,14 +478,14 @@ function signals(root:T.Group){
         #include <colorspace_fragment>
       }`
   }))
-  flare.name='Beacon halo'
+  flare.name='등불 무리'
   flare.position.set(0,3.934,2.316)
   root.add(flare)
   const pennant=new Draw()
   pennant.sheet(19,5,(u,v)=>[0,5.86+(.28-.21*u)*(v-.5),-1.589-u*1.149],
     (u,v)=>u>.17&&u<.34?ivory:u>.83?marigold:orange)
   const flag=pennant.build(root,'paint')
-  flag.name='Rescue pennant'
+  flag.name='구조 깃발'
   const pos=flag.geometry.attributes.position as T.BufferAttribute
   pos.setUsage(T.DynamicDrawUsage)
   return (t:number,speed:number)=>{
@@ -597,7 +597,7 @@ function whiteWater(root:T.Group){
   m.forceSinglePass=true
   const mesh=new T.Mesh(g,m)
   mesh.frustumCulled=false
-  mesh.name='Bow lift and trailing foam'
+  mesh.name='뱃머리 들림과 끌리는 물거품'
   root.add(mesh)
   let last=-Infinity
   return (t:number,dt:number,speed:number)=>{
@@ -613,7 +613,7 @@ function whiteWater(root:T.Group){
 // before they shrink below a pixel on the distant approach.
 function enamel(){
   const finish=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide})
-  finish.name='Salt-worn enamel'
+  finish.name='소금에 닳은 에나멜'
   finish.customProgramCacheKey=()=> 'cutter-enamel'
   finish.onBeforeCompile=shader=>{
     shader.vertexShader='varying vec3 boat;\n'+shader.vertexShader
@@ -655,7 +655,7 @@ function enamel(){
  * Travel and swell belong to the shot so framing is reproducible on seek. */
 export function rescueCutter(){
   const root=new T.Group(),d=new Draw(),glass=new Draw(),lights=new Draw()
-  root.name='Coastal rescue · sunrise'
+  root.name='연안 구조 · 일출'
   hull(d)
   const head=cabin(d,glass)
   handrails(d)
@@ -664,12 +664,12 @@ export function rescueCutter(){
   const sweep=signals(root)
   const foam=whiteWater(root)
   const boat=d.build(root,enamel())
-  boat.name='Rescue hull and wheelhouse'
+  boat.name='구조 선체와 조타실'
   const look=lookout(boat.geometry,head)
   const panes=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.59,depthWrite:false})
   panes.forceSinglePass=true
-  glass.build(root,panes,false,false).name='Wheelhouse glazing'
-  lights.build(root,'sun',false,false).name='Navigation lights'
+  glass.build(root,panes,false,false).name='조타실 유리'
+  lights.build(root,'sun',false,false).name='항해등'
   return {root,tick:(t:number,dt:number,speed:number,still:boolean)=>{
     const clock=still?16:t
     look(clock)

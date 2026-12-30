@@ -32,21 +32,21 @@ export function trailState({w,bounds,calm,tell,hold,active,ticks}:TrailOptions){
   const bag=createSatchel({
     onChange:()=>bear.load(bag.total('chest')),
     onClose(){bear.open(false);hold(false)},
-    onPress(){bear.press();tell('Latchback pressed two stalks into a reed braid.')},
-    onFire(){kiln.start();tell('Cinderback draws a breath. Watch the glass in the coals.')},
+    onPress(){bear.press();tell('래치백이 줄기 두 개를 눌러 갈대 땋기를 만들었다.')},
+    onFire(){kiln.start();tell('신더백이 숨을 들이쉰다. 숯 속의 유리를 지켜봐라.')},
     onFollow(){
       bear.follow(!bear.following)
-      tell(bear.following?'Latchback will walk with you.':'Latchback will wait here.')
+      tell(bear.following?'래치백이 함께 걸어간다.':'래치백이 여기서 기다린다.')
     },
     following:()=>bear.following,
     onCall(){
       const ok=active()&&bear.call(eye.x,eye.z)
       if(ok)w.sound('call',eye)
-      tell(ok?'You hear the latch rattle.':'Find some open ground to call Latchback.')
+      tell(ok?'걸쇠가 달그락거리는 소리가 들린다.':'래치백을 부를 만한 트인 곳을 찾아라.')
     },
     met:()=>met
   })
-  const plants=harvest(w,bounds,bag,({kind,n})=>tell(itemName[kind]+'  × '+n+'   ·   In your satchel'),calm)
+  const plants=harvest(w,bounds,bag,({kind,n})=>tell(itemName[kind]+'  × '+n+'   ·   가방 안'),calm)
   const stair=leafStair(w,calm,tell)
   ticks.push(stair.tick)
   const archive=glassPath(w,bounds,()=>bag.has('lens'),tell,calm)
@@ -57,8 +57,8 @@ export function trailState({w,bounds,calm,tell,hold,active,ticks}:TrailOptions){
     use(){
       if(bag.collectLens()){
         kiln.clear();w.sound('chime',eye)
-        tell('Prism lens   ·   Sunlight catches in the glass. Follow the north road.')
-      }else if(bag.firing!==null)tell('The glass is still too hot to touch.')
+        tell('프리즘 렌즈   ·   유리에 햇살이 걸린다. 북쪽 길을 따라가라.')
+      }else if(bag.firing!==null)tell('유리가 아직 너무 뜨거워 손댈 수 없다.')
       else open('kiln')
     }
   }
@@ -68,10 +68,10 @@ export function trailState({w,bounds,calm,tell,hold,active,ticks}:TrailOptions){
     bag.tick(dt)
     kiln.tick(t,dt,view,pose,delta)
     if(cooling&&bag.ready){
-      tell('Cinderback nudges the prism lens towards you.')
+      tell('신더백이 프리즘 렌즈를 네 쪽으로 밀어 준다.')
       w.sound('chime',kiln.anchor.getWorldPosition(w.camera.position.clone()))
     }
-    hearth.label=bag.ready?'Take the prism lens':bag.firing!==null?'Check the glass':'Visit Cinderback'
+    hearth.label=bag.ready?'프리즘 렌즈 가져가기':bag.firing!==null?'유리 확인하기':'신더백에게 가기'
   })
 
   // The next marker follows the physical location of stored goods. A
@@ -79,17 +79,17 @@ export function trailState({w,bounds,calm,tell,hold,active,ticks}:TrailOptions){
   const go=(p:{x:number,z:number},label:string,note:string):Destination=>({x:p.x,z:p.z,label,note})
   function gather(kind:Find){
     const site=plants.find(kind),left=plants.record()[site.id]??0
-    const place=kind==='reed'?site.id==='bed'?'in the reed marsh':'north of the road to Luma':
-      kind==='sunplum'?site.id==='glen'?'in the orchard':'by the road':
-      site.id==='cove'?'on the salt shore':'on the main street in Luma'
+    const place=kind==='reed'?site.id==='bed'?'갈대 습지에서':'루마로 가는 길 북쪽':
+      kind==='sunplum'?site.id==='glen'?'과수원에서':'길가에서':
+      site.id==='cove'?'소금 해안에서':'루마 큰길에서'
     const label=itemName[kind]
     if(left>0){
-      const wait=left<=5?'in a moment':'in about '+Math.ceil(left/5)*5+' seconds'
-      return go(site,label,label+' will return '+place+' '+wait+'. Watch for the glint.')
+      const wait=left<=5?'곧':'약 '+Math.ceil(left/5)*5+' seconds'
+      return go(site,label,label+' 돌아온다 '+place+' '+wait+'. 반짝임을 살펴라.')
     }
-    const note=kind==='reed'?'Gather two salt reeds for the press. Golden tassels grow '+place+'.':
-      kind==='sunplum'?'Look for amber fruit '+place+'. The kiln keeper likes something sweet.':
-      'Collect a shard from the shell basin '+place+'.'
+    const note=kind==='reed'?'압착기용 소금 갈대 두 개를 모아라. 금빛 술이 자란다: '+place+'.':
+      kind==='sunplum'?'호박빛 열매를 찾아라: '+place+'. 가마지기는 단 걸 좋아한다.':
+      '조개 대야에서 조각을 모아라: '+place+'.'
     return go(site,label,note)
   }
   function destination():Destination{
@@ -97,18 +97,18 @@ export function trailState({w,bounds,calm,tell,hold,active,ticks}:TrailOptions){
       const {point,note}=stair.guide()
       return go(point,'Crownleaf',note)
     }
-    if(archive.stage>0||bag.has('lens'))return go(archive.marker,'Glass Archive',archive.hint)
-    const atChest=(item:Item)=>go(bear,'Latchback','Take the '+itemName[item].toLowerCase()+' from the living chest into your satchel.')
+    if(archive.stage>0||bag.has('lens'))return go(archive.marker,'유리 기록관',archive.hint)
+    const atChest=(item:Item)=>go(bear,'Latchback','가져가기: '+itemName[item].toLowerCase()+' 살아 있는 궤에서 가방으로.')
     if(bag.count('lens','chest'))return atChest('lens')
-    if(bag.firing!==null)return go(CINDERBACK,'Cinderback',bag.ready?'Take the cooled prism lens from the brass cradle.':'Stay near the kiln while the glass cools.')
+    if(bag.firing!==null)return go(CINDERBACK,'Cinderback',bag.ready?'식은 프리즘 렌즈를 놋쇠 받침에서 꺼내라.':'유리가 식는 동안 가마 옆에 있어라.')
     if(!bag.has('braid')){
       if(bag.count('braid','chest'))return atChest('braid')
       if(bag.count('reed')+bag.count('reed','chest')<2)return gather('reed')
-      return go(bear,'Latchback','Ask the wood bear to press the reeds into a braid. The clasp is on its flank.')
+      return go(bear,'Latchback','나무 곰에게 갈대를 땋아 달라고 해라. 걸쇠는 옆구리에 있다.')
     }
     if(!bag.has('sunplum'))return bag.count('sunplum','chest')?atChest('sunplum'):gather('sunplum')
     if(!bag.has('glass'))return bag.count('glass','chest')?atChest('glass'):gather('glass')
-    return go(CINDERBACK,'Cinderback','Follow the kiln smoke in Luma. Offer a braid, a sunplum and a shard of sea glass.')
+    return go(CINDERBACK,'Cinderback','루마의 가마 연기를 따라가라. 땋기와 해살자두, 바다 유리 조각을 바쳐라.')
   }
   function record(){
     return {met,stair:stair.save(),packs:bag.snapshot(),latch:bear.record(),growth:plants.record(),glass:archive.save()}

@@ -78,7 +78,7 @@ export function frameWatch(query:URLSearchParams){
   const host=document.createElement('div')
   host.hidden=true
   host.setAttribute('role','group')
-  host.setAttribute('aria-label','Frame timing over the latest '+capacity+' frames. F3 toggles the display.')
+  host.setAttribute('aria-label','최근 '+capacity+' 프레임의 타이밍. F3으로 표시 전환.')
   const root=host.attachShadow({mode:'open'})
   root.innerHTML=`<style>
     :host {

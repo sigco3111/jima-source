@@ -23,7 +23,7 @@ export function wolfMargin(x:number,z:number){
 // A single wash clipped against the same terrain triangles as the island.
 // Its ragged outer edge feathers into the long grass. No extra floor height.
 function earth(w:World,root:Group){
-  if(!w.root.getObjectByName('Cape and shallows'))return
+  if(!w.root.getObjectByName('곶과 얕은물'))return
   const bed=new Draw(),normals:number[]=[],{drape}=landSurface(w)
   const s=sin(wolfSite.yaw),c=cos(wolfSite.yaw)
   const wash=col(0x2e585c),teal=wash.toArray(),straw=col(0xc5c272).toArray()
@@ -54,12 +54,12 @@ function earth(w:World,root:Group){
   const bedMesh=bed.build(root,clay,false)
   bedMesh.geometry.setAttribute('normal',new Float32BufferAttribute(normals,3))
   bedMesh.renderOrder=1
-  bedMesh.name='Pressed grass'
+  bedMesh.name='눌린 풀'
 }
 
 export function moonGlade(w:World,bounds:Boundaries,_art:Art,small:boolean):Update{
   const root=new Group()
-  root.name='Moon lilies on the north terrace'
+  root.name='북쪽 테라스의 달 백합'
   w.root.add(root)
   earth(w,root)
   const slate=new Draw(),stems=new Draw(),flowers=new Draw(),seed=random(579)
@@ -126,11 +126,11 @@ export function moonGlade(w:World,bounds:Boundaries,_art:Art,small:boolean):Upda
   lily(4.17,1.32,.529,.064)
   lily(3.28,2.81,.89,-.134)
   lily(3.42,3.16,.556,.074)
-  trimTips(slate).build(root,'stone').name='Silver shale'
-  trimTips(stems).build(root,'paint',false).name='Sea holly'
+  trimTips(slate).build(root,'stone').name='은빛 셰일'
+  trimTips(stems).build(root,'paint',false).name='바다 감탕나무'
   const pearl=new MeshLambertMaterial({vertexColors:true,side:DoubleSide})
   pearl.name='paint'
-  trimTips(flowers).build(root,pearl,false).name='Pearl bells'
+  trimTips(flowers).build(root,pearl,false).name='진주 종'
   return (_time,_dt,eye)=>{
     const d=(eye.x-wolfSite.x)**2+(eye.z-wolfSite.z)**2
     root.visible=d<44**2

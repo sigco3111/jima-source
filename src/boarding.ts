@@ -6,7 +6,7 @@ export function openWorker(background=false){
   const memory=(navigator as Navigator&{deviceMemory?:number}).deviceMemory??0
   if((!background&&(navigator.hardwareConcurrency<6||memory<8))||typeof __CAST_WORKER__==='undefined'||!__CAST_WORKER__)return
   const url=URL.createObjectURL(new Blob([__CAST_WORKER__],{type:'text/javascript'}))
-  try{return new Worker(url,{name:'JIMA · backstage cast'})}
+  try{return new Worker(url,{name:'JIMA · 무대 뒤 출연진'})}
   finally{URL.revokeObjectURL(url)}
 }
 

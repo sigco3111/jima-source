@@ -448,6 +448,6 @@ export function furnish(parent:T.Object3D,look:Look,study:Study):void {
   else if(look.accessory===3)drops(d,look)
   else return
   const mesh=d.build(parent,fired(study))
-  mesh.name='Estuary · '+['','panto spectacles','hibiscus','tidepool drops'][look.accessory]
+  mesh.name='Estuary · '+['','팬토 안경','hibiscus','조수 웅덩이 물방울'][look.accessory]
   if(base&&look.hair!==7)pins.set(parent,{mesh,base})
 }

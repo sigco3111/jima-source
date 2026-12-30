@@ -176,9 +176,9 @@ function ferrules(cage:T.Mesh,y:number){
 export function dressLamps(room:T.Group){
   const map=bast()
   room.traverse(light=>{
-    if(!(light instanceof T.Mesh)||light.name!=='Husk lantern'||!light.parent)return
+    if(!(light instanceof T.Mesh)||light.name!=='껍질 등잔'||!light.parent)return
     const y=light.parent.children.find(o=>o instanceof T.Sprite)?.position.y
-    const cage=light.parent.getObjectByName('Wick cage')
+    const cage=light.parent.getObjectByName('심지 우리')
     if(y===undefined||!(cage instanceof T.Mesh))return
     const g=light.geometry,p=g.getAttribute('position'),uv=g.getAttribute('uv'),c=g.getAttribute('color')
     for(let i=0;i<uv.count;i++){
@@ -254,7 +254,7 @@ export function chimeLight(fittings:T.Group,glow:T.Color){
       bell.material.emissiveMap=map
       bell.material.emissive=glow
       bell.material.emissiveIntensity=2.94
-      bell.name='Hanging husks'
+      bell.name='매달린 껍질'
       geo.dispose()
     }
   }

@@ -4,8 +4,8 @@ import {
 } from './luma-keepsake-kit.ts'
 
 export const south:Stories={
-  'Water gate':['Draw the sluice','splash',
-    'A notch for each orchard row. Open the gate too far and you’ll float the hens all the way to the last tree.',(d,piece)=>{
+  '물문':['수문 열기','splash',
+    '과수원 두둑마다 홈이 하나. 문을 너무 많이 열면 닭들이 마지막 나무까지 떠내려가.',(d,piece)=>{
     box(d,0,.051,0,.859,.096,.711,plum)
     for(const s of [-1,1]){
       box(d,.333*s,.131,0,.091,.133,.711,cedar)
@@ -25,8 +25,8 @@ export const south:Stories={
       for(let i=0;i<6;i++)p.egg([.229*sin(i*2.24),.033,.046+i*.059],[.058,.017,.021],mint,6,4)
     },(m,u,h,q)=>{m.scale.z=.01+.989*smooth(.02,.939,h);m.position.y=.009*sin(5*q)*h})
   }],
-  'Meal house':['Lift the steamer lid','burble',
-    'One gold bun in each batch. Whoever finds it gets the crisp bits from the pan and has to wash the dishes.',(d,piece)=>{
+  '밥집':['찜솥 뚜껑 열기','burble',
+    '한 솥에 금빛 빵 하나. 그걸 찾은 사람은 팬에 남은 바삭한 조각을 먹고 설거지를 해야 해.',(d,piece)=>{
     bowl(d,0,0,0,.379,.217,cedar)
     for(let i=0;i<6;i++){
       const x=.215*sin(i*TAU/6),z=.215*cos(i*TAU/6)
@@ -40,8 +40,8 @@ export const south:Stories={
       p.ring([0,.178,0],face,.079,.024,red,12,5)
     },(m,u,h)=>{m.position.set(0,.341*h,-.15*h);m.rotation.x=.31*h})
   }],
-  'Candlers':['Kindle the wax lotus','wake',
-    'At the last light of the year we float a flower for each neighbour at sea. We save the wax for their return.',(d,piece)=>{
+  'Candlers':['밀랍 연꽃 밝히기','wake',
+    '한 해의 마지막 빛에 바다에 나간 이웃마다 꽃 한 송이를 띄운다. 그들이 돌아올 때를 위해 밀랍은 아껴 둔다.',(d,piece)=>{
     disc(d,0,0,0,.325,.077,sea)
     for(let i=0;i<10;i++)turn(d,0,0,i*TAU/10,()=>{
       lance(d,[0,.061,0],[0,.201,.408],.129,[0,-.039,0],up,red,rose)
@@ -54,8 +54,8 @@ export const south:Stories={
       p.egg([0,.094,.056],[.052,.093,.044],ivory,7,6)
     },(m,u,h,q)=>{m.scale.setScalar(.001+h*(.946+.054*sin(5*q)));m.rotation.z=.136*sin(4*q)},true)
   }],
-  'Oil press':['Press the plum stones','seed',
-    'Flesh to the kitchen, stones to the press. A season of eating keeps our reading lamps bright all winter.',(d,piece)=>{
+  '기름 압착기':['자두 씨앗 누르기','seed',
+    '과육은 부엌으로, 씨앗은 압착기로. 한 철 먹으면 겨우내 독서등이 밝다.',(d,piece)=>{
     disc(d,-.121,0,0,.292,.109,plum)
     bowl(d,-.121,.093,0,.291,.152,copper)
     for(let i=0;i<6;i++)bead(d,-.121+.178*cos(i*TAU/6),.224,.177*sin(i*TAU/6),.071,red)
@@ -71,8 +71,8 @@ export const south:Stories={
     piece([.294,.196,0],p=>p.egg([0,0,0],[.029,.043,.029],gold,7,5),
       (m,u,h,q)=>{m.visible=h>.88;m.position.y=-.052*(1-cos(4*q))},true)
   }],
-  'East loft':['Open the mist fan','flutter',
-    'This was my model for a folding garden sail. The first full-sized one took six of us to open.',(d,piece)=>{
+  '동쪽 다락':['안개 부채 펴기','flutter',
+    '접히는 정원 돛의 모형이야. 실제 크기 첫 번째 건 펴는 데 여섯 명이 필요했어.',(d,piece)=>{
     disc(d,0,0,0,.193,.074,plum)
     disc(d,0,.055,0,.047,.251,copper)
     bead(d,0,.269,.056,.073,red)
@@ -82,8 +82,8 @@ export const south:Stories={
       flower(p,0,.497,.036,.062,i%2?gold:red,5)
     },(m,u,h)=>{m.rotation.z=i*(.127+.364*h)})
   }],
-  'Cloud watch':['Call a pocket shower','splash',
-    'The littlest watcher used to report rain every morning. It took us a week to find the leaky sail above her chair.',(d,piece)=>{
+  '구름 관측':['국지 소나기 부르기','splash',
+    '제일 어린 관측자가 아침마다 비가 온다고 알렸어. 의자 위 새는 돛을 찾는 데 일주일이 걸렸지.',(d,piece)=>{
     bowl(d,0,0,0,.364,.143,lagoon,sea)
     line(d,[[0,.067,-.234],[0,.639,-.234],[0,.646,0]],.017,copper)
     cloud(d,0,.646,0,.384,ivory)
@@ -91,8 +91,8 @@ export const south:Stories={
       for(const x of [-.207,0,.207])p.egg([x,0,.095*(i-1)],[.034,.061,.034],i===1?lagoon:mint,6,4)
     },(m,u,h)=>{const t=(u*4+i/3)%1;m.position.y=-.467*t;m.scale.setScalar(.026+h*sin(t*PI))},true)
   }],
-  'Shell washers':['Rinse the spiral shells','splash',
-    'Shake each shell before washing. Last spring a crab came all the way home with me and pinched the soap.',(d,piece)=>{
+  '조개 씻는 곳':['나선 조개 헹구기','splash',
+    '씻기 전에 조개마다 흔들어 봐. 지난봄엔 게 한 마리가 집까지 따라와 비누를 집었어.',(d,piece)=>{
     bowl(d,0,0,0,.428,.238,sea,lagoon)
     for(const s of [-1,1])d.ring([s*.413,.174,0],face,.081,.022,copper,10,5)
     piece([0,.213,0],p=>{
@@ -110,8 +110,8 @@ export const south:Stories={
       }
     },(m,u,h,q)=>{m.position.y=.23*h;m.rotation.z=.183*sin(q*4)*h})
   }],
-  'Dyers':['Shake out the scarves','flutter',
-    'Those narrow stripes are the colours of our street, door by door. I’ll need another stripe in the spring.',(d,piece)=>{
+  'Dyers':['스카프 털기','flutter',
+    '저 좁은 줄무늬는 우리 거리 집집마다의 색이야. 봄이면 줄 하나를 더 넣어야겠어.',(d,piece)=>{
     frame(d,.858,.87)
     for(let i=-1;i<=1;i++)piece([.263*i,.791,.04],p=>{
       p.sheet(6,13,(u,v)=>[(u-.5)*.243,-.621*v,.042*sin(TAU*u)+.047*sin(TAU*v)],
@@ -119,8 +119,8 @@ export const south:Stories={
       for(let j=0;j<6;j++)line(p,[[(j-2.5)*.043,-.602,0],[(j-2.5)*.045,-.674,0]],.008,gold)
     },(m,u,h,q)=>{m.rotation.x=-h*(.364+.214*sin(3*q+i));m.rotation.y=.304*sin(3*q+i)*h})
   }],
-  'Charthouse':['Unroll the harbour chart','wake',
-    'My father drew an island for each loaf we carried. I rubbed one out every morning until Haven came in sight.',(d,piece)=>{
+  'Charthouse':['항구 도표 펴기','wake',
+    '아버지는 우리가 나른 빵마다 섬을 하나씩 그렸어. 헤이븐이 보일 때까지 매일 아침 하나씩 지웠지.',(d,piece)=>{
     line(d,[[-.441,.029,-.282],[.441,.029,-.282]],.029,gold)
     box(d,0,.022,0,.969,.041,.578,sea)
     piece([-.411,.049,0],p=>{
@@ -136,8 +136,8 @@ export const south:Stories={
       sail(p,0,.101,0,.226,.213,red)
     },(m,u,h,q)=>{m.position.set(.552*smooth(.207,.675,u)*(1-smooth(.675,.963,u)),.013,.047*sin(2*q));m.rotation.z=.128*sin(q*3)})
   }],
-  'Rain bell':['Swing the rain bell','chime',
-    'One call when the first sail fills. Two when the cisterns are full. After that we let the rain speak.',(d,piece)=>{
+  '비 종':['비 종 흔들기','chime',
+    '첫 돛이 차면 한 번. 물탱크가 차면 두 번. 그 뒤엔 비가 말하게 둔다.',(d,piece)=>{
     frame(d,.81,.886)
     piece([0,.794,0],p=>{
       line(p,[[0,0,0],[0,-.169,0]],.024,plum)

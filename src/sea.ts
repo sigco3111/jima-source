@@ -615,7 +615,7 @@ function shoreAtlas(chart:T.DataTexture,scene:T.Scene){
     field[i*4]=v
     bed[i]=4*v/255-3
   }
-  const terrain=scene.getObjectByName('Cape and shallows') as T.Mesh
+  const terrain=scene.getObjectByName('곶과 얕은물') as T.Mesh
   const points=terrain?.geometry.attributes.position
   if(points)for(let i=0;i<points.count;i++){
     const y=points.getY(i)

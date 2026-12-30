@@ -38,7 +38,7 @@ function book(root:Group,d:Draw){
   ink.egg([.034,.811,z+.337],[.055,.069,.024],0xffc867,9,6)
   ink.egg([.034,.811,z+.356],[.022,.034,.011],pearl,7,4)
   const seal=material('sun')
-  mount(root,ink,seal,'The schoolhouse bookmark',false,false)
+  mount(root,ink,seal,'학교 책갈피',false,false)
   return seal
 }
 
@@ -46,7 +46,7 @@ function book(root:Group,d:Draw){
 // the spar across two rising gables. The brass cap remains at the eave.
 function lanternShip(root:Group,lit:ReturnType<typeof material>){
   const model=at(root,[0,1.036,-5.8]),boat=new Draw(),lantern=new Draw()
-  model.name='The first school'
+  model.name='첫 학교'
   const hull=(u:number,h:number,s:number)=>{
     const x=2*u-1,k=Math.pow(Math.max(0,1-x*x),.65)
     return V((1.06+.22*h)*x,.325*h+.169*x**4,s*.399*(.22+.78*h)*k)
@@ -67,13 +67,13 @@ function lanternShip(root:Group,lit:ReturnType<typeof material>){
     line(boat,[[x,.33,0],[x,.93,0]],.047,oak)
     boat.egg([x,.918,0],[.077,.076,.074],brass,9,5)
   }
-  mount(model,boat,lit,'Planked brig and pivots',false)
-  mount(model,lantern,'sun','Cabin lanterns',false,false)
+  mount(model,boat,lit,'널빤지 범선과 회전축',false)
+  mount(model,lantern,'sun','선실 등잔',false,false)
   const arm=at(model,[.82,.918,0]),pole=new Draw()
   line(pole,[[0,0,0],[0,1.64,0]],.041,brass)
   pole.egg([0,1.64,0],[.064,.083,.066],0xffd77c,9,5)
   for(const y of [.13,1.27,1.46])pole.ring([0,y,0],up,.042,.014,oak,10,4)
-  mount(arm,pole,lit,'Foremast and ridge beam',false)
+  mount(arm,pole,lit,'앞돛대와 용마루 들보',false)
   const cloth=at(arm),sails=new Draw()
   const wind=(u:number,v:number)=>V(-.052-(1.537-.245*v)*u-.212*sin(v*PI),
     .008+1.31*v-.142*sin(u*PI)-.082*u,.2*sin(PI*u)*sin(PI*v))
@@ -94,7 +94,7 @@ function lanternShip(root:Group,lit:ReturnType<typeof material>){
       return wind(.47+r*sin(b),.53+1.1*r*cos(b)).add(V(0,0,.008))
     },coral)
   }
-  const sail=mount(cloth,sails,lit,'Reefing linen',false)
+  const sail=mount(cloth,sails,lit,'감는 리넨',false)
   const school=at(model,[0,.341,0]),walls=new Draw(),light=new Draw()
   walls.beam([-.74,.191,0],[.74,.191,0],.64,.372,cream)
   for(const s of [-1,1]){
@@ -105,8 +105,8 @@ function lanternShip(root:Group,lit:ReturnType<typeof material>){
       light.beam([x,.169,s*.34],[x,.296,s*.34],.131,.012,j===0?pearl:0xffcf70)
     }
   }
-  mount(school,walls,lit,'A school on the old deck',false)
-  mount(school,light,'sun','Light at the desks',false,false)
+  mount(school,walls,lit,'옛 갑판 위의 학교',false)
+  mount(school,light,'sun','책상 위의 빛',false,false)
   const eaves=at(model,[0,.923,0]),roof=new Draw()
   for(const s of [-1,1]){
     const tile=(u:number,v:number)=>V((u-.5)*1.71,-v*.276+.072*v**4+.039*(2*u-1)**4,s*.478*v)
@@ -114,7 +114,7 @@ function lanternShip(root:Group,lit:ReturnType<typeof material>){
     line(roof,arc(18,u=>tile(u,1)),.025,brass)
     for(let i=0;i<=9;i++)line(roof,arc(5,v=>tile(i/9,v)),.012,jade)
   }
-  mount(eaves,roof,lit,'Unfolding copper roof',false)
+  mount(eaves,roof,lit,'펼쳐지는 구리 지붕',false)
   return (t:number,p:number,calm:boolean)=>{
     const unfurl=smooth(.58,1,p)
     model.rotation.y=.061+(calm?0:.115*sin(.329*t))
@@ -131,7 +131,7 @@ function lanternShip(root:Group,lit:ReturnType<typeof material>){
 
 export function voyageTable(parent:Group){
   const root=at(parent),plinth=new Draw(),beads=new Draw()
-  root.name='The foremast ledger'
+  root.name='앞돛대 장부'
   const bookmark=book(root,plinth)
   const lit=material('paint'),sail=lanternShip(root,lit),z=-5.8
   plinth.stroke([[0,.03,z],[0,.879,z]],[1.383,1.29,1.14,.861,.95,1.36,1.42],lapis,32,12)
@@ -157,8 +157,8 @@ export function voyageTable(parent:Group){
     line(plinth,[[x,5.33+.16*abs(x)/5.11,z],[x,y,z]],.012,brass)
     beads.egg([x,y,z],[.067,.189,.067],0xffcd67,6,4)
   }
-  mount(root,plinth,lit,'The tide table',false)
-  mount(root,beads,'sun','Light on the water',false,false)
+  mount(root,plinth,lit,'조수표',false)
+  mount(root,beads,'sun','물 위의 빛',false,false)
   return {root,focus:(on:boolean)=>bookmark.color.setScalar(on?1.7:1),
     pose(time:number,visible:boolean,p:number,calm:boolean){
       root.visible=visible

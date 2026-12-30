@@ -112,7 +112,7 @@ function brocade(king:boolean,small:boolean){
   const geo=d.geometry()
   const mat=new T.MeshLambertMaterial({map:carpScales(king),vertexColors:true,side:T.DoubleSide})
   const mesh=new T.SkinnedMesh(geo,mat)
-  mesh.name=king?'Carp King':'Festival carp'
+  mesh.name=king?'잉어 왕':'축제 잉어'
   const steps=20
   const joints=new Uint16Array(4*d.count),weights=new Float32Array(4*d.count)
   const bones=Array.from({length:steps+1},(_,i)=>{
@@ -169,7 +169,7 @@ function foam(w:World,small:boolean){
   g.setIndex(indices)
   g.setDrawRange(0,0)
   const mesh=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true,depthWrite:false,transparent:true,forceSinglePass:true}))
-  mesh.name='Scattered pearls'
+  mesh.name='흩어진 진주'
   mesh.frustumCulled=false
   mesh.visible=false
   w.root.add(mesh)

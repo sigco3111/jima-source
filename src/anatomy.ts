@@ -38,7 +38,7 @@ export function contour(c:Cage,f:Fit){
       if(u===undefined)weight.set(joint.slot,u=+isArm.test(joint.name))
       arm+=a*u
     }
-    if((arm===0||y>length+67)&&inf[0][0].slot>=9&&inf[0][0].name!=='Rib cage')continue
+    if((arm===0||y>length+67)&&inf[0][0].slot>=9&&inf[0][0].name!=='갈비 우리')continue
     if(arm>.001&&y<length+85){
       const h=(y-83)/length
       const local=x-deltoid

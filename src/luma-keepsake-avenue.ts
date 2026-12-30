@@ -4,8 +4,8 @@ import {
 } from './luma-keepsake-kit.ts'
 
 export const avenue:Stories={
-  'Post house':['Lift the winged letter','flutter',
-    '“For the one with the wet shoes.” It took three turns of the street to find the right cistern keeper.',(d,piece)=>{
+  '우체집':['날개 편지 들어 올리기','flutter',
+    '“발 젖은 사람에게.” 거리 세 바퀴를 돌아야 맞는 물탱크지기를 찾았다.',(d,piece)=>{
     box(d,0,.045,0,.74,.09,.44,plum)
     box(d,0,.22,0,.68,.32,.38,red)
     for(const s of [-1,1])box(d,s*.299,.21,.19,.029,.32,.03,gold)
@@ -20,8 +20,8 @@ export const avenue:Stories={
         lance(p,[s*.15,-.07,0],[s*(.36+.056*i),.02+i*.079,0],.053,[s*.04,0,0],face,lagoon,mint)
     },(m,u,h,q)=>{m.position.y=.42*h;m.rotation.z=.19*sin(q*3)*h;m.scale.x=.51+.49*smooth(.47,.84,h)})
   }],
-  'Tea steps':['Steep the flower tea','burble',
-    'A dried blossom hides in every cup. If it opens before your guest sits down, you’ve kept them waiting.',(d,piece)=>{
+  '차 계단':['꽃차 우려내기','burble',
+    '잔마다 마른 꽃이 숨어 있다. 손님이 앉기 전에 꽃이 피면 손님을 기다리게 한 것이다.',(d,piece)=>{
     disc(d,0,0,0,.408,.048,copper)
     bowl(d,0,.047,0,.33,.23,sea,0x86402a)
     d.ring([.32,.18,0],face,.104,.026,gold,14,5)
@@ -34,8 +34,8 @@ export const avenue:Stories={
       bead(p,0,.125,0,.068,gold)
     },(m,u,h,q)=>{m.scale.set(.12+.88*h,.38+.62*h,.12+.88*h);m.rotation.y=.5*q})
   }],
-  'Acorn mill':['Crank the acorn mill','seed',
-    'The tiniest acorn is made of wood. Granddad slipped it into the hopper so we’d learn to sort before grinding.',(d,piece)=>{
+  '도토리 방앗간':['도토리 방앗간 돌리기','seed',
+    '제일 작은 도토리는 나무로 만든 거야. 빻기 전에 골라내는 법을 배우라고 할아버지가 호퍼에 넣어 두셨어.',(d,piece)=>{
     disc(d,0,0,0,.362,.148,plum)
     disc(d,0,.113,0,.39,.05,copper)
     for(let i=0;i<3;i++){
@@ -54,8 +54,8 @@ export const avenue:Stories={
       bead(p,.262,.377,0,.06,gold)
     },(m,u,h,q)=>{m.rotation.y=q*2})
   }],
-  'Oarwright':['Row the little skiff','splash',
-    'One red blade, one white. From the harbour wall you could always tell which way my mother was rowing.',(d,piece)=>{
+  'Oarwright':['작은 배 젓기','splash',
+    '붉은 날 하나, 흰 날 하나. 항구 벽에서 보면 어머니가 어느 쪽으로 젓는지 늘 알 수 있었어.',(d,piece)=>{
     lathe(d,0,0,0,[[0,0],[.38,0],[.54,.22],[.49,.236],[.32,.07],[0,.06]],cedar,16,.32)
     for(const x of [-.203,0,.203])box(d,x,.185,0,.083,.039,.268,gold)
     for(const s of [-1,1]){
@@ -66,8 +66,8 @@ export const avenue:Stories={
       },(m,u,h,q)=>{m.rotation.y=s*(.33+.72*sin(q*3));m.rotation.x=s*.21*cos(q*3)*h})
     }
   }],
-  'Storm office':['Hoist the warning flags','flutter',
-    'Red above gold meant “take down the garden sails.” We raced the rain with the lines still warm in our hands.',(d,piece)=>{
+  '폭풍 사무소':['경고 깃발 올리기','flutter',
+    '금빛 위의 붉은색은 ’정원 돛 내리기’라는 뜻이었어. 손에 줄이 따뜻한 채로 비와 경주했지.',(d,piece)=>{
     disc(d,0,0,0,.324,.065,plum)
     disc(d,0,.057,0,.247,.125,lagoon)
     disc(d,0,.121,0,.262,.03,gold)
@@ -82,8 +82,8 @@ export const avenue:Stories={
       m.rotation.y=.34*sin(q*4+i)*h
     })
   }],
-  'Braiders':['Cross the reed bobbins','seed',
-    'Two salt reeds, no more. Our first Latchback taught us the crossing. We still keep her old pair of spools.',(d,piece)=>{
+  'Braiders':['갈대 실패 건너기','seed',
+    '소금 갈대 두 개, 그 이상은 안 돼. 우리 첫 래치백이 건너는 법을 가르쳐 줬어. 그 늙은 실패 한 쌍은 아직도 간직하고 있어.',(d,piece)=>{
     disc(d,0,0,0,.372,.077,sea)
     d.ring([0,.081,0],up,.285,.026,gold,16,5)
     disc(d,0,.077,0,.032,.591,plum)
@@ -98,8 +98,8 @@ export const avenue:Stories={
       }
     },(m,u,h,q)=>{m.rotation.y=2*q})
   }],
-  'Shell cutters':['Open the scallop','hatch',
-    'We cut buttons from shell rims. The children kept the centres and set a tiny moon in every shutter.',(d,piece)=>{
+  '조개 단추공':['가리비 열기','hatch',
+    '조개 테두리로 단추를 잘라 냈어. 아이들은 가운데를 모아 덧창마다 작은 달을 넣었지.',(d,piece)=>{
     bowl(d,0,0,0,.36,.138,rose)
     bead(d,0,.157,0,.126,ivory)
     bead(d,-.038,.214,.092,.035,mint)
@@ -114,8 +114,8 @@ export const avenue:Stories={
       }
     },(m,u,h)=>{m.rotation.x=-1.39*h})
   }],
-  'Watch loft':['Sweep the horizon','wake',
-    'A little notch at the east stop lines up with the salt coast. Even in fog we knew where to look first.',(d,piece)=>{
+  '관측 다락':['수평선 훑기','wake',
+    '동쪽 끝의 작은 홈이 소금 해안과 맞아. 안개 속에서도 어디부터 볼지 알았지.',(d,piece)=>{
     for(const x of [-.26,.26])line(d,[[x,.019,.175],[0,.394,0],[x,.019,-.175]],.033,cedar,6)
     disc(d,0,.326,0,.106,.08,sea)
     piece([0,.443,0],p=>{

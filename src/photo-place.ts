@@ -7,7 +7,7 @@ import {nursery,shrine} from './plaza.ts'
 import {wharf} from './turtle-route.ts'
 import {exposureVisitor,wolfSite} from './moon-site.ts'
 
-const homes=['Shell Workshop','Beacon','Glasshouse','Sail Loft']
+const homes=['조개 작업실','Beacon','Glasshouse','돛 작업실']
 
 // Caption the photographer's surroundings, never a quest target or a
 // creature in the frame. Boarding at the pier keeps the same caption.
@@ -20,7 +20,7 @@ export function photoPlace(x:number,z:number,afloat:boolean):string{
   // The last two field terraces sit inside the north bank terrain mask.
   if(x>=38.5&&x<=51.5&&z>=-27.4&&z<=-10.5)return 'Sunfold Fields'
   if(onNorthBank(x,z)&&x<69)return 'North Bank'
-  if(x<=16)return x< -5?'Coast Path':'Shell Beach'
+  if(x<=16)return x< -5?'Coast Path':'조개 해변'
   if(near(turningCourt.x,turningCourt.z,turningCourt.radius))return 'Haven Landing'
   if(x<turningCourt.x)return 'Windwood'
 
@@ -33,7 +33,7 @@ export function photoPlace(x:number,z:number,afloat:boolean):string{
   if(near(EXPANSE+shrine.x,shrine.z,4.15))return 'Bell Court'
   if(z>=nursery.rows[0]-.7&&z<=nursery.rows[1]+1&&Math.abs(u-nursery.x)<5)return 'Rain Nursery'
   // The bend past the east end of the Long Table opens onto the cape.
-  if(x>=exposureVisitor.x-1&&z< -34.5&&near(wolfSite.x,wolfSite.z,13))return 'Moon Cape'
+  if(x>=exposureVisitor.x-1&&z< -34.5&&near(wolfSite.x,wolfSite.z,13))return '달곶'
   if(z< -21)return x<81?'West Hillside':z< -45?'North Terrace':'Upper Terrace'
   if(u>ford.x+ford.span&&u<42&&z>0&&z<nursery.rows[0])return 'Haven Market'
   return 'Haven'

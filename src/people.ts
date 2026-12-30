@@ -712,14 +712,14 @@ function warmth(d:Draw,start:number,amount:(x:number,y:number,z:number)=>number)
 function armature(g:Tailor,f:Fit,s:number,chest:Joint,shoulder:Joint,elbow:Joint,wrist:Joint,cut:number){
   const k=f.scale
   const support=(name:string,j:Joint)=>g.joint(name+' '+s,j.rest.clone())
-  const cap=support('Clavicle',shoulder),hinge=support('Elbow fold',elbow)
+  const cap=support('Clavicle',shoulder),hinge=support('팔꿈치 접힘',elbow)
   const pad=g.source?supportShoulder(g,s,shoulder):undefined
   const arc=shoulderArc(f.name==='Isao')
   const base=support('Carpus',wrist),roll=support('Radius',wrist)
-  const inner=support('Lower roll',wrist),outer=support('Upper roll',wrist)
-  const ulna=support('Elbow plane',elbow)
+  const inner=support('아래 롤',wrist),outer=support('위 롤',wrist)
+  const ulna=support('팔꿈치 평면',elbow)
   const knit=cut===8,pilot=cut===7
-  const dart=!g.source&&cut>=6&&cut<=9?support('Elbow dart',elbow):undefined
+  const dart=!g.source&&cut>=6&&cut<=9?support('팔꿈치 다트',elbow):undefined
   g.drive(elbow,ulna)
   const align=bendFrame()
   const a=V(),b=V(),axis=V(),q=new T.Quaternion()
@@ -1167,7 +1167,7 @@ function dress(g:Tailor,f:Fit,id:number,hip:Joint,chest:Joint,neck:Joint,legs:Le
   sleeves:ReturnType<typeof arm>[]){
   const k=f.scale, h=chest.rest.y-hip.rest.y, high=f.head-f.hip
   const width=f.chest, waist=f.waist
-  const ribs=g.joint('Rib cage',chest.rest.clone())
+  const ribs=g.joint('갈비 우리',chest.rest.clone())
   function breathe(t:number,breath:number,talk:number){
     const rise=.63*breath+.239*sin(2.82*t+.274)+talk*.18*sin(t*6.7)
     ribs.position.copy(chest.position)
@@ -1625,7 +1625,7 @@ function finery(g:Tailor,f:Fit,id:number,hip:Joint,chest:Joint,neck:Joint,coat:O
 
 function implementsOfWork(g:Tailor,id:number){
   if(id===0)return
-  const prop=g.joint(id===2?'Field journal':'Bearing dial',V())
+  const prop=g.joint(id===2?'현장 일지':'Bearing dial',V())
   const stylus=id===2?g.joint('Reed pen',V()):undefined
   if(id===1){
     g.piece(prop,d=>{
@@ -1736,7 +1736,7 @@ export function person(parent:T.Object3D,id:number,look?:Look,weather?:FabricSit
   const group=new T.Group(),head=new T.Group()
   group.name=cast[id]?.name??'Visitor'
   id=role
-  head.name='Portrait socket'
+  head.name='초상 홈'
   // Only the four immutable field outfits are staged. Joint and motion
   // callbacks are always live. The fitting studio owns its own topology.
   const ready=style>=6&&style<=9?stage?.body:undefined

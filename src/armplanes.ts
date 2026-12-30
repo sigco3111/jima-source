@@ -13,7 +13,7 @@ const armBone=/^(Shoulder|Clavicle|Elbow|Upper roll|Lower roll|Radius|Carpus|Wri
 // deltoid. Its independent expansion leaves the reach chain untouched.
 const pads=new WeakMap<Joint,Joint>()
 export function supportShoulder(g:Tailor,s:number,shoulder:Joint){
-  const pad=g.joint('Shoulder pad '+s,shoulder.rest.clone())
+  const pad=g.joint('어깨 패드 '+s,shoulder.rest.clone())
   pads.set(shoulder,pad)
   return pad
 }
@@ -216,7 +216,7 @@ export function armPlanes(c:Cage,f:Fit){
     // neighbouring bones and fades into the existing forearm twist.
     if(abs(b)<extent){
       const suffix=' '+s
-      const hinge=pivots.get('Elbow fold'+suffix)
+      const hinge=pivots.get('팔꿈치 접힘'+suffix)
       const toward=pivots.get((b<0?'Shoulder':'Elbow')+suffix)
       const away=pivots.get((b<0?'Elbow':'Shoulder')+suffix)
       if(!hinge||!toward||!away)continue
@@ -356,7 +356,7 @@ export function armCorrectives(mesh:SkinnedMesh,f:Fit,chest:Joint,shoulders:bool
   // in bind space before skinning, leaving the bony outer point alone.
   function crease(s:number){
     const joint=(name:string)=>mesh.skeleton.getBoneByName(name+' '+s) as Joint
-    const shoulder=joint('Shoulder'),elbow=joint('Elbow'),wrist=joint('Wrist'),hinge=joint('Elbow fold')
+    const shoulder=joint('Shoulder'),elbow=joint('Elbow'),wrist=joint('Wrist'),hinge=joint('팔꿈치 접힘')
     const fore=new Vector3()
     if(!pads.has(shoulder))return ()=>false
     const rows:{i:number,z:number,dz:number}[]=[]

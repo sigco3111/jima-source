@@ -258,8 +258,8 @@ export function folkHouse(root:Group,site:number){
   const small=homes.length===1,H=(site===5?2:3)*floorRise
   const [,paint,lime,accent]=folkDyes[site]
   const close=at(root),near=at(close),skyline=at(root)
-  close.name='Haven façades '+site
-  skyline.name='Haven roofs '+site
+  close.name='헤이븐 집들 외벽 '+site
+  skyline.name='헤이븐 지붕 '+site
   const d=small?new LitSkyline():new Draw(),t=new Draw(),r=new Draw(),glasswork=new Draw(),far=new Draw()
   const z=(front+back)/2,side=(front-back)/2
   const wallHeight=homes.length*floorRise-(small?.13:0)

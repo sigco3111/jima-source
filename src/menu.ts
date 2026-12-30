@@ -56,7 +56,7 @@ export class Menu{
   locked=false
   get isTitle(){return this.title}
   constructor(private canvas:HTMLCanvasElement,private camera:T.PerspectiveCamera,private book:Journal,private p:Preferences,private hooks:MenuHooks){
-    this.stage.name='Carved tide tablets'
+    this.stage.name='새겨진 조수판'
     const other=(e:PointerEvent)=>this.field&&(!e.isPrimary||this.field.other(e))
     canvas.addEventListener('pointermove',e=>{
       if(!this.active||this.locked||other(e)||this.field?.move(e)||e.pointerType==='touch')return
@@ -220,7 +220,7 @@ export class Menu{
       this.open(page)
     }})
     let entries:Button[]=[],header=''
-    const newGame:Button={label:'New game',action:()=>{
+    const newGame:Button={label:'새 게임',action:()=>{
       if(this.title&&!book.latest()){this.hooks.begin();return}
       this.freshFrom=leaf==='start'?'start':'load'
       this.parents.set('fresh',newGame.label)
@@ -245,21 +245,21 @@ export class Menu{
       const openPage=(label:string,show?:()=>void)=>{
         if(show)entries.push({label,action:()=>{this.hooks.play();show()}})
       }
-      openPage('Field journal',this.hooks.openBook)
+      openPage('현장 일지',this.hooks.openBook)
       openPage('Satchel',this.hooks.openBag)
-      entries.push(access('Save','save'),access('Load','load'),access('Settings','settings'),access('Return to title','return'))
+      entries.push(access('Save','save'),access('Load','load'),access('Settings','settings'),access('타이틀로 돌아가기','return'))
     }
     if(leaf==='return'){
-      header='Return to title?'
-      entries=[back,{label:'Return to title',action:()=>this.hooks.returnTitle()}]
+      header='타이틀로 돌아갈까요?'
+      entries=[back,{label:'타이틀로 돌아가기',action:()=>this.hooks.returnTitle()}]
     }
     if(leaf==='load'||leaf==='save'){
-      header=leaf==='save'?'Save voyage':'Load voyage'
-      if(!book.local&&leaf==='save')header='This session only'
+      header=leaf==='save'?'항해 저장':'항해 불러오기'
+      if(!book.local&&leaf==='save')header='이번 접속만'
       for(let i=leaf==='load'?0:1;i<4;i++){
         const s=book.load(i)
         const date=s?new Date(s.created).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''
-        const when=book.sessionOnly(i)?'This session only':date
+        const when=book.sessionOnly(i)?'이번 접속만':date
         const label=(i?i+'   ':'Auto   ')+(s?place(s,!!this.hooks.openBag)+'   ·   '+when:'Empty')
         entries.push({label,action:leaf==='load'?(s?()=>this.hooks.load(s):undefined):()=>{
           this.choose=i
@@ -272,26 +272,26 @@ export class Menu{
     }
     if(leaf==='fresh'||leaf==='replace'){
       const fresh=leaf==='fresh'
-      header=fresh?(book.load(0)?'Replace autosave?':this.title?'Start a new game?':'Leave this voyage?'):'Replace save '+this.choose+'?'
-      entries=[back,{label:fresh?'Begin again':'Save here',action:()=>{
+      header=fresh?(book.load(0)?'자동 저장을 바꿀까요?':this.title?'새 게임을 시작할까요?':'이 항해를 떠날까요?'):'저장 덮어쓰기 '+this.choose+'?'
+      entries=[back,{label:fresh?'처음부터':'여기 저장',action:()=>{
         if(fresh)this.hooks.begin()
         else this.saveSlot()
       }}]
     }
-    if(leaf==='issue'){header='Save unavailable';entries=[back]}
+    if(leaf==='issue'){header='저장할 수 없음';entries=[back]}
     if(leaf==='session'){
-      header='Saved until reload'
-      entries=[{label:'Back to pause',action:()=>this.back()}]
+      header='새로 고침 전까지 저장됨'
+      entries=[{label:'일시정지로 돌아가기',action:()=>this.back()}]
     }
     if(leaf==='settings'){
       header='Settings'
       entries=[access('Graphics & camera','graphics'),access('Audio','audio'),access('Controls','controls'),
-        access('On-device AI','models'),back]
+        access('기기 내 AI','models'),back]
     }
     if(leaf==='models'){
-      header='On-device AI'
+      header='기기 내 AI'
       const control=(engine:typeof chatModel,name:string,mb:number):Button=>{
-        const label={off:'Download · '+mb+' MB',loading:'Loading · Cancel',ready:'On · Turn off',retry:'Retry · '+mb+' MB'}[engine.status]
+        const label={off:'Download · '+mb+' MB',loading:'Loading · Cancel',ready:'켜짐 · 끄기',retry:'Retry · '+mb+' MB'}[engine.status]
         return {label:name+'    '+label,small:true,action:()=>{
           engine.toggle()
           if(engine===voiceModel)this.hooks.voice?.setEnabled(engine.status==='loading')
@@ -299,7 +299,7 @@ export class Menu{
         }}
       }
       this.modelState=chatModel.status+voiceModel.status
-      entries=[{label:'Runs on this device'},control(chatModel,'Chat',162),control(voiceModel,'Kokoro',130),back]
+      entries=[{label:'이 기기에서 실행'},control(chatModel,'Chat',162),control(voiceModel,'Kokoro',130),back]
     }
     if(leaf==='graphics'||leaf==='audio'){
       header=leaf==='graphics'?'Graphics & camera':'Audio'
@@ -317,16 +317,16 @@ export class Menu{
         p[key]=clamp(Math.round(p[key]*100)+d*10,0,100)/100
       })
       entries=leaf==='audio'?[
-        level('Master volume','volume'),
+        level('전체 음량','volume'),
         level('Music','music'),
-        ...voice?[level('Voice volume','voiceLevel'),control('Voices    '+(voice.enabled?'On':'Off'),()=>voice.setEnabled(!voice.enabled))]:[],
+        ...voice?[level('음성 음량','voiceLevel'),control('Voices    '+(voice.enabled?'On':'Off'),()=>voice.setEnabled(!voice.enabled))]:[],
         back
       ]:[
-        control('Look speed    '+swatch(p.sensitivity),d=>p.sensitivity=slide(p.sensitivity,d,.4,2,.1)),
+        control('시점 속도    '+swatch(p.sensitivity),d=>p.sensitivity=slide(p.sensitivity,d,.4,2,.1)),
         control('Motion    '+(p.reduced?'Reduced':'Full'),d=>p.reduced=!p.reduced),
         control('Detail    '+['Light','Balanced','High','Fine'][i],d=>p.quality=opts[(i+d+opts.length)%opts.length]),
-        control('Frame rate    '+p.frameRate+' FPS',()=>p.frameRate=p.frameRate===30?60:30),
-        access('Lens settings','camera'),back]
+        control('프레임    '+p.frameRate+' FPS',()=>p.frameRate=p.frameRate===30?60:30),
+        access('렌즈 설정','camera'),back]
     }
     if(leaf==='controls'){header='Controls';entries=[back]}
     discard(this.body)
@@ -369,14 +369,14 @@ export class Menu{
   private guide(){
     const list=[
       ['Move   /   Run','W A S D   /   Shift'],
-      ['Look','Mouse or arrows'],
-      ['Zoom','Hold Q'],
+      ['Look','마우스 또는 방향키'],
+      ['Zoom','Q 길게'],
       ['Jump','Space'],
       ['Talk   /   Interact','E'],
       ['Sound','M'],
-      ['Pause   /   Save','P   or   Esc'],
+      ['Pause   /   Save','P   또는   Esc'],
       ['Replay   /   Skip','J   /   K'],
-      ['Return to Momo','R']
+      ['모모에게 돌아가기','R']
     ]
     if(this.hooks.openBook&&this.hooks.openBag)list.splice(5,0,['Journal   /   Satchel','B   /   I'])
     else if(this.hooks.openBook)list.splice(5,0,['Journal   /   Photo','B   /   C'])
@@ -401,9 +401,9 @@ export class Menu{
       c.fillStyle='#d4edda'
       c.textAlign='center'
       c.font='24px Georgia, serif'
-      c.fillText('Drag left to walk, right to look.',0,188)
-      c.fillText('Tap left to jump, right to interact.',0,222)
-      c.fillText('Tap with both thumbs to pause.',0,255)
+      c.fillText('왼쪽을 끌어 걷고, 오른쪽을 끌어 봐.',0,188)
+      c.fillText('왼쪽을 눌러 뛰고, 오른쪽을 눌러 상호작용해.',0,222)
+      c.fillText('엄지 두 개로 눌러 일시정지.',0,255)
     },6,2)
     guide.position.y=63
     guide.material.depthWrite=true

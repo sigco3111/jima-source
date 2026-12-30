@@ -259,7 +259,7 @@ function drops(n:number){
 
 function wakeWater(w:World,small:boolean){
   const root=new T.Group()
-  root.name='The returning tide'
+  root.name='돌아오는 조수'
   root.position.set(returnEye.x,0,returnEye.z)
   const uniforms={clock:{value:0},bloom:{value:0},opacity:{value:0},lift:{value:0},paper:{value:brush()}}
   function add(name:string,g:T.BufferGeometry,vertexShader:string,fragmentShader:string){
@@ -273,9 +273,9 @@ function wakeWater(w:World,small:boolean){
     g.boundingSphere=new T.Sphere(new T.Vector3(0,2,0),6)
     root.add(mesh)
   }
-  add('Turning glass',waveGrid(small?96:160,small?24:40),surgeVertex,surgeFragment)
-  add('Breaking currents',waveGrid(small?48:88,small?5:9,small?4:6),breakerVertex,breakerFragment)
-  add('Suspended spray',drops(small?93:231),sprayVertex,sprayFragment)
+  add('도는 유리',waveGrid(small?96:160,small?24:40),surgeVertex,surgeFragment)
+  add('부서지는 물살',waveGrid(small?48:88,small?5:9,small?4:6),breakerVertex,breakerFragment)
+  add('매달린 물보라',drops(small?93:231),sprayVertex,sprayFragment)
   w.root.add(root)
   return {root,uniforms}
 }

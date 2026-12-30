@@ -36,32 +36,32 @@ export function villageJournal(hooks:{hold:(open:boolean)=>void,met?:()=>readonl
   const root=host.attachShadow({mode:'open'})
   root.innerHTML=`<style>${journalStyle}${wildlifeStyle}${memoryStyle}</style>
     <div class="hud" hidden>
-      <button data-tool="book" title="Field journal (B)" aria-label="Open field journal" aria-keyshortcuts="B">${bookArt}<kbd>B</kbd></button>
+      <button data-tool="book" title="현장 일지 (B)" aria-label="현장 일지 열기" aria-keyshortcuts="B">${bookArt}<kbd>B</kbd></button>
       <div class="toast" hidden>${starArt}<span role="status" aria-atomic="true"></span></div>
     </div>
     <dialog aria-labelledby="title">
       <header>
-        <h2 id="title" tabindex="-1" autofocus aria-label="Field journal">${bookArt}<span>Field journal</span></h2>
-        <div class="tabs" role="tablist" aria-label="Journal pages">
+        <h2 id="title" tabindex="-1" autofocus aria-label="현장 일지">${bookArt}<span>현장 일지</span></h2>
+        <div class="tabs" role="tablist" aria-label="일지 페이지">
           <button role="tab" id="chart-tab" aria-controls="chart" aria-selected="true">${lineArt('M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21')}Map</button>
           <button role="tab" id="people-tab" aria-controls="people" aria-selected="false" tabindex="-1">${lineArt('M2 20Q2 14 8 14Q14 14 14 20M11.5 8A3.5 3.5 0 1 1 4.5 8A3.5 3.5 0 1 1 11.5 8ZM15 5Q21 8 15 11M16 14Q21 14 22 20')}People</button>
           <button role="tab" id="wildlife-tab" aria-controls="wildlife" aria-selected="false" tabindex="-1">${pawArt}Wildlife</button>
           <button role="tab" id="memories-tab" aria-controls="memories" aria-selected="false" tabindex="-1">${lineArt('M5 5L17 2L21 18L9 21ZM5 9L2 10L5 22L13 20M9 12L11 9L14 11L16 8L18 13L10 15Z')}Memories</button>
         </div>
-        <button class="close" title="Close (Esc)" aria-label="Close journal">${lineArt('M6 6L18 18M6 18L18 6')}</button>
+        <button class="close" title="닫기 (Esc)" aria-label="일지 닫기">${lineArt('M6 6L18 18M6 18L18 6')}</button>
       </header>
       <section id="chart" role="tabpanel" aria-labelledby="chart-tab">
         <div class="page">
           <div class="mapbar">
-            <h3>Haven &amp; the coast</h3>
-            <button class="course" hidden>${pen.wharf}<span>Sea chart</span></button>
-            <button class="zoom" aria-label="Zoom in on selected place" aria-pressed="false">${lineArt('M18 17L22 21M18 10A7.5 7.5 0 1 1 3 10A7.5 7.5 0 1 1 18 10ZM7 10H14.1')}<span></span></button>
-            <button class="shutter" aria-label="Take photo" aria-keyshortcuts="C" title="Take photo (C)">${cameraGlyph}<span>Take photo</span></button>
+            <h3>헤이븐과 해안</h3>
+            <button class="course" hidden>${pen.wharf}<span>바다 도표</span></button>
+            <button class="zoom" aria-label="고른 장소 확대" aria-pressed="false">${lineArt('M18 17L22 21M18 10A7.5 7.5 0 1 1 3 10A7.5 7.5 0 1 1 18 10ZM7 10H14.1')}<span></span></button>
+            <button class="shutter" aria-label="사진 찍기" aria-keyshortcuts="C" title="사진 찍기 (C)">${cameraGlyph}<span>사진 찍기</span></button>
           </div>
           <div class="atlas"><canvas role="img"></canvas></div>
           <div class="legend">
-            <span data-key="you">${keyArt.you}<b>You</b></span><span>${keyArt.star}Selected</span>
-            <span data-key="course" hidden>${lineArt('M1 12H5M10 12H15M19 12H23M11 9L15 12L11 15')}<b>Course</b></span>
+            <span data-key="you">${keyArt.you}<b>당신</b></span><span>${keyArt.star}Selected</span>
+            <span data-key="course" hidden>${lineArt('M1 12H5M10 12H15M19 12H23M11 9L15 12L11 15')}<b>진행</b></span>
             <span data-key="momo" class="crab">${pen.momo}Momo</span>
             <span data-key="bear">${keyArt.bear}Latchback</span><span data-key="place">${keyArt.dot}Place</span>
           </div>
@@ -73,8 +73,8 @@ export function villageJournal(hooks:{hold:(open:boolean)=>void,met?:()=>readonl
             <div class="bearing">${lineArt('M12 2L21 21L12 17L3 21Z')}<span></span></div>
             <p></p>
           </div>
-          <h4>Places<small></small></h4>
-          <div class="places" role="group" aria-label="Choose a place"></div>
+          <h4>장소<small></small></h4>
+          <div class="places" role="group" aria-label="장소 고르기"></div>
         </div>
       </section>
       <section id="people" role="tabpanel" aria-labelledby="people-tab" hidden></section>
@@ -163,15 +163,15 @@ export function villageJournal(hooks:{hold:(open:boolean)=>void,met?:()=>readonl
     else{clearTimeout(timer);timer=undefined}
   }
   function map(){
-    get('.mapbar h3').textContent=sea?'Sea chart':course.hidden?'Haven & the coast':'Haven'
-    get('button.course span').textContent=sea?'Haven':'Sea chart'
-    course.setAttribute('aria-label',sea?'Show Haven map':'Show sea chart')
+    get('.mapbar h3').textContent=sea?'바다 도표':course.hidden?'헤이븐과 해안':'Haven'
+    get('button.course span').textContent=sea?'Haven':'바다 도표'
+    course.setAttribute('aria-label',sea?'헤이븐 지도 보기':'바다 도표 보기')
     get('[data-key="you"] b').textContent=here.turtle?'Turtle':'You'
     get('[data-key="course"]').hidden=!sea||!guidedCourse(here)
-    get('[data-key="course"] b').textContent=here.goldAwake?'Course':'After dark'
+    get('[data-key="course"] b').textContent=here.goldAwake?'Course':'해 진 뒤'
     zoom.setAttribute('aria-pressed',String(closeup))
-    zoom.setAttribute('aria-label',closeup?'Show full map':'Zoom in on selected place')
-    get('.zoom span').textContent=closeup?'Full map':'Zoom in'
+    zoom.setAttribute('aria-label',closeup?'전체 지도 보기':'고른 장소 확대')
+    get('.zoom span').textContent=closeup?'전체 지도':'확대'
     sheet!(here,list,selected,closeup,sea)
   }
   function pick(id:string,revealNote=true,showSea=id==='story'&&guidedCourse(here)||id==='wharf'&&!!here.turtle){
@@ -179,13 +179,13 @@ export function villageJournal(hooks:{hold:(open:boolean)=>void,met?:()=>readonl
     sea=showSea
     if(id!=='home'&&id!=='memory')selected=list.find(p=>p.id===id)!
     const {distance,compass,relative,angle,turn,toPier,atShoal}=placeBearing(here,selected)
-    get('.label span').textContent=id==='story'?'Current story':id==='home'?'Home address':id==='memory'?'Memory':'Landmark'
+    get('.label span').textContent=id==='story'?'지금 이야기':id==='home'?'집 주소':id==='memory'?'Memory':'Landmark'
     get('.label svg').outerHTML=id==='home'?pen.home:starArt
     get('.note h3').textContent=selected.label
     get('.note p').textContent=selected.note
     const steer=Math.abs(turn)<=1?'Ahead':(turn<0?'Left ':'Right ')+Math.abs(turn)+'°'
-    const cue=toPier?'to turtle':sea&&id==='story'?steer:relative
-    get('.bearing span').textContent=atShoal?'At the shoal':distance?distance+' m '+compass+' · '+cue:toPier?'At the wharf':'You’re here'
+    const cue=toPier?'거북이에게':sea&&id==='story'?steer:relative
+    get('.bearing span').textContent=atShoal?'떼에서':distance?distance+' m '+compass+' · '+cue:toPier?'부두에서':'여기가 당신 자리'
     get('.bearing svg').style.transform='rotate('+(angle+here.yaw)+'rad)'
     get('.bearing svg').style.display=distance&&!atShoal?'':'none'
     for(const row of rows.querySelectorAll('button'))row.setAttribute('aria-pressed',String(row.dataset.stop===id))
@@ -228,7 +228,7 @@ export function villageJournal(hooks:{hold:(open:boolean)=>void,met?:()=>readonl
       const row=document.createElement('button')
       row.dataset.stop=p.id
       row.innerHTML=pen[p.id]+'<span></span><small></small>'
-      row.querySelector('span')!.textContent=p.id==='story'?'Current story':p.label
+      row.querySelector('span')!.textContent=p.id==='story'?'지금 이야기':p.label
       const {distance,compass,atShoal}=placeBearing(here,p)
       row.querySelector('small')!.textContent=distance&&!atShoal?distance+' m '+compass:'Here'
       row.onclick=()=>{
@@ -256,8 +256,8 @@ export function villageJournal(hooks:{hold:(open:boolean)=>void,met?:()=>readonl
   hooks.wildlife?.onChange(unread=>{
     book.toggleAttribute('data-unread',unread)
     wildTab.toggleAttribute('data-unread',unread)
-    book.title=unread?'New wildlife sketch (B)':'Field journal (B)'
-    book.setAttribute('aria-label',unread?'Open field journal, new wildlife sketch':'Open field journal')
+    book.title=unread?'새 생물 스케치 (B)':'현장 일지 (B)'
+    book.setAttribute('aria-label',unread?'현장 일지 열기, 새 생물 스케치':'현장 일지 열기')
   })
   book.addEventListener('click',open)
   get('.close').onclick=close

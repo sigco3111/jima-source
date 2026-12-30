@@ -17,7 +17,7 @@ export function lunarWolf(){
   const {eyes,ears,jaw,mouth}=portrait(rig,head,draw)
   const root=rig.finish()
   const coatMesh=root.getObjectByName('Moondust')!
-  const line=root.getObjectByName('Kohl and horn')!,light=root.getObjectByName('Amber light')!
+  const line=root.getObjectByName('콜과 뿔')!,light=root.getObjectByName('호박빛')!
   let notice=0
   function tick(time:number,dt:number,howl:number,night:number,still:boolean,attention=0,step=0,walk=0,arrival=1){
     const target=still?0:clamp(attention,-.54,.54)

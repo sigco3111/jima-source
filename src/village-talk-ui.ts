@@ -30,13 +30,13 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
         <header>
           <h2>${shell}<span id="speaker"></span>${starArt}</h2>
           <button class="recall" type="button" hidden>${lineArt('M4 10A8 8 0 1 1 5 17M4 5V10H9M12 7V12L15 14')}</button>
-          <button class="voice" aria-label="Read replies aloud" aria-pressed="false" title="Turn voice on">
+          <button class="voice" aria-label="답장 소리 내어 읽기" aria-pressed="false" title="음성 켜기">
             ${lineArt('M3 9H7L13 4V20L7 15H3Z')}
             ${lineArt('M17 8Q21 12 17 16M20 5Q26 12 20 19')}
             ${lineArt('M17 10L22 15M22 10L17 15')}
           </button>
-          <button class="fold" aria-controls="compose" aria-expanded="true"><span>Reply</span>${lineArt('M5 9L12 16L19 9')}</button>
-          <button class="close" title="End conversation (Esc)" aria-label="End conversation" aria-keyshortcuts="Escape">${lineArt('M6 6L18 18M6 18L18 6')}</button>
+          <button class="fold" aria-controls="compose" aria-expanded="true"><span>답장</span>${lineArt('M5 9L12 16L19 9')}</button>
+          <button class="close" title="대화 끝내기 (Esc)" aria-label="대화 끝내기" aria-keyshortcuts="Escape">${lineArt('M6 6L18 18M6 18L18 6')}</button>
         </header>
         <div class="paper">
           <div class="subtitle">
@@ -45,12 +45,12 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
           </div>
           <div class="status" role="status"></div>
           <form id="compose" autocomplete="off">
-            <div class="answers" id="suggestions" role="group" aria-label="Suggestions" hidden></div>
+            <div class="answers" id="suggestions" role="group" aria-label="추천 답변" hidden></div>
             <div class="entry">
               <button class="compass" type="button" aria-controls="suggestions" aria-expanded="false" aria-keyshortcuts="ArrowUp">${compass}</button>
-              <input id="message" type="text" title="Press / to type. Residents can remember personal details in this save. Say “forget me” to clear them for this person." aria-label="Your message" maxlength="240" enterkeyhint="send">
+              <input id="message" type="text" title="Press / to type. Residents can remember personal details in this save. Say “forget me” to clear them for this person." aria-label="보낼 말" maxlength="240" enterkeyhint="send">
               <button type="button" class="mic" aria-pressed="false" hidden>${lineArt('M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11v1a7 7 0 0 0 14 0v-1M12 19v3M8 22h8')}${lineArt('M6 6H18V18H6Z')}</button>
-              <button type="submit" class="send" aria-label="Send" disabled><span>Send</span> ${lineArt('M3 4L22 12L3 20L6 12ZM6 12H15')}</button>
+              <button type="submit" class="send" aria-label="보내기" disabled><span>보내기</span> ${lineArt('M3 4L22 12L3 20L6 12ZM6 12H15')}</button>
             </div>
           </form>
         </div>
@@ -170,7 +170,7 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
     frame.classList.toggle('short',h<512)
     frame.classList.toggle('tight',h<300)
     if(h<260&&root.activeElement===input)input.scrollIntoView({block:'nearest'})
-    input.placeholder=w<360?'Reply…':w<470?'Say something…':'Talk to '+speaker.textContent+'…'
+    input.placeholder=w<360?'Reply…':w<470?'Say something…':'말 걸기: '+speaker.textContent+'…'
   }
   function focusInput(){input.focus({preventScroll:true})}
   function expand(expanded:boolean,moveFocus=true){
@@ -249,7 +249,7 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
     busy=false
     form.removeAttribute('aria-busy')
     if(!input.value&&!composing)input.value=message
-    status('No reply came through. Try again or choose a reply.')
+    status('답장이 오지 않았어요. 다시 하거나 추천 답변을 골라 보세요.')
     ready()
   }
   form.onsubmit=e=>{

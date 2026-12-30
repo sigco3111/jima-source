@@ -5,9 +5,9 @@ import {sourceMaterial} from './visibility.ts'
 // either end of the index buffer, preserving winding, order and every seam.
 // These are rigid meshes. Leaves and tufts have a bounded bend in paint.ts.
 const surfaces=new Map([
-  ['Cape and shallows','earth'],['Shell grit','earth'],['Shore outcrops','stone'],
-  ['Halophytes','leaves'],['Leaf rosettes','leaves'],
-  ['Painted upper shade','tuft'],['Windward heartwood','bark']
+  ['곶과 얕은물','earth'],['조개 모래','earth'],['해안 바위','stone'],
+  ['Halophytes','leaves'],['잎 로제트','leaves'],
+  ['칠한 위쪽 그늘','tuft'],['바람 맞은 심재','bark']
 ])
 // Only the fixed street batches built by luma.ts, never doors or room props.
 const street=/^(?:Luma \d+ \/ -?\d+|Inlaid streets|Rain crown|Dawn arch|Haven gate) · (?:skyline|facing)$/
@@ -40,7 +40,7 @@ export function clipLandscape(root:T.Object3D){
     const idx=g.index,p=g.attributes.position,uv=g.attributes.uv
     const bends=m.name==='leaves'||m.name==='tuft'
     // A half-row on a normal-sized cape tile keeps the end strips tight.
-    const stride=3*(mesh.name==='Cape and shallows'?104:192)
+    const stride=3*(mesh.name==='곶과 얕은물'?104:192)
     if(!idx||idx.count<stride*4||!(p instanceof T.BufferAttribute)||
       !(uv instanceof T.BufferAttribute)||p.itemSize!==3||uv.itemSize!==2||
       !(p.array instanceof Float32Array)||!(uv.array instanceof Float32Array))return
@@ -73,7 +73,7 @@ export function clipLandscape(root:T.Object3D){
     const valid=()=>{
       // A terrain fade replaces only the fragment mask. Its own registered
       // source still has the same positions, wind envelope and index order.
-      const unchanged=mesh.material===m||(mesh.name==='Cape and shallows'&&sourceMaterial(mesh.material)===m)
+      const unchanged=mesh.material===m||(mesh.name==='곶과 얕은물'&&sourceMaterial(mesh.material)===m)
       return mesh.geometry===g&&unchanged&&g.index===idx&&g.attributes.position===p&&
         p.version===pv&&idx.version===iv&&(!bends||g.attributes.uv===uv&&uv.version===uvv)&&
         g.drawRange.start===0&&g.drawRange.count===Infinity&&fixed.equals(mesh.matrixWorld)&&staticDepth()

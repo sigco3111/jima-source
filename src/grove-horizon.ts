@@ -83,7 +83,7 @@ export function groveHorizon(root:Group,near:number,far:number,
   frame.scale.copy(root.scale)
   if(retain)frame.add(retain)
   const bank=wash(root,cell).build(frame,'paint',false,false)
-  bank.name=root.name+' · distant colour'
+  bank.name=root.name+' · 먼 빛깔'
   bank.visible=false
   const close=distanceFade(root,near,far)
   const horizon=distanceFade(bank,near,far,true)

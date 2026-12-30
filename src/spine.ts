@@ -416,7 +416,7 @@ export function spine(w:World,bounds:Boundaries,small:boolean):Update{
       bounds.block(mix(x,p.x,r),cz,Math.min(1.586,-5.06-cz))
     }
     const face=body.build(w.root,rock)
-    face.name='The horn gate · folded stone'
+    face.name='뿔 문 · 접힌 돌'
     const full=face.geometry,coarse=new T.BufferGeometry()
     full.computeBoundingSphere()
     for(const [k,a] of Object.entries(full.attributes))coarse.setAttribute(k,a)
@@ -428,7 +428,7 @@ export function spine(w:World,bounds:Boundaries,small:boolean):Update{
     bloom.colors.push(...detail.colors)
     for(const i of detail.indices)bloom.indices.push(offset+i)
     const mesh=bloom.build(w.root,leaves,false)
-    mesh.name='The horn gate · croziers'
+    mesh.name='뿔 문 · 지팡이'
     mesh.geometry.computeBoundingSphere()
     mesh.geometry.boundingSphere!.radius+=.2
     levels.push({face,full,coarse,mesh,count,detailed:true})

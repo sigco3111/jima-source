@@ -89,7 +89,7 @@ export function places(read:JournalReading):Place[]{
         'Past the stone bridge, take the lane between the workshop and the stalls down to the sea. The turtle’s berth is on the right as you walk out on the pier.'},
     {id:'terrace',x:EXPANSE+30.5,z:-34.5,label:'Upper terrace',
       note:'Take the uphill lane west of the falls. The well is just below the path to the Long Table.'},
-    {id:'cape',x:exposureVisitor.x,z:exposureVisitor.z,label:'Moon Cape',
+    {id:'cape',x:exposureVisitor.x,z:exposureVisitor.z,label:'달곶',
       note:read.exposed?
         'Walk east along the Long Table. Follow the path beside the Supper Bell past the brass camera to the silver wolf.':
         'Walk east along the Long Table. Take the path beside the Supper Bell and look through the brass camera towards the white lilies.'},
@@ -97,7 +97,7 @@ export function places(read:JournalReading):Place[]{
       note:'Turn west at the top of the climb. At the mosaic, take the north path to the reading room or the south path to the tea veranda.'},
     {id:'bank',x:bankTurn[0],z:bankTurn[1],label:'North bank',
       note:'Pass the sea almond below the tea veranda. Look for wooden stairs on the houses.'},
-    {id:'fields',x:approachX,z:approachZ,label:'Sunfold fields',
+    {id:'fields',x:approachX,z:approachZ,label:'해살골 밭',
       note:'Where Momo’s trail bends north in Windwood, take the uphill fork. Walk beneath the stone arch to the drying porch.'},
     {id:'bear',x:bear.x,z:bear.z,label:'Latchback',
       note:'Find Latchback beside the drying porch at Sunfold. His round belly door has a brass lock.'}
@@ -109,7 +109,7 @@ export function direction(from:JournalReading,to:Spot){
   const distance=Math.round(Math.hypot(dx,dz)),angle=Math.atan2(dx,-dz)
   const octant=(a:number)=>(Math.round(a*8/TAU)%8+8)%8
   const compass=['N','NE','E','SE','S','SW','W','NW'][octant(angle)]
-  const relative=['Ahead','Ahead right','On your right','Behind right','Behind you','Behind left','On your left','Ahead left'][octant(angle+from.yaw)]
+  const relative=['Ahead','오른쪽 앞','On your right','오른쪽 뒤','뒤','왼쪽 뒤','On your left','왼쪽 앞'][octant(angle+from.yaw)]
   const turn=Math.round(Math.atan2(Math.sin(angle+from.yaw),Math.cos(angle+from.yaw))*360/TAU)
   return {distance,compass,relative,angle,turn}
 }

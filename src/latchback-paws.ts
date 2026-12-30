@@ -77,7 +77,7 @@ export function paws(rig:BearRig,body:Bone,ground:(x:number,z:number)=>number){
   const legs:{s:number,x:number,z:number,foot:Bone,joint:Bone,offset:number,plant:boolean,lock:ReturnType<typeof V>}[]=[]
   for(const s of [-1,1]){
     const x=.535*s,z=-.067
-    const foot=rig.joint(rig.root,'Paw Hind '+s,[x,0,z])
+    const foot=rig.joint(rig.root,'앞발 뒤 '+s,[x,0,z])
     const joint=rig.joint(rig.root,'Knee '+s,[x,.545,z])
     const leg=new Draw()
     const blank=profile([[.001,.001,-.05,-.05,.535],[.001,.238,.299,-.306,.535],

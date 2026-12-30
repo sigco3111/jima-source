@@ -7,7 +7,7 @@ export const templeCredit={
   source:'https://doi.org/10.5281/zenodo.8210563',
   paper:'https://doi.org/10.1038/s41597-023-02554-9',
   license:'https://creativecommons.org/licenses/by/4.0/',
-  changes:'Measured and smoothed a left arm lift and head tilt, fitted depth, reach and palm orientation for JIMA.'
+  changes:'왼팔 들기와 머리 기울임을 계측해 다듬고, 깊이와 뻗음, 손바닥 방향을 JIMA에 맞췄다.'
 } as const
 
 // At 10 Hz, wrist rise, lateral offset from the held position, elbow

@@ -50,14 +50,14 @@ export class Field {
     }
   }
   finish(root:Group){
-    villagePaint(mount(root,this.wood,'wood','Pressed cedar'))
-    villagePaint(mount(root,this.paint,'paint','Harvest and slate'))
-    mount(root,this.rock,'stone','Sunfold steps')
-    const crowns=mount(root,this.leaves,'tuft','Citrus crowns')
-    const ears=mount(root,this.grain,'blade','Sunfold grain',false)
+    villagePaint(mount(root,this.wood,'wood','눌린 삼나무'))
+    villagePaint(mount(root,this.paint,'paint','수확과 슬레이트'))
+    mount(root,this.rock,'stone','해살골 계단')
+    const crowns=mount(root,this.leaves,'tuft','감귤 수관')
+    const ears=mount(root,this.grain,'blade','해살골 곡식',false)
     const flex=[crowns,ears]
     const clock={value:0},force={value:.61}
-    const canopy=this.crown&&mount(root,this.wash,gardenWind(clock,force,false,this.crown),'Sunfold leaf wash',false)
+    const canopy=this.crown&&mount(root,this.wash,gardenWind(clock,force,false,this.crown),'해살골 잎 물빛',false)
     if(canopy)flex.push(canopy)
     for(const mesh of flex){
       mesh.geometry.computeBoundingSphere()

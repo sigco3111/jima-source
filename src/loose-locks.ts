@@ -60,7 +60,7 @@ export function looseLocks(hair:Hair,rootStart:number){
     const anchor=mesh.parent!
     const neck=anchor.parent as (T.Object3D&{shoulderFrame?:T.Quaternion})|null
     // Read the in-character orientation, never the turntable or camera.
-    if(neck?.shoulderFrame||neck?.name==='Portrait socket')rotation.copy(neck.quaternion).multiply(anchor.quaternion)
+    if(neck?.shoulderFrame||neck?.name==='초상 홈')rotation.copy(neck.quaternion).multiply(anchor.quaternion)
     else rotation.copy(anchor.quaternion)
     const fresh=!started||dt>.18||abs(previous.dot(rotation))<.84
     if(!fresh&&dt<=0&&abs(previous.dot(rotation))>1-1e-12)return

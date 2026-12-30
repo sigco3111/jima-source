@@ -63,7 +63,7 @@ export function groundPigment(){
     }
   }
   const map=pigment=new T.DataTexture(paper,size,size)
-  map.name='Oyster sand'
+  map.name='굴 모래'
   map.wrapS=map.wrapT=T.RepeatWrapping
   map.generateMipmaps=true
   map.magFilter=T.LinearFilter
@@ -272,7 +272,7 @@ export function createLand(w:World,village=false){
     chunk.boundingSphere=bounds.getBoundingSphere(new T.Sphere())
     const tile=new T.Mesh(chunk,m)
     tile.receiveShadow=true
-    tile.name='Cape and shallows'
+    tile.name='곶과 얕은물'
     w.root.add(village?capeDetail(tile,width,depth,haven.stride):tile)
   }
   const height=new T.DataTexture(field,chartWidth,chartHeight,T.RedFormat)
@@ -284,7 +284,7 @@ export function createLand(w:World,village=false){
 // All cape tiles share one vertex buffer. Sample its actual triangles,
 // including the rolled seabed and the small ridges that cut across trails.
 export function landSurface(w:World){
-  const mesh=w.root.getObjectByName('Cape and shallows') as T.Mesh
+  const mesh=w.root.getObjectByName('곶과 얕은물') as T.Mesh
   const {position:p,normal:n,color:c}=mesh.geometry.attributes
   const X=(i:number)=>p.getX(i),Z=(i:number)=>p.getZ(i)
   const firstIsland=p.count===haven.count
@@ -663,7 +663,7 @@ export function scatter(w:World,village=false){
     if(sand.count){
       const marks=sand.build(batch,ink,false)
       marks.geometry.setAttribute('normal',new T.Float32BufferAttribute(normals,3))
-      marks.name='Shell grit'
+      marks.name='조개 모래'
       marks.renderOrder=1
     }
     if(pebbles.count)pebbles.build(batch,stone,false).name='Tumbled pebbles'

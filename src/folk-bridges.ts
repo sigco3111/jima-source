@@ -23,7 +23,7 @@ const spindle=[
 // the two landings, so even a skew span has a square end at each wall.
 export function folkBridges(parent:Group){
   const root=at(parent),d=new Draw(),t=new Draw()
-  root.name='Sunfold • the high walks'
+  root.name='해살골 • 높은 산책길'
   for(const [i,s] of spans.entries()){
     const p=(u:number,x:number,y=0)=>{
       const v=s.point(u,x)

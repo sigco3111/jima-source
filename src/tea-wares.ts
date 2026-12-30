@@ -76,7 +76,7 @@ function cupShape(parent:T.Group,k:number){
       return [32.035*sin(a),-26+27*v,32.035*cos(a)]
     },0x7ac5a5)
   }
-  d.build(cup).name='Reed enamel'
+  d.build(cup).name='갈대 에나멜'
   return cup
 }
 
@@ -127,7 +127,7 @@ function tableShape(parent:T.Group,height:number){
   d.stroke([[a,height+.038,b+.055],[a,height+.055,b+.089],[a,height+.093,b+.118],[a,height+.102,b+.14]],
     [.026,.018,.011,.014],(u,v)=>v>.91?amber:sea,16,14)
   d.egg([a,height+.104,b+.14],[.011,.009,.012],0x4f342b,16,8)
-  d.build(parent).name='Mio · woven root stand'
+  d.build(parent).name='미오 · 엮은 뿌리 받침'
 }
 
 export function teaWares(parent:T.Group,table:number,k:number){
@@ -137,7 +137,7 @@ export function teaWares(parent:T.Group,table:number,k:number){
   d.sheet(48,5,(u,v)=>[sin(u*TAU)*29.15*v,0,cos(u*TAU)*29.15*v],
     (u,v)=>tint(col(v===1?0xfecc65:v>.62?0xcf7429:0x8c3b1e),1+.1*sin(u*TAU)),undefined,true)
   const liquid=d.build(cup,'paint',false)
-  liquid.name='Sunplum tea'
+  liquid.name='해살자두 차'
   liquid.frustumCulled=false
   const localUp=V(),directions=Array.from({length:49},(_,i)=>[sin(i*TAU/48),cos(i*TAU/48)])
   let slopeX=Infinity,slopeZ=Infinity,fill=Infinity
@@ -147,7 +147,7 @@ export function teaWares(parent:T.Group,table:number,k:number){
   for(let j=0;j<2;j++)wisps.sheet(2,18,(u,v)=>[(u-.5)*5,v*120,j*8],0xffffff)
   const steam=wisps.build(parent,glow,false,false)
   steam.frustumCulled=false
-  steam.name='Sunplum vapour'
+  steam.name='해살자두 김'
   const tinting=new T.Float32BufferAttribute(new Float32Array(wisps.count*4),4)
   for(let i=0;i<tinting.count;i++){
     const v=Math.floor(i/3)%19/18

@@ -84,7 +84,7 @@ function bell(x:number, y:number, i:number) {
   </g>`
 }
 const gold = (id:string) => `<defs><linearGradient id="${id}"><stop stop-color="#ba622f"/><stop offset=".23" stop-color="#ffcd55"/><stop offset=".37" stop-color="#fff1a3"/><stop offset=".57" stop-color="#ed922f"/><stop offset=".87" stop-color="#ffc856"/><stop offset="1" stop-color="#b3572d"/></linearGradient></defs>`
-export const bellsArt = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Three bells of Spring Hall beneath a flowering branch" stroke-linecap="round" stroke-linejoin="round">
+export const bellsArt = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="꽃이 핀 가지 아래 봄의 집 종 세 개" stroke-linecap="round" stroke-linejoin="round">
   ${gold('mem-bell-gold')}
   <path d="M29 128Q22 131 14 138Q23 103 64 90L34 89Q144 40 166 54Q296 38 302 60L352 61Q343 69 328 71Q350 95 309 119L333 114Q324 148 296 154L311 160Q280 160 245 174L256 182Q169 169 110 176L81 189L88 175Q60 188 23 183Q27 164 48 144L10 156Z" fill="#70b5a1" opacity=".19"/>
   <path d="M8 103Q133 39 325 76L313 81L350 80M24 151Q201 120 344 165L246 173L264 180L104 173L56 181" fill="#f7c069" opacity=".3"/>

@@ -25,19 +25,19 @@ export function villageConversation({cast,busyAtHelm,facts,voice,calm,news}:Opti
   function localStatus(){
     const chat=chatModel.status,spoken=voice.enabled&&!voice.muted?voiceModel.status:'off'
     if(chat==='retry'||spoken==='retry'){
-      const name=chat==='retry'?spoken==='retry'?'Chat and voices':'Chat':'Voices'
-      return name+' unavailable · Retry in Settings → On-device AI'
+      const name=chat==='retry'?spoken==='retry'?'대화와 음성':'Chat':'Voices'
+      return name+' 사용할 수 없음 · 설정 → 기기 내 AI에서 다시 시도하세요'
     }
-    if(chat==='loading')return spoken==='loading'?'Loading chat and voices…':'Loading chat…'
-    if(spoken==='loading')return 'Loading voices…'
-    if(chat==='off')return 'Chat model off · Settings → On-device AI'
+    if(chat==='loading')return spoken==='loading'?'대화와 음성을 불러오는 중…':'대화를 불러오는 중…'
+    if(spoken==='loading')return '음성을 불러오는 중…'
+    if(chat==='off')return '대화 모델 꺼짐 · 설정 → 기기 내 AI'
     return ''
   }
   let initial=''
   function enableVoice(enabled:boolean){
     initial=''
     voice.setEnabled(enabled)
-    ui.status(!enabled?'Captions only':voice.muted?'Game sound is muted.':'Voice on for the next reply')
+    ui.status(!enabled?'자막만':voice.muted?'게임 소리가 꺼져 있습니다.':'다음 답변은 음성으로')
   }
   function cancel(){
     request?.abort()
@@ -96,7 +96,7 @@ export function villageConversation({cast,busyAtHelm,facts,voice,calm,news}:Opti
     try{
       const memoryLine=memory.memory(id,message,world)
       if(!memoryLine){
-        ui.status(localStatus()||actor+' is thinking…')
+        ui.status(localStatus()||actor+' 생각 중…')
         // Preserve the cancellation point before preparing a new turn.
         await Promise.resolve()
         if(signal.aborted)return
@@ -112,10 +112,10 @@ export function villageConversation({cast,busyAtHelm,facts,voice,calm,news}:Opti
       // Protected story answers and error text stay out of memory.
       if(memoryLine||r.grounded)memory.accept(id,message,r,!!memoryLine)
       else memory.pause(id,message,world)
-      const label=memoryLine?(r.action==='talk'?'A memory from the night watch':'Personal details cleared'):
-        r.action!=='talk'&&calm()?'Reduced motion is on':''
+      const label=memoryLine?(r.action==='talk'?'밤 관측의 기억':'개인 정보가 지워졌습니다'):
+        r.action!=='talk'&&calm()?'동작 줄이기가 켜져 있습니다':''
       const preparing=voice.enabled&&!voice.muted
-      ui.show(r.reply,label||localStatus()||(preparing?'Preparing voice…':''))
+      ui.show(r.reply,label||localStatus()||(preparing?'음성 준비 중…':''))
       answered=true
       // Voice drives the face directly from the mixer clock. Only a
       // caption-only reply needs a reading timer to pace the gesture.
@@ -125,12 +125,12 @@ export function villageConversation({cast,busyAtHelm,facts,voice,calm,news}:Opti
       const seconds=spoken||Math.min(8,Math.max(1.1,.28+r.reply.length/18))
       if(!spoken){
         a.speakFor(seconds)
-        if(!label&&voice.enabled&&!voice.muted)ui.status(localStatus()||'Voice unavailable · Captions only')
+        if(!label&&voice.enabled&&!voice.muted)ui.status(localStatus()||'음성 사용 불가 · 자막만')
       }
       if(engaged&&!calm())queued={reply:r,seconds,voiced:!!spoken,started:false}
     }catch{
       if(signal.aborted)return
-      if(answered){ui.status('Captions only');return}
+      if(answered){ui.status('자막만');return}
       memory.pause(id)
       ui.retry(message)
     }
@@ -174,7 +174,7 @@ export function villageConversation({cast,busyAtHelm,facts,voice,calm,news}:Opti
       playing=true
       ui.status('')
       ui.performing(true)
-    }catch{queued=undefined;ui.status('That movement didn’t come through. You can keep talking.')}
+    }catch{queued=undefined;ui.status('그 움직임은 전달되지 않았어요. 계속 말해도 됩니다.')}
   }
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden&&id>=0)hiddenTurn=true

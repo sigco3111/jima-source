@@ -90,7 +90,7 @@ function casework(parent:T.Group){
         rect(c,16,61,6,gradient(c,y-30,60,['#ffe79b','#bd6a31','#ffe693','#9b582d']),s*(W/2-2),y)
       }
     }
-    type(c,'Lens settings',36,'#fff4d0',43,48-H/2,272)
+    type(c,'렌즈 설정',36,'#fff4d0',43,48-H/2,272)
     const line=106-H/2
     for(const s of [-1,1]){
       rect(c,178,1.5,1,'#d39d5a',s*102,line)
@@ -123,10 +123,10 @@ function casework(parent:T.Group){
   const touch=matchMedia('(pointer:coarse)')
   return (p:CameraSettings,index:number)=>{
     const label=[
-      p.autofocus?'Select to lock focus':'Select for autofocus',
-      'Lower f-stops add blur','Adjust brightness','Adjust edge detail',
-      'Restore camera defaults','Keep camera settings'
-    ][index]??(touch.matches?'Drag a scale to adjust':'Hold Q to zoom in play')
+      p.autofocus?'눌러서 초점 고정':'눌러서 자동 초점',
+      'f값이 낮을수록 흐려져요','밝기 조절','가장자리 디테일 조절',
+      '사진기 기본값으로 되돌리기','사진 설정 유지'
+    ][index]??(touch.matches?'눈금을 끌어 조절':'게임 중 Q를 누르면 확대')
     hint.ink(label,c=>type(c,label,20,'#f4ce88',0,0,294))
     iris.ink(String(p.aperture),c=>{
       const v=apertureMark(p.aperture),r=mix(17,4,v)

@@ -36,13 +36,13 @@ export function luma(w:World,reduced:()=>boolean,tell:(text:string)=>void=()=>{}
   }
   const streets=new Marks(),rain=new Marks()
   street(streets);crown(rain)
-  block('Inlaid streets',streets,220,-34.5,148)
-  block('Rain crown',rain,220,-34.5,338,79)
+  block('상감 거리',streets,220,-34.5,148)
+  block('비 왕관',rain,220,-34.5,338,79)
   for(const east of [false,true]){
     const b=new Marks()
     gate(b,east)
     gateShade(b,east)
-    block(east?'Dawn arch':'Haven gate',b,east?274:168,-34.5,189,73)
+    block(east?'새벽 아치':'헤이븐 문',b,east?274:168,-34.5,189,73)
   }
   // Keep the front surfaces at mid distance. Fine mullions, copperwork
   // and flowers appear only on the street and the next one beyond it.

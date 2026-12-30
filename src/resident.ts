@@ -158,7 +158,7 @@ export class Resident implements Place{
     this.boots=bootContact(w,body,figure,id,look)
     if(visitorId!==undefined)return
     const anchor=at(body,[0,figure.fit.head-.125,0])
-    anchor.name='Talk to '+names[id]
+    anchor.name='말 걸기: '+names[id]
     w.addAction({conversation:true,anchor,radius:.346*body.scale.y,reach:3.48,focus:v=>this.attention=v,enabled:()=>this.awake,use:onTalk})
   }
   releaseDetail(){this.lod.dispose()}

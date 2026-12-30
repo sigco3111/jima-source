@@ -238,7 +238,7 @@ function sail(h:Court){
     }
     fine.egg(patch(.5,.5),[.023,.023,.008],shell,7,3)
   }
-  const trigger=h.action('sail','Mend the sail',shift(p(.5,.52),0,0,.125),'flutter',3.512,.661,2.824,true)
+  const trigger=h.action('sail','돛 깁기',shift(p(.5,.52),0,0,.125),'flutter',3.512,.661,2.824,true)
   const seam=new Draw(),stitches=28
   const along=(u:number)=>.125+.75*u
   const needle=(u:number)=>shift(p(along(u),rip(along(u))),0,0,.027)
@@ -252,7 +252,7 @@ function sail(h:Court){
       line(seam,[shift(needle(u0),0,.098*s),shift(needle(u1),0,-.098*s)],.008,s>0?honey:shell)
     }
   }
-  const mend=mount(h.root,seam,'paint','The woven patch',false)
+  const mend=mount(h.root,seam,'paint','짜인 헝겊',false)
   const stride=mend.geometry.index!.count/stitches
   const progress=(time:number)=>Number.isFinite(trigger.start)?smooth(.138,3.378,time-trigger.start):0
   h.motion.push(t=>{mend.geometry.setDrawRange(0,stride*floor(progress(t)*stitches))})

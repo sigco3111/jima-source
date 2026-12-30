@@ -83,7 +83,7 @@ export function hillTrees(root:Group,wood:Draw,leaf:Draw,bounds:Boundaries,crown
     map.anisotropy=1
     const m=new MeshLambertMaterial({map,alphaTest:.466,side:DoubleSide,alphaToCoverage:true,vertexColors:true})
     m.name='tuft'
-    mount(root,wash,m,'Overhanging almond and tea canopy')
+    mount(root,wash,m,'드리운 아몬드와 차나무')
   }
 }
 

@@ -60,7 +60,7 @@ export function folkCommunity({w,art,small,bounds,voices,active,introduced,arriv
   }
   const anchors=people.map(({name},i)=>{
     const anchor=new Object3D()
-    anchor.name='Talk to '+name
+    anchor.name='말 걸기: '+name
     const disc={x:1e4,z:1e4,r:.165,hall:false,pedestrian:true,walker:life.states[i]}
     bounds.outside.push(disc)
     w.addAction({conversation:true,anchor,radius:.305,reach:2.98,

@@ -94,7 +94,7 @@ export function createSatchel(hooks: SatchelHooks = {}): Satchel {
       firing = typeof t === 'number' && t >= 0 && t <= kilnTime ? t : null
     },
     summary() {
-      return items.filter(item => pouch[item]).map(item => itemName[item] + ' ×' + pouch[item]).join(' · ') || 'Empty pouch'
+      return items.filter(item => pouch[item]).map(item => itemName[item] + ' ×' + pouch[item]).join(' · ') || '빈 주머니'
     },
     count(item, where = 'pouch') {return store(where)[item]},
     total(where = 'pouch') {return items.reduce((sum, item) => sum + store(where)[item], 0)},

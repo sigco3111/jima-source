@@ -87,7 +87,7 @@ function finishShelf(w:World,chart:T.DataTexture,[west,north,east,south]:number[
   ]){
     sand.sheet(1,1,(u,v)=>V(mix(x0,x1,u),-1.57,mix(z0,z1,v)),0x43b7b0,undefined,true)
   }
-  sand.build(w.root,'earth',false).name='Far seabed'
+  sand.build(w.root,'earth',false).name='먼 해저'
   const field=chart.image.data as Uint8Array,s=cells/(2*half)
   const [x0,z0,x1,z1]=[west,north,east,south].map((v,i)=>Math.round((v+(i%2?chartZ:chartX))*s))
   for(let j=z0;j<=z1;j++)for(let i=x0;i<=x1;i++){

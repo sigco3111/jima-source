@@ -75,7 +75,7 @@ export function livingStair(parent:Group){
   if('emissive' in finish)finish.emissive.setHex(0x1c2305)
   const mesh=d.build(parent,finish,false,true)
   const light=glow.build(parent,'sun',false,false)
-  light.name='Crownleaf · light in the veins'
+  light.name='왕관잎 · 잎맥의 빛'
   const far=distant.build(parent,finish,false,false)
   far.name='Crownleaf · silhouette'
   far.visible=false
@@ -85,7 +85,7 @@ export function livingStair(parent:Group){
     light.visible=light.geometry.drawRange.count>0&&near
     far.visible=active&&!near
   }
-  mesh.name='Crownleaf · glass steps'
+  mesh.name='왕관잎 · 유리 계단'
   const geo=mesh.geometry,p=geo.getAttribute('position')
   geo.computeBoundingSphere()
   if('setUsage' in p)p.setUsage(DynamicDrawUsage)

@@ -40,7 +40,7 @@ function rig(root:T.Group){
       g.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4))
       const mesh=new T.SkinnedMesh(g,material(kind==='paint'?'paint':'sun'))
       mesh.bind(skeleton,new T.Matrix4())
-      mesh.name=kind==='paint'?'Lantern carrier':'Firelight and eye lights'
+      mesh.name=kind==='paint'?'등잔지기':'불빛과 눈빛'
       mesh.boundingSphere=new T.Sphere(V(0,.546,0),2.79)
       mesh.castShadow=mesh.receiveShadow=kind==='paint'
       root.add(mesh)
@@ -174,7 +174,7 @@ function expression(g:Rig,body:T.Bone){
     const leaf=g.joint('Sprout',head,s*.099,.239,.031)
     const socket=g.joint('Socket',head,s*.171,.087,.267)
     socket.rotation.y=s*.624
-    const eye=g.joint('Button eye',socket)
+    const eye=g.joint('단추 눈',socket)
     const lid=g.joint('Lid',socket)
     g.draw(leaf,d=>leafEar(d,s))
     g.draw(lid,d=>{
@@ -201,7 +201,7 @@ function expression(g:Rig,body:T.Bone){
 function legs(g:Rig){
   const result=[]
   for(let i=0;i<3;i++)for(const s of [-1,1]){
-    const upper=g.joint('Thigh'),lower=g.joint('Shin'),foot=g.joint('Cloven toe')
+    const upper=g.joint('Thigh'),lower=g.joint('Shin'),foot=g.joint('갈라진 발굽')
     g.draw(upper,d=>{
       d.egg([0,0,0],[.071,.071,.071],ink,8,5)
       d.stroke([[0,0,0],[0,-.132,0],[0,-.288,0]],[.048,.061,.054,.029],
@@ -522,7 +522,7 @@ function tread(w:World,g:Rig,body:T.Bone,root:T.Group,route:Route){
 
 export function courier(w:World,bounds:Boundaries):Update {
   const root=at(w.root)
-  root.name='Orchard courier'
+  root.name='과수원 전령'
   const g=rig(root),body=g.joint('Honey shell')
   g.draw(body,carapace)
   const {head,charm,ears}=expression(g,body)

@@ -118,7 +118,7 @@ export function tideDial(b:Marks,x:number,y:number,z:number,r:number){
 // gatehouse. Its narrow drum leaves the drip edge on the level below.
 export function tower(b:Marks,a:LumaLot,y:number,r:number){
   const [,,tile]=dye[a.colour],d=b.mass
-  const h=a.name==='North dial'?4.83:3.921
+  const h=a.name==='북쪽 눈금판'?4.83:3.921
   lathe(d,0,y,0,[[r,0],[r*.924,.389],[r*.924,h-.29],[r,h]],(u,v)=>v>.2&&v<.8?0xf5ca8f:plum,16)
   for(let i=0;i<12;i++){
     const a=TAU*i/12

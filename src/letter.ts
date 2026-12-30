@@ -44,7 +44,7 @@ function chart(c:CanvasRenderingContext2D){
   c.font='bold italic 17px Georgia,serif'
   c.fillStyle='#4d2b28'
   c.fillText('Haven',-54,-49,49)
-  c.fillText('Arrival bells',52,-49,104)
+  c.fillText('도착 종',52,-49,104)
   for(const y of [-52,-48,-44])stroke(`M-23 ${y}q4-3 8 0t8 0`,'#26716c',1.7)
   c.save()
   c.translate(-94,-48);c.rotate(-.14);c.scale(.85,.85)
@@ -62,7 +62,7 @@ function chart(c:CanvasRenderingContext2D){
   }
   c.fillStyle='#662e28'
   c.font='bold italic 14px Georgia,serif'
-  c.fillText('Water, then wing, then light.',-18,49,172)
+  c.fillText('물, 그다음 날개, 그다음 빛.',-18,49,172)
 
   // Turquoise ribbon and the four-point wax stamp on Nao's rolled chart.
   c.translate(91,47);c.scale(.94,.94)

@@ -132,7 +132,7 @@ class House {
     if(this.windows.count){
       const clear=new CasementGlass()
       const glazed=this.windows.build(this.root,clear,false,false)
-      glazed.name='Clear upper sashes'
+      glazed.name='맑은 위쪽 창'
       glazed.renderOrder=1
     }
     if(id>=0){
@@ -888,7 +888,7 @@ function beacon(h:House,device:T.Group){
     paint.ring(p,up,.604,.09,amber,24,6)
   }
   const machine=at(device,[0,lampY,z])
-  machine.name='Isao’s silvered vanes'
+  machine.name='이사오의 은빛 날개'
   const vanes=new Draw()
   for(const angle of [PI/2,1.5*PI]){
     const louver=(a:number,v:number)=>radial(angle+a,.742+.07*sin(v*PI),1.201*(v-.5))
@@ -1263,7 +1263,7 @@ export function makeHarbor(w:World,b:Boundaries):Update {
     return {root:house.root,update:house.finish(id),entry}
   })
 
-  const orchard=new House(w,b,{name:'The mast orchard',x:32,z:1,angle:0,accent:0xb74834})
+  const orchard=new House(w,b,{name:'돛대 과수원',x:32,z:1,angle:0,accent:0xb74834})
   dressOrchard(w,orchard,shops.map(s=>s.root),trim)
   shops.push({root:orchard.root,update:orchard.finish(),entry:undefined})
   const show=shops.map(({root},i)=>{

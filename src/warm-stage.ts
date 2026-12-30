@@ -72,7 +72,7 @@ export function warmStage(gl:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,frame
     // interleaved with live draws repeatedly stall the graphics queue.
     for(const p of gl.info.programs??[])if(p.program)p.getUniforms()
     const seen=new Set<T.BufferGeometry>()
-    for(const name of ['Tide turtle','Latchback','Orchard courier','The rain nursery']){
+    for(const name of ['조수 거북이','Latchback','과수원 전령','비 보육원']){
       const group=root.getObjectByName(name)
       if(group)queue.push(collect(group,false,seen))
     }
@@ -114,7 +114,7 @@ export function warmStage(gl:T.WebGLRenderer,scene:T.Scene,camera:T.Camera,frame
   }
   function compile(root:T.Object3D,cast:Cast){
     const groups=cast.map(role=>role.body)
-    const turtle=root.getObjectByName('Tide turtle')
+    const turtle=root.getObjectByName('조수 거북이')
     if(turtle)groups.push(turtle)
     return warmDistance(root,()=>shades(groups,scene))
   }

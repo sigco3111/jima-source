@@ -25,9 +25,9 @@ export function moonWatch(w:World,bounds:Boundaries,art:Art,small:boolean,tell:(
   const glow=moonAurora(root,small)
   const anchor=new Object3D(),snout=new Vector3()
   anchor.position.set(0,.98,.41)
-  anchor.name='The moon wolf'
+  anchor.name='달 늑대'
   root.add(anchor)
-  const breath=root.getObjectByName('Moon call')??anchor
+  const breath=root.getObjectByName('달의 부름')??anchor
   // Publish the animal as a walker. Its old footprints are not scenery,
   // and a visitor restored beside a moving shoulder can always back out.
   const body=[-1,-.38,.24,.86].map(u=>({x,z,r:.525,u,pedestrian:true}))
@@ -61,7 +61,7 @@ export function moonWatch(w:World,bounds:Boundaries,art:Art,small:boolean,tell:(
   }
   w.addAction({species:'wolf',anchor,reach:4.86,radius:1.15,
     focus:value=>focused=value,
-    get label(){return hour().current>.5?'Call the dawn':'Call the moon'},
+    get label(){return hour().current>.5?'새벽을 부르기':'달을 부르기'},
     enabled:()=>active()&&settled(),
     use(){
       if(!active()||!settled())return
@@ -116,19 +116,19 @@ export function moonWatch(w:World,bounds:Boundaries,art:Art,small:boolean,tell:(
   }
   function destination():Destination{
     const {day,night}=photograph.record()
-    const camera={x:exposureVisitor.x,z:exposureVisitor.z,label:'Two exposures'}
+    const camera={x:exposureVisitor.x,z:exposureVisitor.z,label:'노출 두 장'}
     if(day&&night)return {...camera,note:exposureClue}
     const {current,next}=hour()
     const sky=plateLight(current)
     const wanted=day?'night':'day'
-    if(!day&&!night)return {...camera,note:'Head east past the Supper Bell to Moon Cape. Stand behind the brass camera and capture sunlight or moonlight on the glass.'}
+    if(!day&&!night)return {...camera,note:'저녁 종을 지나 동쪽 달곶으로 가. 놋쇠 사진기 뒤에 서서 유리에 햇살이나 달빛을 담아라.'}
     const light=day?'moonlight':'sunlight'
     // Both the wolf and the bells can be changing the light. Never send
     // the player to reverse a change that will give them the missing shot.
-    if(sky===wanted)return {...camera,note:'Stand behind the brass camera, facing the wolf. Capture '+light+' on the same plate.'}
-    if(plateLight(next)===wanted)return {...camera,note:'The light is changing. Wait by the brass camera, then capture '+light+' on the same plate.'}
-    return {x:wolfVisitor.x,z:wolfVisitor.z,label:'The moon wolf',
-      note:'Go beyond the camera to the silver wolf. Call the '+(day?'moon':'dawn')+', then return to the same glass plate.'}
+    if(sky===wanted)return {...camera,note:'늑대를 마주 보고 놋쇠 사진기 뒤에 서라. 같은 원판에 '+light+'을(를) 담아라.'}
+    if(plateLight(next)===wanted)return {...camera,note:'빛이 바뀌고 있다. 놋쇠 사진기 옆에서 기다렸다가 '+light+'을(를) 담아라.'}
+    return {x:wolfVisitor.x,z:wolfVisitor.z,label:'달 늑대',
+      note:'을(를) 담아라.'+(day?'moon':'dawn')+'사진기 너머 은빛 늑대에게 가서 '}
   }
   function restore(data?:unknown){
     const r=data as {exposure?:unknown,howl?:number,step?:number}|undefined

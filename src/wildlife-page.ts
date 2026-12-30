@@ -6,34 +6,34 @@ import type {Mark} from './village-chart.ts'
 
 const artwork={...landPlates,...oceanPlates}
 const notes:Record<Species,[string,string,string]>={
-  momo:['Momo','Shell Beach','The first thing I saw was a roof. Then the whole house blinked. Momo turns around before she kneels, so the back steps face the road.'],
-  reedling:['Reedling','The rain nursery','The pouch under its chin swells before it waters a flower. The smaller bird is learning the route, one long step at a time.'],
-  bear:['Latchback','Sunfold fields','The grain runs all the way from his paws to the little door on his belly. Even the hinges look as if they grew there.'],
-  wolf:['Moon wolf','Moon Cape','The light gathers in the ruff first. When the wolf lifts its head to call, the colour runs all the way up into the sky.'],
-  turtle:['Tide turtle','Haven wharf','The rim of her shell curls into the bow of a fishing boat. She turns to watch the pier when someone steps close.'],
-  pilot:['Feather pilot','Coastal waters','A wheel turns where I expected a tail. The feathers lie flat for a dive, then catch the light again as the pilot breaks the surface.'],
-  lantern:['Glasswing','Open water','They hover in loose circles just above the waves. As our bow drew near, a whole circle lifted and let us pass underneath.'],
-  carp:['Festival carp','Deep water','A splash, a flash of brocade, then another splash a boat length away. The fins unfold like paper fans in the air.'],
-  king:['Carp King','Deep water','For a moment I thought another island was coming up. Then I saw the whiskers. Even after the giant vanished, the water glittered.']
+  momo:['Momo','조개 해변','처음 본 건 지붕이었어. 그러고 집 전체가 깜빡였지. 모모는 무릎 굽히기 전에 몸을 돌려서 뒷계단이 길을 향해.'],
+  reedling:['Reedling','비 보육원','턱 아래 주머니가 꽃에 물을 주기 전에 부풀어. 작은 새는 긴 걸음 하나씩으로 길을 배우는 중이야.'],
+  bear:['Latchback','해살골 밭','나뭇결이 앞발에서 배의 작은 문까지 이어져. 경첩까지 거기서 자란 것처럼 보여.'],
+  wolf:['달 늑대','달곶','빛은 목둘레깃에 먼저 모인다. 늑대가 머리를 들어 부르면 그 빛깔이 하늘까지 올라간다.'],
+  turtle:['조수 거북이','헤이븐 부두','등껍질 테두리가 고깃배 뱃머리처럼 말려 있다. 누가 가까이 가면 부두를 보려고 몸을 돌린다.'],
+  pilot:['깃 키잡이','연안 물','꼬리가 있을 자리에서 바퀴가 돈다. 깃은 잠수를 위해 납작해졌다가, 키잡이가 물 위로 나오면 다시 빛을 받는다.'],
+  lantern:['Glasswing','먼 바다','파도 바로 위에서 느슨한 원을 그리며 떠 있다. 우리 뱃머리가 가까워지자 원 전체가 떠올라 우리를 지나가게 했다.'],
+  carp:['축제 잉어','깊은 물','물이 튀고 비단이 번쩍이더니, 배 하나 거리에서 또 한 번 튄다. 지느러미가 공중에서 종이 부채처럼 펴진다.'],
+  king:['잉어 왕','깊은 물','잠깐은 또 다른 섬이 올라오는 줄 알았다. 그다음 수염을 봤지. 거인이 사라진 뒤에도 물이 반짝였다.']
 }
 
 // Field leads point to habitat. The rare visitor has no vacant slot,
 // tally or hint to give it away before the player witnesses a leap.
 const leads:[Species,Mark,string,string][]=[
-  ['momo','momo','Shell Beach','Look for a house with footprints in the sand.'],
-  ['reedling','wharf','Wharf path','On the way to the pier, stop beside the flowers and watch who waters them.'],
-  ['turtle','wharf','Haven wharf','Walk to the end of the pier. Look down over the right side.'],
-  ['pilot','wharf','Coastal waters','When the boat is moving, look out to either side of the bow.'],
-  ['lantern','wharf','Open water','Watch the blue sparks over the waves. Look for the wings behind each one.'],
-  ['bear','fields','Sunfold fields','By the drying shelter, look for a tree that has learned to walk.'],
-  ['wolf','cape','Moon Cape','Take the path beside the Supper Bell. Look past the brass camera for a flash of silver in the grass.']
+  ['momo','momo','조개 해변','모래에 발자국이 있는 집을 찾아라.'],
+  ['reedling','wharf','부두 길','부두로 가는 길에 꽃 옆에 서서 누가 물을 주는지 봐.'],
+  ['turtle','wharf','헤이븐 부두','부두 끝까지 걸어가. 오른쪽 아래를 내려다봐.'],
+  ['pilot','wharf','연안 물','배가 움직일 때 뱃머리 양옆을 봐.'],
+  ['lantern','wharf','먼 바다','파도 위 파란 불꽃을 봐. 불꽃마다 뒤에 있는 날개를 찾아봐.'],
+  ['bear','fields','해살골 밭','말리는 창고 옆에서 걸을 줄 아는 나무를 찾아라.'],
+  ['wolf','cape','달곶','저녁 종 옆 길로 가. 놋쇠 사진기 너머 풀숲의 은빛 번쩍임을 찾아봐.']
 ]
 export function fieldLead(found:readonly {id:Species}[],atSea:boolean,exposed=false){
   const lead=leads.find(([id])=>(!atSea||id==='pilot'||id==='lantern')&&!found.some(e=>e.id===id))
   if(!lead)return
   const [id,mark,label,text]=lead
   const hint=id==='wolf'&&!exposed?
-    'Take the path beside the Supper Bell. Try the brass camera, then look up from the glass.':text
+    '저녁 종 옆 길로 가. 놋쇠 사진기를 써 보고, 유리에서 올려다봐.':text
   return {mark,label,hint}
 }
 const quill=lineArt('M3 21L14 10M6 18C5 10 11 3 21 3Q21 8 17 12L13 12L15 14Q12 17 6 18Z')
@@ -60,20 +60,20 @@ export function wildlifePage(page:HTMLElement,log:WildlifeLog,locate:(mark:Mark)
     </article>
     <div class="register">
       <h4>${quill}Sightings</h4>
-      <div class="sightings" role="group" aria-label="Choose a sketch"></div>
-      <aside><h4>Where to look</h4><p></p><button>${map}<span></span></button></aside>
+      <div class="sightings" role="group" aria-label="스케치 고르기"></div>
+      <aside><h4>어디를 볼까</h4><p></p><button>${map}<span></span></button></aside>
     </div>`
   const get=(s:string)=>page.querySelector<HTMLElement>(s)!
   const entries=get('.sightings'),guide=get('aside')
   const selected=()=>entries.querySelector<HTMLButtonElement>('[aria-pressed=true]')
   function show(id?:Species){
     const all=log.entries(),i=all.findIndex(e=>e.id===id)
-    const [name,place,text]=id?notes[id]:['First tracks','Shell Beach','Pause near a creature and look at it for a moment. On the water, watch for movement above the waves. I’ll sketch what I see here.']
+    const [name,place,text]=id?notes[id]:['첫 발자국','조개 해변','생물 가까이에서 잠깐 멈춰 바라봐. 물 위에서는 파도 위의 움직임을 살펴. 본 것을 여기에 그려 둘게.']
     get('.folio span').textContent=place
-    get('.folio small').textContent=id?'Study '+String(i+1).padStart(2,'0'):'Field notes'
+    get('.folio small').textContent=id?'Study '+String(i+1).padStart(2,'0'):'현장 기록'
     get('.drawing').innerHTML=`<svg aria-hidden="true" viewBox="0 0 320 180">${id?artwork[id]:beach}</svg>`
     get('.caption h3').textContent=name
-    get('.hour').innerHTML=!id?'':all[i].night?moon+'First seen at night':sun+'First seen by day'
+    get('.hour').innerHTML=!id?'':all[i].night?moon+'밤에 처음 봄':sun+'낮에 처음 봄'
     get('.study p').textContent=text
     get('.study').scrollTop=0
     if(id)log.read(id)

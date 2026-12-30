@@ -99,7 +99,7 @@ export function keySplash(root:T.Group){
     uniforms:{clock,origin:tideOrigin,uHour:skyPhase},vertexShader:vertex,fragmentShader:fragment,
     transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true
   }))
-  mesh.name='Brass key · falling water'
+  mesh.name='놋쇠 열쇠 · 떨어지는 물'
   mesh.visible=false
   root.add(mesh)
   const stamps=beats.map(()=>new T.Vector3())

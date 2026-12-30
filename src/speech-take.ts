@@ -6,7 +6,7 @@ export const speechCredit = {
   title:'Mr. Balbeer speaking Bangani language',
   source:'https://commons.wikimedia.org/wiki/File:Mr._Balbeer_speaking_Bangani_language.webm',
   license:'https://creativecommons.org/licenses/by/4.0/',
-  changes:'Measured and smoothed one right-hand phrase and head motion. Adapted the range, hand shapes and loop for standing characters.'
+  changes:'오른손 한 구절과 머리 움직임을 계측해 다듬었다. 범위와 손 모양, 루프를 서 있는 캐릭터에 맞췄다.'
 } as const
 
 // Right wrist lift and width, head pitch and roll, hand opening.

@@ -294,7 +294,7 @@ function chaise(b: Craft, block: Block, home:T.Group) {
       return [xx+.008*v+r*cos(turn*u),yy-.069*v,zz+.003*v+r*sin(turn*u)]
     },undefined,true)
   }
-  const drape=scarf.finish(home,'Draped tidecloth')
+  const drape=scarf.finish(home,'물결천을 두른')
   const position=drape.geometry.getAttribute('position') as T.BufferAttribute
   const rest=position.array.slice(),swing=pendulum(-1.34,-.671,.25,.078,6)
   position.setUsage(T.DynamicDrawUsage)
@@ -347,7 +347,7 @@ function bench(b: Craft, block: Block, plant:Plant) {
 // retreats, and its stalks reappear a beat after the head.
 function lodger(w:World, home:T.Group, enabled:()=>boolean, release:()=>void) {
   const anchor=new T.Group()
-  anchor.name='Greet the curlfin'
+  anchor.name='말린꼬리에게 인사하기'
   anchor.position.set(curlX-.023,.843,curlZ+.029)
   anchor.rotation.y=curlYaw
   home.add(anchor)
@@ -489,8 +489,8 @@ function lamp(home:T.Group, timber:Craft, sprite:T.Sprite, position:Point) {
     const [h,r]=drop[Math.round(v*6)]
     return [r*sin(turn*u),y-h,r*cos(turn*u)]
   },undefined,true)
-  b.finish(cradle,'Wick cage')
-  lit.finish(cradle,'Husk lantern',true)
+  b.finish(cradle,'심지 우리')
+  lit.finish(cradle,'껍질 등잔',true)
   cradle.add(sprite)
   sprite.position.set(0,y,0)
   const swing=pendulum(px,pz,pivot-py,.177,2.58)
@@ -539,7 +539,7 @@ function contacts(home:T.Group, solids:[number,number,number][]) {
   const mat=new T.MeshBasicMaterial({transparent:true,vertexColors:true,depthWrite:false,side:T.DoubleSide})
   mat.forceSinglePass=true
   const mesh=new T.Mesh(geo,mat)
-  mesh.name='Contact wash'
+  mesh.name='물빛 세례'
   home.add(mesh)
 }
 
@@ -574,7 +574,7 @@ function haloMap() {
 
 export function createNest(w: World, room: T.Group, register: Block): Update {
   const home = new T.Group()
-  home.name = 'The tide nursery'
+  home.name = '조수 보육원'
   room.add(home)
   const levels:Level[]=[]
   const timber = new Craft(levels)
@@ -582,7 +582,7 @@ export function createNest(w: World, room: T.Group, register: Block): Update {
   const plant:Plant=(x,y,z,size,variety,rim)=>{
     const foliage=new Craft(levels)
     sprout(foliage,0,0,0,size,variety,rim)
-    const leaves=foliage.finish(home,'Potted flowers')
+    const leaves=foliage.finish(home,'화분 꽃')
     leaves.position.set(x,y,z)
     // A stem rooted in the soil responds as a short damped spring.
     const bend=pendulum(x,z,.216*size,.043,4.6+.5*variety)
@@ -607,8 +607,8 @@ export function createNest(w: World, room: T.Group, register: Block): Update {
     return sprite
   }
   for(const point of sconces)fixtures.push(lamp(home,timber,glow(1.58,.65),point))
-  timber.finish(home,'The tide garden')
-  const fish = [fry().finish(home,'Tide hatchling',true)]
+  timber.finish(home,'조수 정원')
+  const fish = [fry().finish(home,'조수 새끼',true)]
   // Shared morph targets let the streamers lag behind each change of heading.
   const skin=fish[0].geometry
   const p=skin.getAttribute('position')

@@ -12,7 +12,7 @@ export function armature(dust:T.Material){
   const root=new T.Group(),bones:T.Bone[]=[],origins:T.Vector3[]=[]
   root.name='Lunar wolf'
   const batch=(name:string,m:T.Material)=>({name,m,d:new Draw(),id:[] as number[],w:[] as number[]})
-  const batches=[batch('Moondust',dust),batch('Kohl and horn',material('paint')),batch('Amber light',material('sun'))]
+  const batches=[batch('Moondust',dust),batch('콜과 뿔',material('paint')),batch('호박빛',material('sun'))]
   function joint(name:string,origin:Point,parent?:T.Bone){
     const b=new T.Bone(),p=vec(origin)
     b.name=name

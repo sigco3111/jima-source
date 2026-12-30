@@ -5,11 +5,11 @@ import {companion, headlands} from './satchel-creatures.ts'
 import {satchelStyle} from './satchel-style.ts'
 
 const notes: Record<Item, string> = {
-  reed: 'The stalks bend without breaking. Latchback can press two into a single braid.',
-  sunplum: 'A little pocket of sunlight. Its juice gives the prism its amber glow.',
-  glass: 'The tide polishes these blue shards. Cinderback melts them into a lens.',
-  braid: 'Salt reeds pressed together. One braid holds the glass steady in the kiln.',
-  lens: 'Turn the little brass sun toward the light. Look for a place where its four points fit.'
+  reed: '줄기는 부러지지 않고 휘어진다. 래치백은 두 개를 눌러 하나로 땋을 수 있다.',
+  sunplum: '작은 햇살 주머니. 그 즙이 프리즘에 호박빛을 준다.',
+  glass: '조수가 이 푸른 조각들을 닦아 낸다. 신더백이 녹여 렌즈로 만든다.',
+  braid: '소금 갈대를 눌러 붙인 것. 땋기 하나가 가마 안에서 유리를 고정한다.',
+  lens: '작은 놋쇠 해를 빛 쪽으로 돌려라. 네 뾰족한 끝이 맞는 자리를 찾아라.'
 }
 
 const icons = {
@@ -32,7 +32,7 @@ export function satchelView(bag: Satchel, hooks: SatchelHooks) {
   const root = host.attachShadow({mode:'open'})
   root.innerHTML = `<style>${satchelStyle}</style><dialog aria-labelledby="title">
     <section class="leaves"></section>
-    <button class="close" aria-label="Close" title="Close (Esc)" data-key="close">${icon('close')}</button>
+    <button class="close" aria-label="닫기" title="닫기 (Esc)" data-key="close">${icon('close')}</button>
     <div role="status" class="live"></div>
   </dialog>`
   const dialog = root.querySelector('dialog')!
@@ -48,21 +48,21 @@ export function satchelView(bag: Satchel, hooks: SatchelHooks) {
     const ready = bag.ready
     const mode = bag.mode!
     const missing = kilnRecipe.filter(item=>!bag.has(item))
-    const subtitle = mode === 'chest' ? 'Reed press' : mode === 'kiln' ? 'Glasswork' : 'Field notes'
+    const subtitle = mode === 'chest' ? '갈대 압착기' : mode === 'kiln' ? 'Glasswork' : '현장 기록'
     const subject = mode === 'pouch' ? specimen(selected) : companion(mode)
     const title = mode === 'pouch' ? itemName[selected] : mode === 'chest' ? 'Latchback' : 'Cinderback'
     const action = mode === 'chest'
-      ? button('press','Press a braid',reed >= 2)
-      : mode === 'kiln' && !pending ? button('fire','Fire the lens', !missing.length) : ''
+      ? button('press','땋기 누르기',reed >= 2)
+      : mode === 'kiln' && !pending ? button('fire','렌즈 굽기', !missing.length) : ''
     let text = notes[selected], hint = ''
     if (mode === 'chest') {
-      text = 'Use two salt reeds from pouch or chest. The braid goes into your pouch.'
-      hint = reed < 2 ? 'Find ' + plural(2 - reed, 'more salt reed') + '.' : plural(reed,'reed') + ' available'
+      text = '주머니나 궤에서 소금 갈대 두 개를 써라. 땋기는 주머니에 들어간다.'
+      hint = reed < 2 ? 'Find ' + plural(2 - reed, '소금 갈대 더') + '.' : plural(reed,'reed') + ' available'
     } else if (mode === 'kiln') {
-      text = ready ? 'Your lens has cooled. Take it from the brass tray.' :
-        pending ? 'The glass is melting. Return to the hearth to watch the lens take shape.' :
-        'One of each ingredient from your pouch makes a prism lens.'
-      if (!pending) hint = missing.length ? 'Missing ' + plural(missing.length,'ingredient') : 'Ready to fire'
+      text = ready ? '렌즈가 식었다. 놋쇠 쟁반에서 꺼내라.' :
+        pending ? '유리가 녹고 있다. 렌즈가 형태를 갖추는 걸 보려면 화덕으로 돌아가라.' :
+        '주머니에서 재료를 하나씩 꺼내면 프리즘 렌즈가 된다.'
+      if (!pending) hint = missing.length ? 'Missing ' + plural(missing.length,'ingredient') : '구울 준비 완료'
     }
     return `<aside>
       <div class="art">${headlands}<div class="subject">${subject}</div></div>
@@ -75,7 +75,7 @@ export function satchelView(bag: Satchel, hooks: SatchelHooks) {
   }
 
   function pouch() {
-    return `<div class="list" role="group" aria-label="Select an item for its field notes">
+    return `<div class="list" role="group" aria-label="물건을 골라 현장 기록 보기">
       ${items.map(item=>`<button class="row" data-key="${item}" aria-pressed="${item===selected}" tabindex="${item===selected ? 0 : -1}">
         ${specimen(item)}<span>${itemName[item]}</span>
         <strong>${bag.count(item)}</strong>${icon('arrow')}
@@ -86,7 +86,7 @@ export function satchelView(bag: Satchel, hooks: SatchelHooks) {
 
   function arrow(item:Item, from:Store) {
     const available = bag.count(item, from)
-    const label = from === 'chest' ? 'Take ' + itemName[item] + ' into pouch' : 'Store ' + itemName[item] + ' in chest'
+    const label = from === 'chest' ? 'Take ' + itemName[item] + ' 주머니에 넣기' : 'Store ' + itemName[item] + ' 궤 안에'
     return `<button class="transfer ${from}" data-key="${from}-${item}" aria-label="${label}" title="${label}"
       ${available ? '' : 'aria-disabled="true" tabindex="-1"'}>${icon('arrow')}</button>`
   }
@@ -124,9 +124,9 @@ export function satchelView(bag: Satchel, hooks: SatchelHooks) {
     const mode = bag.mode
     if (!mode) return
     const focus = (root.activeElement as HTMLElement | null)?.dataset.key
-    const title = mode === 'pouch' ? 'Field satchel' : mode === 'kiln' ? 'Shell kiln' : 'Wooden chest'
-    const labels = mode === 'pouch' ? '<span>Item</span><span>Carried</span>' : mode === 'kiln'
-      ? '<span>Ingredients</span><span>One each</span>' : '<span>Item</span><span>Pouch</span><span>Chest</span>'
+    const title = mode === 'pouch' ? '현장 가방' : mode === 'kiln' ? '조개 가마' : '나무 궤'
+    const labels = mode === 'pouch' ? '<span>물건</span><span>소지품</span>' : mode === 'kiln'
+      ? '<span>재료</span><span>하나씩</span>' : '<span>물건</span><span>주머니</span><span>궤</span>'
     const scroll = dialog.scrollTop
     dialog.dataset.mode = mode
     content.innerHTML = plate() + `<main>

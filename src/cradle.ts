@@ -110,7 +110,7 @@ class Palm {
     geo.setIndex([...this.draw.indices,...this.draw.distant])
     geo.setDrawRange(0,near)
     const mesh=new T.SkinnedMesh(geo,material('paint'))
-    mesh.name='Tide cradle and sailfins'
+    mesh.name='조수 요람과 돛지느러미'
     mesh.add(this.root)
     mesh.bind(new T.Skeleton(this.bones))
     mesh.castShadow=mesh.receiveShadow=true
@@ -423,7 +423,7 @@ function sailPoint(s:number,u:number,v:number){
   return V(s*(r*cos(a)+.046*u*v*v),r*sin(a),-.093*v+.031*v*cos(4*TAU*u)+.029*sin(v*PI))
 }
 function gills(rig:Palm,body:Pivot,s:number,young:boolean){
-  const fan=rig.joint(body,'Drying sail',V(.157*s,.224,-.025))
+  const fan=rig.joint(body,'돛 말리기',V(.157*s,.224,-.025))
   rig.part(fan,d=>{
     const fanbase=d.count
     d.sheet(48,12,(u,v)=>sailPoint(s,u,v),(u,v)=>{
@@ -478,7 +478,7 @@ function rudder(rig:Palm,body:Pivot){
 type Beat=(time:number,age:number,attention:number,bearing:number,motion:number,wind:number)=>void
 type Actor={beat:Beat,source:Pivot}
 function sailor(rig:Palm,leaf:Pivot,young:boolean):Actor {
-  const body=rig.joint(leaf,young?'Sailfin hatchling':'Sailfin')
+  const body=rig.joint(leaf,young?'돛지느러미 새끼':'Sailfin')
   const {eyes,voice}=head(rig,body,young),tail=rudder(rig,body)
   const fins=[-1,1].map(s=>gills(rig,body,s,young))
   const drops=fins.flatMap(({s,fan})=>[0,1].map(i=>{
@@ -559,8 +559,8 @@ function sailor(rig:Palm,leaf:Pivot,young:boolean):Actor {
 }
 
 function stalk(rig:Palm,i:number,x:number,h:number,z:number,size:number):Actor {
-  const hinge=rig.joint(rig.root,'Spring stalk',V(x,h,z))
-  const leaf=rig.joint(hinge,'Folded bract')
+  const hinge=rig.joint(rig.root,'봄 줄기',V(x,h,z))
+  const leaf=rig.joint(hinge,'접힌 포엽')
   const reach=hinge.rest
   rig.part(hinge,d=>{
     const first=d.count
@@ -592,9 +592,9 @@ function stalk(rig:Palm,i:number,x:number,h:number,z:number,size:number):Actor {
 }
 
 export function cradle(w:World,bounds:Boundaries,reduced=()=>false):Update {
-  const height=w.root.getObjectByName('Cape and shallows')?landSurface(w).height:w.ground
+  const height=w.root.getObjectByName('곶과 얕은물')?landSurface(w).height:w.ground
   const y=height(px,pz),root=at(w.root,[px,y,pz],yaw)
-  root.name='Sailfin nursery'
+  root.name='돛지느러미 보육장'
   const rig=new Palm(),bed=rosette(rig,height,y)
   const actors=[stalk(rig,0,0,.877,0,1),stalk(rig,1,-.531,.426,.126,.561),stalk(rig,2,.405,.64,.065,.554)]
   const {detail,expose}=rig.finish(root)

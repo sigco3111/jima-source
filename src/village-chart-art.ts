@@ -158,7 +158,7 @@ function village(c:Paper,{x0,z0,m}:ChartFrame,land:ReturnType<typeof terrain>,mo
   })
   const {west,north,south}=havenBounds
   // Trees and wildflowers follow the meadow. The six old trees along
-  // Momo's southward turn come from Windwood's plum and laurel groves.
+  // Momo'의 남쪽 굽이는 윈드우드에서 온다's plum and laurel groves.
   const grove:[number,number,number,boolean][]=[
     [23.48,23.2,1.25,false],[25.51,29.17,1.69,true],[48.55,41.81,1.37,false],
     [51.52,39.16,1.73,false],[62.78,20.54,1.38,false],[66.4,17.2,1.49,true],
@@ -641,7 +641,7 @@ export function villageChart(canvas:HTMLCanvasElement,onPick:(id:string)=>void,o
     frame(c,f)
     keys=labels(c,f,read,list,place)
     const {marks}=keys
-    canvas.setAttribute('aria-label',(closeup?'Close-up of ':'Route to ')+place.label+'. North is up. '+marks.map(p=>p.label).join(', ')+'.')
+    canvas.setAttribute('aria-label',(closeup?'근접 사진: ':'가는 길: ')+place.label+'. 위쪽이 북쪽이다. '+marks.map(p=>p.label).join(', ')+'.')
     onLegend(new Set(marks.filter(p=>p.id!==place.id).map(p=>p.id==='you'||p.id==='momo'||p.id==='bear'?p.id:'place')))
   }
   function nearest(e:MouseEvent){

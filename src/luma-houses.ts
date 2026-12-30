@@ -176,7 +176,7 @@ function wall(b:Marks,a:LumaLot,w:number,z:number,h:number,front:boolean,side:nu
 export function house(b:Marks,a:LumaLot){
   const {w,d,face}=a
   const serial=lumaPlan.indexOf(a)
-  const clock=['Post house','North dial','Salt clock'].includes(a.name)
+  const clock=['우체집','북쪽 눈금판','소금 시계'].includes(a.name)
   place(b,a.x,a.z,face===1?0:PI,()=>{
     if(!a.open){
       // A far view through a passage always sees a floor and ceiling,

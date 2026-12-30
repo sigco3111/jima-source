@@ -120,7 +120,7 @@ void main(){
 }`
 
 export function moonAurora(root:T.Group,small:boolean){
-  const source=root.getObjectByName('Moon call')
+  const source=root.getObjectByName('달의 부름')
   const muzzle={value:new T.Vector3(0,1.1,1)}
   const clock={value:0},call={value:0},dusk={value:0}
   const uniforms={clock,call,dusk,muzzle}
@@ -140,7 +140,7 @@ export function moonAurora(root:T.Group,small:boolean){
     side:T.DoubleSide,forceSinglePass:true,transparent:true,depthWrite:false
   }))
   g.boundingSphere=new T.Sphere(new T.Vector3(0,1.89,0),3.14)
-  curtain.name='Moon wolf · polar light'
+  curtain.name='달 늑대 · 극광'
   curtain.renderOrder=3
   const dust=new T.InstancedBufferGeometry()
   const rng=random(476),seeds:number[]=[]
@@ -157,7 +157,7 @@ export function moonAurora(root:T.Group,small:boolean){
   const stars=new T.Mesh(dust,new T.ShaderMaterial({
     uniforms,vertexShader:dustVertex,fragmentShader:dustFragment,transparent:true,depthWrite:false
   }))
-  stars.name='Moon wolf · sky dust'
+  stars.name='달 늑대 · 하늘 먼지'
   stars.renderOrder=4
   root.add(curtain,stars)
   return (time:number,_dt:number,howl:number,night:number,still:boolean,distance2=0)=>{

@@ -203,7 +203,7 @@ export function cranium(s:Surface) {
     for(let j=first;j<last;j++)list.push(grid[j][front+b])
     for(let i=b;i>a;i--)list.push(grid[last][front+i])
     for(let j=last;j>center;j--)list.push(grid[j][front+a])
-    if(list.some(i=>!(i>=0)))throw Error('Broken seam')
+    if(list.some(i=>!(i>=0)))throw Error('끊어진 이음매')
     return list
   })
   s.loops.nape=holes.pop()!

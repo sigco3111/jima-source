@@ -131,8 +131,8 @@ export function crescentGrove(w:World,bounds:Boundaries,_art:Art,small:boolean):
   const root=new T.Group()
   root.name='Crescent garden'
   w.root.add(root)
-  const height=w.root.getObjectByName('Cape and shallows')?landSurface(w).height:w.ground
-  const strand=w.root.getObjectByName('Shore outcrops') as T.Mesh|undefined
+  const height=w.root.getObjectByName('곶과 얕은물')?landSurface(w).height:w.ground
+  const strand=w.root.getObjectByName('해안 바위') as T.Mesh|undefined
   const stone=(!Array.isArray(strand?.material)&&strand?.material)||material('stone')
   const leaf=material('leaves')
   const zones=gardens.map(({name,stones,beds},index)=>{

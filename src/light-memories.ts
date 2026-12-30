@@ -95,9 +95,9 @@ const curls=`<path fill="#40948a" opacity=".25" d="M10 120L60 85L27 102L72 71L57
   <path stroke="#318588" stroke-width="1.8" d="M14 207L41 195M30 214L79 197M76 222L92 215M279 33L328 18M323 27L349 16"/>
   <path fill="#edab43" stroke="#ad592f" stroke-width="1.1" d="M318 34Q319 54 334 54Q319 57 318 74Q315 57 302 54Q315 52 318 34ZM46 172Q47 188 59 189Q47 190 46 206Q45 190 33 189Q45 188 46 172Z"/>
   <path stroke="#a55a38" stroke-width="1.3" d="M305 41L308 44M327 45L332 39M332 67L327 62M291 65L297 61M36 180L30 174M57 198L61 203"/>`
-export const dayArt=page('The empty boat in sunlight')+curls+`<g transform="translate(45 49) rotate(-6 100 57) scale(1.32)">${print(false,'jlm-noon')}</g></svg>`
-export const nightArt=page('Moonlit tracks leading away from the boat')+curls+`<g transform="translate(52 37) rotate(5 100 57) scale(1.32)">${print(true,'jlm-dusk')}</g></svg>`
-export const printsArt=page('Two prints of the same shore. Footprints wind inland after the silver wolf.')+curls+`<defs>${bloom('jlm-bLamp','#ffba31')}</defs>
+export const dayArt=page('햇살 속의 빈 배')+curls+`<g transform="translate(45 49) rotate(-6 100 57) scale(1.32)">${print(false,'jlm-noon')}</g></svg>`
+export const nightArt=page('배에서 멀어지는 달빛 발자국')+curls+`<g transform="translate(52 37) rotate(5 100 57) scale(1.32)">${print(true,'jlm-dusk')}</g></svg>`
+export const printsArt=page('같은 해안의 발자국 두 벌. 발자국은 은빛 늑대를 따라 내륙으로 굽이친다.')+curls+`<defs>${bloom('jlm-bLamp','#ffba31')}</defs>
   <g transform="translate(22 26) rotate(-7 100 57)">${print(false,'jlm-a',true)}</g>
   <g transform="translate(125 95) rotate(7 100 57)">${print(true,'jlm-b',true)}</g>
   <g transform="rotate(-13 47 27)" stroke-width="5" stroke="#77402b">
@@ -108,7 +108,7 @@ export const printsArt=page('Two prints of the same shore. Footprints wind inlan
 
 // The blue enamel bezel has eight stops. Three silver stars shine
 // through the brass rings above the little boat and the wolf.
-export const lanternArt=page('The watch lantern with both plates fitted, lit by a storm')+`
+export const lanternArt=page('원판 두 장을 끼운 관측등, 폭풍에 밝혀진다')+`
   <defs>
     ${wash('jlm-gold','#ffe695','#b95523')}
     ${bloom('jlm-shine','#fff59a')}

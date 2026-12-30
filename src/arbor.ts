@@ -134,7 +134,7 @@ class Tree {
     this.w=w
     this.boundary=boundary
     this.root=at(w.root,[X,0,Z],-PI/2)
-    this.root.name='House of the tide lily'
+    this.root.name='조수 백합의 집'
   }
   pick(palette:number[]){return palette[floor(this.seed()*palette.length)]}
   floor(x:number,z:number){return this.w.ground(X-z,Z+x)}
@@ -156,19 +156,19 @@ class Tree {
       this.shade,this.glass,this.lights,this.flare]
     for(const d of batches)trimPoles(d)
     const barkMat=barkMaterial()
-    this.limbs.build(this.root,barkMat).name='Fluted roots and limbs'
+    this.limbs.build(this.root,barkMat).name='골이 진 뿌리와 팔다리'
     const fine=at(this.root)
     if(this.timber.count){
       const wood=this.timber.build(this.root,'wood')
-      wood.name='Branch galleries'
+      wood.name='가지 회랑'
       villagePaint(wood)
     }
-    if(this.paint.count)this.paint.build(this.root,'paint').name='Enamel and shell'
+    if(this.paint.count)this.paint.build(this.root,'paint').name='에나멜과 조개'
     if(this.fine.count)this.fine.build(fine,'paint',false).name='Filigree'
-    if(this.foliage.count)this.foliage.build(this.root,'leaves').name='Lily and canopy'
+    if(this.foliage.count)this.foliage.build(this.root,'leaves').name='백합과 나무 우산'
     // Haven owns a translated district. The living grove is its sibling
     // and already has a decoded copy of the painted crown.
-    const forest=(this.w.root.parent??this.w.root).getObjectByName('Painted upper shade')
+    const forest=(this.w.root.parent??this.w.root).getObjectByName('칠한 위쪽 그늘')
     const existing=forest instanceof T.Mesh&&forest.material instanceof T.MeshLambertMaterial?forest.material.map:null
     const texture=existing??(typeof document==='undefined'?null:new T.TextureLoader().load(shadeUrl))
     if(texture&&!existing){
@@ -180,17 +180,17 @@ class Tree {
     const leaves=new T.MeshLambertMaterial({map:texture,vertexColors:true,alphaTest:.496,alphaToCoverage:true,side:T.DoubleSide})
     leaves.name='tuft'
     const shade=this.shade.build(this.root,leaves)
-    shade.name='Tide lily shade'
-    if(this.lace.count)this.lace.build(fine,'leaves',false).name='Garden sprays'
+    shade.name='조수 백합 그늘'
+    if(this.lace.count)this.lace.build(fine,'leaves',false).name='정원 꽃가지'
     const light=material('sun'),stained=material('sun'),glow=material('sun')
-    if(this.glass.count)this.glass.build(this.root,stained,false,false).name='Inlaid opal glass'
-    if(this.lights.count)this.lights.build(this.root,light,false,false).name='Amber seeds'
+    if(this.glass.count)this.glass.build(this.root,stained,false,false).name='상감 오팔 유리'
+    if(this.lights.count)this.lights.build(this.root,light,false,false).name='호박색 씨앗'
     if(this.flare.count){
       glow.transparent=glow.forceSinglePass=true
       glow.depthWrite=false
       glow.blending=T.AdditiveBlending
       const bloom=this.flare.build(this.root,glow,false,false)
-      bloom.name='Flower light'
+      bloom.name='꽃빛'
       bloom.renderOrder=3
     }
     // The vertex buffers own typed copies now. Don't keep a second copy
@@ -201,10 +201,10 @@ class Tree {
     const center=V(X,10,Z)
     const lace=distanceFade(fine,24,38)
     const view=groveHorizon(this.root,42,57,m=>{
-      if(m.name.startsWith('Tide homes · '))return .261
-      if(m.name==='Fluted roots and limbs')return .372
-      if(m.name==='Branch galleries'||m.name==='Enamel and shell')return .247
-      if(m.name==='Lily and canopy'||m.name==='Inlaid opal glass')return .289
+      if(m.name.startsWith('조수 집 · '))return .261
+      if(m.name==='골이 진 뿌리와 팔다리')return .372
+      if(m.name==='가지 회랑'||m.name==='에나멜과 조개')return .247
+      if(m.name==='백합과 나무 우산'||m.name==='상감 오팔 유리')return .289
       return 0
     },shade)
     return (t,_dt,eye)=>{
@@ -1268,7 +1268,7 @@ function nurseryShade(a:Tree,p:StallPoint){
   // then update the embroidery and the silk as a single small buffer.
   trimPoles(cloth)
   const shade=cloth.build(a.root,'paint')
-  shade.name='Tide lily silk'
+  shade.name='조수 백합 비단'
   const vertices=shade.geometry.getAttribute('position')
   const rest=vertices.array.slice(),wave=new Float32Array(vertices.count*2)
   const centre=p(0,0,0)

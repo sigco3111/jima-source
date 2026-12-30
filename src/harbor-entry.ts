@@ -39,7 +39,7 @@ function screens(root:Group,id:number,trim:number){
     while(delta.length<b.count*3)delta.push((4-i)*w+.026,0,0)
   }
   const screen=b.build(root,'paint',false)
-  screen.name='Rear pocket screen '+id
+  screen.name='뒷주머니 화면 '+id
   screen.geometry.morphTargetsRelative=true
   screen.geometry.morphAttributes.position=[new Float32BufferAttribute(delta,3)]
   screen.updateMorphTargets()

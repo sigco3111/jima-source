@@ -108,7 +108,7 @@ export function watchLight(f:Fittings){
   }
   const focus=lens.build(at(f.group,[x,.605*k,z]))
   focus.scale.setScalar(k)
-  focus.name='Watch light · tide lenses'
+  focus.name='관측등 · 조수 렌즈'
   d.stroke([p(.841),p(1.106)],[.291,.283,.199,.108,.067,.049,.024],
     (u,v)=>tint(v<.125?navy:rust,.9+.138*sin(u*TAU*10)),40,10)
   d.ring(p(.853),up,.292,.014,band,34,6)
@@ -189,7 +189,7 @@ export function dewBower(f:Fittings){
   bead.egg([-.023,.002,.053],[.012,.022,.009],cream,9,5)
   bead.egg([.029,-.039,.043],[.009,.007,.008],0xd1ffee,8,5)
   const drop=bead.build(f.group,'paint',false,false)
-  drop.name='Dew · first drop'
+  drop.name='이슬 · 첫 방울'
   let prev=0,falling=false
   return (t:number)=>{
     // On reset a fresh drop forms at the flower. Never play water uphill.

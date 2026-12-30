@@ -94,7 +94,7 @@ export function tideThread(w:World,figure:ReturnType<typeof person>){
     inverse.copy(figure.group.matrixWorld).invert()
     // Look up the socket once, after the cabin has been assembled. The
     // fallback also lets the guide be previewed before the house is built.
-    pearl??=w.root.getObjectByName('Guide the guardian')
+    pearl??=w.root.getObjectByName('수호자를 이끌기')
     if(pearl)pearl.getWorldPosition(end)
     else end.set(HOME.x-1.749*sin(HOME.angle),HOME.y+1.019+.024*sin(time*2.4),HOME.z-1.749*cos(HOME.angle))
     end.applyMatrix4(inverse)

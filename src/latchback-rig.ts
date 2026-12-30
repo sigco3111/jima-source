@@ -43,7 +43,7 @@ export function bearRig(){
       g.setAttribute('skinIndex',new T.Uint16BufferAttribute(q.ids,4))
       g.setAttribute('skinWeight',new T.Float32BufferAttribute(q.weights,4))
       const mesh=new T.SkinnedMesh(g,material('paint'))
-      mesh.name=q===cedar?'Living cedar':'Aged bronze and inlay'
+      mesh.name=q===cedar?'살아 있는 삼나무':'오래된 청동과 상감'
       mesh.material.name=q===cedar?'latchwood':'latchgold'
       mesh.castShadow=mesh.receiveShadow=true
       mesh.bind(skeleton,new T.Matrix4())

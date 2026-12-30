@@ -223,7 +223,7 @@ function places(lanes:ReturnType<typeof streets>,entry:readonly Point[]){
       assigned.push(p)
       return {...p,yaw:atan2(lookX-p.x,lookZ-p.z)}
     }
-    throw new Error('No accessible street near '+x+', '+z)
+    throw new Error('가까운 길이 없음: '+x+', '+z)
   }
   const shifts:Record<string,number>={}
   const work=people.map(({zone},i)=>{

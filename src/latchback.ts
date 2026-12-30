@@ -271,10 +271,10 @@ export function latchback(w:World,bounds:Boundaries,options:Options){
   }
   w.addAction({species:'bear',anchor,radius:.85,reach:3.37,get label(){
     if(!locked&&!hasKey&&!showLeaf)return undefined
-    if(locked?.())return 'Try the lock'
-    if(hasKey?.())return 'Unlock Latchback’s cabinet'
-    if(opened)return showLeaf?.()?'Take the jade leaf':'Look inside'
-    return 'Open Latchback’s cabinet'
+    if(locked?.())return '자물쇠 시험하기'
+    if(hasKey?.())return '래치백의 장 열기'
+    if(opened)return showLeaf?.()?'옥잎 가져가기':'안을 들여다보기'
+    return '래치백의 장 열기'
   },focus:v=>{
     if(v&&!focus)twitch=.78
     focus=v

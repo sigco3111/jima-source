@@ -36,7 +36,7 @@ const directions=Array.from({length:256},(_,i)=>{
 export function tissue(geo:T.BufferGeometry,source:T.BufferAttribute,use:number[],fit:Fit,style:number,bones:T.Bone[]){
   const {cavity,pigment,skinIndex,skinWeight,atlas}=geo.attributes
   const upper=bones.findIndex(j=>j.name==='Shoulder -1')
-  const lower=bones.findIndex(j=>j.name==='Rib cage')
+  const lower=bones.findIndex(j=>j.name==='갈비 우리')
   const arms=bones.map((_,idx)=>idx>=upper&&idx<lower)
   const light=atob(studioLight[style]??'')
   const collar=34*192+768

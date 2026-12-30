@@ -139,9 +139,9 @@ type Bubble = {
 
 /** Create after the guardian. Call greet once for a successful pet action. */
 export function createBubbles(w: World, gait: Gait): Update & { greet: () => void } {
-  const nose = w.root.getObjectByName('Greet Momo')
+  const nose = w.root.getObjectByName('모모에게 인사하기')
   const head = nose?.parent
-  const dome = w.root.getObjectByName('The silk aurora') as T.Mesh<T.BufferGeometry, T.ShaderMaterial> | undefined
+  const dome = w.root.getObjectByName('비단 오로라') as T.Mesh<T.BufferGeometry, T.ShaderMaterial> | undefined
   const uSky = dome?.material.uniforms.uSky ?? { value: null }
   const left = new T.Vector3(), right = new T.Vector3(), mouth = new T.Vector3()
   const clock = { value: 0 }
@@ -158,7 +158,7 @@ export function createBubbles(w: World, gait: Gait): Update & { greet: () => voi
       uLeft: { value: left }, uRight: { value: right } }
   })
   const stream = new T.Mesh(geometry, material)
-  stream.name = 'Momo • soap pearls'
+  stream.name = '모모 • 비누 진주'
   stream.renderOrder = 3
   stream.visible = false
   const bounds = geometry.boundingSphere = new T.Sphere()

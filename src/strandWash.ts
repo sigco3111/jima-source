@@ -268,7 +268,7 @@ export function saltLeaf(){
   c.fillRect(0,H-9,W,9)
   const map=new T.CanvasTexture(canvas)
   map.colorSpace=T.SRGBColorSpace
-  map.name='Saltleaf midrib'
+  map.name='소금잎 잎맥'
   map.anisotropy=2
   return map
 }

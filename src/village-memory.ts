@@ -30,16 +30,16 @@ type Exchange={player:string,reply:string}
 // actor-specific key goes into the prompt, keeping the choices private.
 // These fragments identify the page even when an adjacent sentence changes.
 const subjects:Record<string,string[]>[]=[
-  {jacket:['I know every face in Haven.','That life jacket…','Momo, you found someone!','You found my chart!','My gran used to draw those jackets'],
-    quilt:['She grew every plank.','I did. See that crooked seam?'],
-    steps:['Follow me to her tail.','Let me through and follow me up.'],
-    ride:['Momo’s ready when you are.','Come up beside me.','Still getting your land legs?','A light touch on the pearl.'],
-    cabin:['I got caught in the rain as a kid.','Feel that under your feet?','Here’s my favourite bend.','Momo likes to turn around'],
-    village:['Haven’s our village.','There, beyond the stone bridge.'],mist:['Kei makes our sails.']},
-  {book:['I’ll need a new page.','My grandfather taught me the sky','Kei’s back.','My mother’s hand ends here.'],
-    bay:['Beyond the flower beds.','Listen to the iron tongues.']},
-  {cups:['Oh! I thought you were','See the little cups on that stem?','Deep enough for a reedling'],rain:['The reedlings.']},
-  {sails:['Isao said we had a visitor.','A wing on the water.','I felt that last bell'],pennant:['I owe him a new pennant.']}
+  {jacket:['헤이븐 얼굴은 다 알아.','그 구명조끼…','모모, 누굴 찾았어!','내 도표를 찾았구나!','우리 할머니가 그런 재킷을 그리곤 했어'],
+    quilt:['널빤지를 전부 자기가 키웠어.','그랬어. 저 삐뚤어진 이음매 보여?'],
+    steps:['따라와, 꼬리 쪽이야.','비켜 줄게, 따라 올라와.'],
+    ride:['준비되면 모모가 갈 거야.','내 옆으로 올라와.','아직 뭍에 적응 중이야?','진주를 살짝 만져 봐.'],
+    cabin:['어릴 때 비를 맞은 적이 있어.','발밑에 느껴져?','내가 제일 좋아하는 굽이야.','모모는 몸을 돌리는 걸 좋아해'],
+    village:['헤이븐이 우리 마을이야.','저기, 돌다리 건너.'],mist:['게이가 우리 돛을 만들어.']},
+  {book:['새 페이지가 필요하겠어.','할아버지가 하늘을 가르쳐 줬어','Kei’s back.','어머니 손은 여기서 끝나.'],
+    bay:['화단 너머에.','쇠 혀 소리를 들어 봐.']},
+  {cups:['어머! 너인 줄 알았어','저 줄기에 작은 잔들이 보여?','갈대새끼가 들어가기 충분히 깊어'],rain:['갈대새끼들.']},
+  {sails:['이사오가 손님이 왔다고 했어.','물 위의 날개.','마지막 종이 느껴졌어'],pennant:['그분한테 깃발 하나 빚졌어.']}
 ]
 
 function pageTopic(id:number,text:string){
@@ -124,7 +124,7 @@ export function villageMemory(count=4,news=arrivalNews(count)){
   function memory(id:number,message:string,facts:ConversationFacts):Reply|undefined{
     const m=people[id]
     if(forget.test(message.trim()))return {action:'nod',mood:'quiet',style:m.style,
-      reply:'All right. We can start fresh.'}
+      reply:'좋아. 새로 시작할 수 있어.'}
     // Isao's own sail anecdote must never answer a question about
     // someone else's family, even if the player mentions the same thread.
     if(/\b(?:yui|ancestor\w*|descendant\w*|lineage)\b/i.test(message)||
@@ -136,8 +136,8 @@ export function villageMemory(count=4,news=arrivalNews(count)){
       (!/\b(handprints?|little hand|night watch|sail|stitch(?:es|ed)?|grandma)\b/i.test(message)&&
        !/^(?:what (?:else )?do you )?remember[?.! ]*$/i.test(message.trim())))return
     return {action:'talk',mood:'thoughtful',style:m.style,
-      reply:m.remembered?'I kept the thread from her first night on watch. It still holds the book together.':
-      'See the thread along the spine of my book? My mother mended it with a length she’d saved from that very sail.'}
+      reply:m.remembered?'어머니가 관측 첫날 밤에 쓴 실을 간직했어. 아직도 책을 붙들고 있어.':
+      '내 책등의 실이 보여? 어머니가 그 돛에서 남긴 실로 꿰맸어.'}
   }
   function accept(id:number,message:string,r:Reply,authored=false){
     const m=people[id],h=recent[id]

@@ -1,10 +1,10 @@
 /** Eleven walkers on level ground. See THIRD_PARTY.md. */
 export const swingCredit = {
-  author: 'Lucas Schreff, Johanna Vielemeyer, Roy Müller and Lisa Tronicke',
+  author: '루카스 슈레프, 요한나 피엘레마이어, 로이 뮐러, 리자 트로니케',
   title: 'Dataset ramp walking, v1 (2025)',
   source: 'https://doi.org/10.6084/m9.figshare.29300888.v1',
   license: 'https://creativecommons.org/licenses/by/4.0/',
-  changes: 'JIMA projected arm markers, aligned them to heel strikes and fitted a correction to the free elbow.'
+  changes: '팔 표지를 투영해 뒤꿈치 접지에 정렬하고, 자유로운 팔꿈치에 보정을 맞췄다.'
 } as const
 
 // Radians × 10,000 in the same basis as walkTake. The correction shifts

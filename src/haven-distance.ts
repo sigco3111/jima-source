@@ -92,7 +92,7 @@ function approach(root:Group,start:number,end:number){
 export function skyline(roots:Group[],draw:Draw,near:number,far:number){
   const reference=roots[0]
   const shell=draw.build(reference.parent!,'paint',false,false)
-  shell.name='Haven skyline · '+reference.name
+  shell.name='헤이븐 스카이라인 · '+reference.name
   shell.position.copy(reference.position)
   shell.quaternion.copy(reference.quaternion)
   shell.visible=false
@@ -401,7 +401,7 @@ export function hallDistance(root:Group){
   }
   // Keep the same light, ragged crown at every distance. Its single batch
   // of cutout sprays is already economical, unlike the flowering bough.
-  const sprays=root.getObjectByName('Apricot sprays')
+  const sprays=root.getObjectByName('살구 가지')
   if(sprays?.parent===root){
     sprays.position.applyQuaternion(root.quaternion).add(root.position)
     sprays.quaternion.premultiply(root.quaternion)

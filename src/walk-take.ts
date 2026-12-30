@@ -2,11 +2,11 @@ import {swingCredit, swingScale} from './swing-take.ts'
 
 /** Relative motion from six silent, side-on walks. See THIRD_PARTY.md. */
 export const walkCredit = {
-  author: 'Edward Guillen Pinto, Leonardo Ramirez Lopez, Carlos Ramos Linares',
+  author: '에드워드 기옌 핀토, 레오나르도 라미레스 로페스, 카를로스 라모스 리나레스',
   title: 'GaHu-Video: Parametrization system for human gait recognition, v2 (2020)',
   source: 'https://doi.org/10.17632/gprg4s73v4.2',
   license: 'https://creativecommons.org/licenses/by/4.0/',
-  changes: 'JIMA tracked the near arm, registered the stride, averaged four performers and fitted a looping gesture.'
+  changes: 'JIMA는 가까운 쪽 팔을 추적하고 걸음을 등록해, 연기자 네 명을 평균 내고 반복되는 동작을 맞췄다.'
 } as const
 
 // fit.py outputs radians × 10,000 in DC, cos, sin, cos(2p), sin(2p) order.

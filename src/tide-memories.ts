@@ -108,7 +108,7 @@ const brassKey = `
   </g>
 `
 
-export const keyArt = `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A wet brass key with an amber acorn in its bow, beside seaweed and a shell" viewBox="0 0 360 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
+export const keyArt = `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="해초와 조개 옆, 뱃머리에 호박색 도토리가 달린 젖은 놋쇠 열쇠" viewBox="0 0 360 240" fill="none" stroke-linecap="round" stroke-linejoin="round">
   ${shore}
   ${brassKey}
   ${drop(143,118,.7,-12)}${drop(159,142,.36,-6)}${drop(209,156,.82,13)}

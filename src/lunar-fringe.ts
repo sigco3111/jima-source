@@ -106,7 +106,7 @@ export function auroraFringe(root:T.Group,small:boolean,uniforms:Glow){
   const mat=new T.ShaderMaterial({uniforms,vertexShader:vertex,fragmentShader:fragment,
     transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true})
   const ruff=new T.SkinnedMesh(g,mat)
-  ruff.name='Moon wolf · aurora locks'
+  ruff.name='달 늑대 · 오로라 갈기'
   ruff.boundingSphere=g.boundingSphere.clone()
   ruff.renderOrder=5
   ruff.bind(body.skeleton,body.bindMatrix)

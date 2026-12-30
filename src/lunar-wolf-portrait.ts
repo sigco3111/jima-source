@@ -150,7 +150,7 @@ function eye(rig:WolfRig,head:Bone,s:number,depth:ReturnType<typeof surface>['fr
   })
   rig.skin(gaze,iris,'light')
   function eyelid(top:boolean){
-    const bone=rig.joint((top?'Sleeping lid ':'Lower lid ')+s,axis,head)
+    const bone=rig.joint((top?'잠든 눈꺼풀 ':'내린 눈꺼풀 ')+s,axis,head)
     const arc=top?upper:lower,sign=top?1:-1,angle=arc(0)+.056+sign*.009
     const section=(u:number,v:number)=>{
       const q=2*u-1,x=half*q
@@ -320,6 +320,6 @@ export function portrait(rig:WolfRig,head:Bone,skin:Draw){
   rig.skin(jaw,lip,'ink')
   const ears=[-1,1].map(s=>ear(rig,head,s))
   const eyes=[-1,1].map(s=>eye(rig,head,s,front))
-  const mouth=rig.joint('Moon call',[0,1.032,1.034],head)
+  const mouth=rig.joint('달의 부름',[0,1.032,1.034],head)
   return {ears,eyes,jaw,mouth}
 }

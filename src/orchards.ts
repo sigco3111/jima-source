@@ -112,7 +112,7 @@ function fields(yard:Yard){
   const skin=material('paint')
   const tiers=[0,1,2].map(level=>{
     const nodes=new T.InstancedMesh(bud(level),skin,crops.length)
-    nodes.name='Cradle fibre · rooted rosettes'
+    nodes.name='요람 섬유 · 뿌리 로제트'
     nodes.instanceMatrix.setUsage(T.DynamicDrawUsage)
     nodes.setColorAt(0,col(0xffffff))
     nodes.instanceColor!.setUsage(T.DynamicDrawUsage)
@@ -225,7 +225,7 @@ function feelers(heart:T.Group){
     }
   }
   const mesh=d.build(heart,'paint')
-  mesh.name='Spindle moth · silk combs'
+  mesh.name='방추나방 · 비단 빗'
   const pos=mesh.geometry.getAttribute('position') as T.BufferAttribute
   pos.setUsage(T.DynamicDrawUsage)
   mesh.geometry.boundingSphere=new T.Sphere(V(.64,1.16,1.25),2.86)
@@ -291,7 +291,7 @@ function loom(heart:T.Group){
   const frame=new Draw(),wheel=new Draw(),wool=new Draw()
   const carry=feelers(heart)
   const origin=V(0,1.006,1.374),spindle=at(heart,origin)
-  spindle.name='Reel · pull the cradle fibres'
+  spindle.name='릴 · 요람 섬유 당기기'
   const nest=(u:number,v:number,h=0)=>V(1.68*cos(TAU*u)*v,.079+.112*(1-v*v)+h,1.787*sin(TAU*u)*v)
   frame.sheet(60,6,(u,v)=>nest(u,v,v===1?-.178:0),(u,v)=>tint(0x935337,.793+.11*sin(v*23)))
   for(let j=0;j<3;j++)frame.stroke(curve(56,u=>nest(u,1,.067*j)),.052,
@@ -330,14 +330,14 @@ function loom(heart:T.Group){
   wheel.beam([.986,-.093,0],[.986,.293,0],.078,.079,0xc16a38,[1,0,0],.2)
   wheel.stroke([V(.941,.264,0),V(1.228,.264,0)],[.043,.057],0x284053,12,3)
   wheel.egg([1.191,.264,0],[.094,.069,.068],amber,11,7)
-  frame.build(heart,'paint').name='Spindle rests'
-  wheel.build(spindle,'paint').name='Cradle axle'
+  frame.build(heart,'paint').name='물레 받침'
+  wheel.build(spindle,'paint').name='요람 축'
   const thread=(u:number,v:number,r=0)=>caps(u*TAU,reelRadius(v)+r,.913*(v-.5))
   wool.sheet(24,49,(u,v)=>thread(u,v),(u,v)=>tint(grad(0xf8b773,cream,.496+.357*cos(TAU*3*v)),
     .941+.128*cos(109*v+u*6.28)))
   for(let i=0;i<4;i++)wool.stroke(curve(60,t=>thread(i*.25+t*3.4,t,.008)),.006,silk,5,67,1,false)
   const core=wool.build(spindle,'paint')
-  core.name='Freshly drawn fibre'
+  core.name='갓 잣은 섬유'
   const catchlight=new Draw()
   catchlight.egg([0,.46,1.609],[.024,.039,.012],0xfff6ce,10,6)
   const glint=catchlight.build(heart,'sun',false,false)
@@ -352,7 +352,7 @@ function loom(heart:T.Group){
   }
   for(const v of [.023,.133,.937,1])crate.stroke(curve(32,u=>rim(u,v)),.043,
     v>.9?0xc96235:0x8f4a28,7,32,1,false)
-  crate.build(heart,'wood').name='Gathering basket'
+  crate.build(heart,'wood').name='모으는 바구니'
   for(let i=0;i<7;i++){
     const a=i*.044-.132,phase=i*.562
     bolt.stroke(curve(36,u=>{
@@ -366,7 +366,7 @@ function loom(heart:T.Group){
   const skein=bolt.geometry(),satin=material()
   const bolts=Array.from({length:3},(_,i)=>{
     const mesh=new T.Mesh(skein,satin)
-    mesh.name='Spun hank '+(i+1)
+    mesh.name='잣은 타래 '+(i+1)
     mesh.castShadow=mesh.receiveShadow=true
     mesh.visible=false
     heart.add(mesh)
@@ -411,7 +411,7 @@ function threads(yard:Yard,tips:T.Vector3[],base:number){
   const net=d.build(yard.root,'sun',false,false)
   const pos=net.geometry.getAttribute('position') as T.BufferAttribute
   pos.setUsage(T.DynamicDrawUsage)
-  net.name='Silk draft'
+  net.name='비단 초안'
   net.frustumCulled=false
   net.visible=false
   const at=V()
@@ -504,7 +504,7 @@ function dryingRow({w,b,posts,trim,under,seed,root}:Yard){
     }
   }
   const cloth=linen.build(root,pigment())
-  cloth.name='Moth-eye silk'
+  cloth.name='나방눈 비단'
   return cloth
 }
 
@@ -535,8 +535,8 @@ function margins({w,root,hem}:Yard){
   const count=hem.length
   const carpet=new T.InstancedMesh(green.geometry(),material(),count)
   const pollen=new T.InstancedMesh(flower.geometry(),material(),count)
-  carpet.name='Salt fern fringe'
-  pollen.name='Nectar stars'
+  carpet.name='소금 고사리 술'
+  pollen.name='꿀별'
   let blooms=0
   const pose=new T.Object3D()
   for(let i=0;i<count;i++){
@@ -664,9 +664,9 @@ export function orchards(w:World,b:Boundaries,reduce:()=>boolean){
   const view=groveHorizon(root,35,47,m=>{
     if(m.name==='Crescent beds')return .391
     if(m.name==='Bound osiers'||m.name==='Drying cloth')return .216
-    if(m.name==='Cradle fibre · rooted rosettes')return .264
-    if(m.name==='Spindle rests'||m.name==='Cradle axle')return .192
-    if(m.name.startsWith('Spindle moth · ')&&m.name!=='Spindle moth · silk combs')return .14
+    if(m.name==='요람 섬유 · 뿌리 로제트')return .264
+    if(m.name==='물레 받침'||m.name==='요람 축')return .192
+    if(m.name.startsWith('Spindle moth · ')&&m.name!=='방추나방 · 비단 빗')return .14
     return 0
   },silk)
   const skirts=distanceFade(leaves,25,34)

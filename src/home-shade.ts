@@ -147,7 +147,7 @@ function clothPrint(id:number){
 export function windowShade(w:World,id:number,shade:{value:number}){
   const [ink,field,accent]=colours[id]
   const mount=at(w.root,[-3.438,3.065,2.22],Math.PI/2)
-  mount.name=['Sounding chart','Watch light','Dewflower','Patched sail'][id]+' · shade'
+  mount.name=['수심 도표','관측등','Dewflower','기운 돛'][id]+' · shade'
   const trim=new Draw(),roll=new Draw(),fabric=new Draw(),hem=new Draw(),cord=new Draw()
   const axis:[number,number,number]=[1,0,0]
   const spindle=at(mount,[0,0,.069]),rail=at(mount)
@@ -170,18 +170,18 @@ export function windowShade(w:World,id:number,shade:{value:number}){
   cord.ring([0,-1.422,0],[0,0,1],.099,.016,brass,30,7)
   cord.stroke([[0,-1.51,0],[0,-1.655,0]],[.017,.025,.052],field,12,5)
   cord.egg([0,-1.544,0],[.034,.031,.034],brass,10,5)
-  trim.build(mount).name='Shade brackets'
+  trim.build(mount).name='그늘 걸이'
   const pull=at(mount,[-1.34,0,.069])
-  cord.build(pull).name='Brass shade pull'
-  roll.build(spindle).name='Shade roller'
-  hem.build(rail).name='Weighted hem'
+  cord.build(pull).name='놋쇠 그늘 손잡이'
+  roll.build(spindle).name='그늘 롤러'
+  hem.build(rail).name='무게추 단'
   const cloth=material('paint')
   cloth.map=clothPrint(id)
   fabric.sheet(40,16,(u,v)=>[(2*u-1)*1.21,v-1,.017*Math.sin(v*Math.PI)*Math.sin(7*TAU*u)],
     (u,v)=>tint(0xffffff,.88+.098*Math.cos(7*TAU*u)+.022*v))
   const screen=fabric.build(mount,cloth)
-  screen.name='Woven shade'
-  const turn=lever(w,pull,[0,-1.422,0],['Lower the shade','Raise the shade'],'flutter',3.94,'shade')
+  screen.name='짜인 그늘'
+  const turn=lever(w,pull,[0,-1.422,0],['그늘 내리기','그늘 올리기'],'flutter',3.94,'shade')
   return (dt:number)=>{
     shade.value=turn(dt)
     const length=mix(.275,1.935,shade.value)

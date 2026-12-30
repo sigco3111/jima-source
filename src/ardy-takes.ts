@@ -7,7 +7,7 @@ export const ardyCredit = {
   model:'https://huggingface.co/nvidia/ARDY-Core-RP-20FPS-Horizon40/tree/fe1f897459605c98d5418d036bfcfe73bc244fd8',
   generation:'JIMA joint guides, no text, seed 133, CFG (0, 2), 10 steps, 160 history frames, no postprocessing.',
   reach:'Revised contact guide, seed 30, CFG (0, 1).',
-  changes:'Pelvis-frame Core27 rotations, measured bind offsets, source root travel, heel and toe contacts.'
+  changes:'골반 기준 Core27 회전, 계측된 바인드 오프셋, 원본 루트 이동, 뒤꿈치와 발끝 접지.'
 } as const
 
 export type ArdyAction='idle'|'walk'|'talk'|'wave'|'reach'

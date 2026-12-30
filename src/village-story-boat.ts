@@ -9,7 +9,7 @@ const cream=0xffedbb,mint=0x91ffed
 const {sin,cos,PI}=Math
 const half=.442,height=1.137,r=.356,front=.428
 export const watchLantern={x:1.075,y:height,z:front+.04} as const
-export const sailNote=['Grandma, you can sleep now.','I’m tall enough to light it.'] as const
+export const sailNote=['할머니, 이제 주무세요.','내가 불을 밝힐 만큼 컸어.'] as const
 const point=(a:number,d:number,z:number)=>V(d*cos(a),d*sin(a),z)
 
 // One turned section per bezel, including the return into its bearing.
@@ -392,7 +392,7 @@ export function makeBoat(root:Group,missingLeaf=false){
   const port=(s:number)=>[V(s*(half+r),height,front+.04),V(s*watchLantern.x,watchLantern.y,watchLantern.z)]
   const pearl=light(port(-1),'Pearl of the market',-1,wire)
   const bridge=light(arc(22,t=>V(mix(-half,half,t),height+r+.093*sin(t*PI),front+.04)),'Brass thread',0,mint)
-  const lantern=light(port(1),'Watch lantern',1,wire)
+  const lantern=light(port(1),'관측등',1,wire)
   const cedarLight=material('wood')
   mount(root,d,cedarLight,'Keel, gunwale and stays')
   mount(root,trim,'sun','Warm inlays',false,false)

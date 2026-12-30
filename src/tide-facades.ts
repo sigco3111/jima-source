@@ -319,9 +319,9 @@ export function tideFacades(root:Group){
     }
   }
   tidePlan.forEach(level)
-  for(const [draw,name] of [[cedar,'Timberwork'],[lime,'Plaster and sailcloth'],[clay,'Tiled ridges'],[glow,'Fanlights']] as const){
+  for(const [draw,name] of [[cedar,'Timberwork'],[lime,'회반죽과 돛천'],[clay,'기와 능선'],[glow,'Fanlights']] as const){
     const mesh=draw.build(root,draw===cedar?'wood':draw===glow?'sun':'paint',draw!==glow)
-    mesh.name='Tide homes · '+name
+    mesh.name='조수 집 · '+name
     villagePaint(mesh,draw===clay?'roof':undefined)
   }
 }

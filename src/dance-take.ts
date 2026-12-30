@@ -1,10 +1,10 @@
 /** One improvised weight transfer and return. See THIRD_PARTY.md. */
 export const danceCredit = {
-  author:'Benedikte Wallace, Kristian Nymoen, Charles P. Martin and Jim Tørresen',
+  author:'베네딕테 월리스, 크리스티안 니모엔, 찰스 P. 마틴, 짐 퇴레센',
   title:'DeepDance: Motion capture data of improvised dance (2019), version 2.0',
   source:'https://doi.org/10.5281/zenodo.7950401',
   license:'https://creativecommons.org/licenses/by/4.0/',
-  changes:'JIMA fitted one cycle of hip, trunk and wrist motion, scaled the reach for each costume and adapted the steps to planted boots.'
+  changes:'JIMA는 골반·몸통·손목 움직임을 한 주기로 맞추고, 의상마다 팔 길이를 조정하고, 발 디딤에 맞춰 걸음을 다듬었다.'
 } as const
 
 // 540 optical samples at 240 Hz. The coefficients are signed thousandths

@@ -101,7 +101,7 @@ export function fitCollar(figure:Figure,subject:Portrait,look:Look,bake=false){
   const original=subject.face,g=original.geometry
   const rim:number[]=g.userData.loops.throat
   const neck=mesh.skeleton.bones.findIndex(b=>b.name==='Neck')
-  const ribs=mesh.skeleton.bones.findIndex(b=>b.name==='Rib cage')
+  const ribs=mesh.skeleton.bones.findIndex(b=>b.name==='갈비 우리')
   if(rim.length!==192||neck<0||ribs<0)throw Error('Unexpected field portrait topology')
   const style=look.outfit,keeper=style===6,k=fit.scale
   const removed=bake?0:openCollar(mesh,neck,keeper)

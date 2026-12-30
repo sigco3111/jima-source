@@ -202,10 +202,10 @@ async function island(){
   }
   apply()
   mark("renderer")
-  await window.jimaBoot?.step(1,early?6:8,'Mixing the colours')
+  await window.jimaBoot?.step(1,early?6:8,'색 섞기')
   const art=await loadArt()
   mark("source")
-  await window.jimaBoot?.step(2,early?6:8,'Raising the island')
+  await window.jimaBoot?.step(2,early?6:8,'섬을 올리기')
   const bounds=new Boundaries()
   const gait=new Gait()
   const centre=V(),pilot=gait.pilot
@@ -344,7 +344,7 @@ async function island(){
   mark("terrain")
   const reef=seedStrand(w,bounds,heights)
   mark("reef")
-  await window.jimaBoot?.step(3,early?6:8,'Waking the shell keeper')
+  await window.jimaBoot?.step(3,early?6:8,'등껍질지기 깨우기')
   const guardianTick=createGuardian(w,bounds,gait,()=>bubbles.greet())
   const bubbles=createBubbles(w,gait)
   const introductionsBook=introductions()
@@ -367,7 +367,7 @@ async function island(){
   ticks.push(guardianTick,bubbles,createCabin(w,bounds,gait,()=>onPassage()))
   queueScenery()
   mark("guardian")
-  await window.jimaBoot?.step(4,early?6:8,'Growing the forest')
+  await window.jimaBoot?.step(4,early?6:8,'숲을 키우기')
   if(!survey&&!shoreCast)bounds.enableFolk()
   ticks.push(growForest(w,bounds,art,lens.small))
   mark("trees")
@@ -420,7 +420,7 @@ async function island(){
   mark("haven")
   scatter(w,!survey)
   mark("sands")
-  await window.jimaBoot?.step(5,early?6:8,early?'Painting the shore':'Gathering the islanders')
+  await window.jimaBoot?.step(5,early?6:8,early?'해안 그리기':'섬 사람들 모으기')
   const grass:T.Object3D[]=[...growMeadow(w,lens.small),reef]
   mark("meadow")
   ticks.push(createIslets(w,survey,survey?undefined:bounds.reefs))
@@ -476,7 +476,7 @@ async function island(){
       sound.holdDawn(true)
     }catch{
       resumePhoto()
-      field.tell('The camera couldn’t keep that picture. Try again.')
+      field.tell('사진기로 그 장면을 담지 못했어요. 다시 해 봐요.')
     }
   }
   function listen(){
@@ -608,7 +608,7 @@ async function island(){
       preparation?.collect()
     }
     await shore.build
-    await window.jimaBoot?.step(0,8,'Gathering the islanders')
+    await window.jimaBoot?.step(0,8,'섬 사람들 모으기')
   }
   const designs=campaignCast()
   const cadence:string|null=null
@@ -1093,7 +1093,7 @@ async function island(){
       saveTime=time.value
       return true
     }catch(e){
-      if(__DEV__)console.warn('Save skipped',e)
+      if(__DEV__)console.warn('저장 건너뜀',e)
       return false
     }
   }

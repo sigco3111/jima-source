@@ -120,7 +120,7 @@ export function faceVolume(g:T.BufferGeometry,look:FaceFit,normals=true):boolean
   // less forward travel to follow the angle below the lower lip.
   const projection=look.face===5?.38*chin:chin
   // The pilot's neutral lip clears the chin by two drawing units.
-  // Allow for the lip's 4.6 units of travel and the chin's 1.7 at
+  // Allow for the lip'이동 4.6 단위와 턱's 1.7 at
   // its most prominent point. Leave the seam and speech keys alone.
   const retreat=look.face===5?softMax(0,1.7*chin-4.6*lips-2,.4):0
   const size=portraitMass(look),scale=fitSkull(look.body).scale

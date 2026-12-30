@@ -246,8 +246,8 @@ export function orchardTree(parent:Group,details:Group){
   }
   const barkPaint=material('paint')
   barkPaint.name='bark'
-  d.build(parent,barkPaint).name='Crownleaf · woven roots'
-  leaf.build(parent,'paint',true,false).name='Crownleaf · orchard canopy'
+  d.build(parent,barkPaint).name='왕관잎 · 엮인 뿌리'
+  leaf.build(parent,'paint',true,false).name='왕관잎 · 과수원 우산'
   fine.build(details,'paint',false,false).name='Crownleaf · tips'
-  under.build(details,'paint',false,true).name='Crownleaf · flower banks'
+  under.build(details,'paint',false,true).name='왕관잎 · 꽃 둑'
 }

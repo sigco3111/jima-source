@@ -56,7 +56,7 @@ function pennant(room:T.Group){
     if(u<.19&&u>.079&&v>.28&&v<.72&&abs(u-.124)*5+abs(v-.5)<.285)color.setHex(peel)
     return color.multiplyScalar(.87+.16*cos(v*PI*3.113-.647))
   })
-  flag.mesh.name='Breeze pennant'
+  flag.mesh.name='산들 깃발'
   flag.mesh.position.copy(flagpole).add(V(0,.473,0))
   const contact=(p:T.Vector3,u:number,v:number)=>{
     if(u===0)return
@@ -106,7 +106,7 @@ function exhale(w:World){
       }`
   }),banks*4)
   puffs.frustumCulled=false
-  puffs.name='The breath of the house'
+  puffs.name='집의 숨결'
   w.root.add(puffs)
   const shells=Array.from({length:banks},()=>({launch:V(),k:-5}))
   const matrix=new T.Matrix4()

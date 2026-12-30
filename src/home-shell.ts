@@ -61,7 +61,7 @@ export function homeShell(w:World,id:number,shade?:{value:number}):Update{
   id=clamp(floor(id),0,3)
   const c=houses[id],seed=random(754+id*217)
   const root=at(w.root)
-  root.name=c.name+' · grown shell'
+  root.name=c.name+' · 자란 등껍질'
   const cedar=new Draw(),wood=new Draw(),finish=new Draw(),rice=new Draw(),lamps=new Draw(),luster=new Draw()
   const front=plane(0,4.4,0,-1),rear=plane(0,-4.4,0,1)
   const screens=partitions[id]
@@ -824,15 +824,15 @@ export function homeShell(w:World,id:number,shade?:{value:number}):Update{
   grain.map=boardPrint()
   const panes=material('sun'),glints=material('sun')
   for(const [name,g,mat] of [
-    ['heartwood',cedar,material('wood')],['stained beams',wood,grain],['lacquer and shell',finish,material('paint')],
-    ['paper screens',rice,panes],['guide beads',lamps,glints]
+    ['heartwood',cedar,material('wood')],['얼룩진 들보',wood,grain],['옻과 조개',finish,material('paint')],
+    ['종이 문',rice,panes],['안내 구슬',lamps,glints]
   ] as const){
     const mesh=g.build(root,mat,mat!==panes&&mat!==glints)
     mesh.name=c.name+' · '+name
   }
   const radiance=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,
     blending:T.AdditiveBlending,depthWrite:false})
-  luster.build(root,radiance,false,false).name='Nacre · light on the wall'
+  luster.build(root,radiance,false,false).name='진주층 · 벽 위의 빛'
   return lightShell(id,panes,glints,radiance,windowSpill(root,shade))
 }
 
@@ -898,6 +898,6 @@ function windowSpill(root:T.Group,shade?:{value:number}){
   const glint=new Draw()
   glint.sheet(1,1,(u,v)=>[mix(-3.6,3.6,u),.00024,mix(-4.4,4.4,v)],0xffffff)
   const p=glint.build(root,mat,false,false)
-  p.name='Shoji · filtered light'
+  p.name='장지 · 걸러진 빛'
   return mat
 }

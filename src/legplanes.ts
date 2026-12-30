@@ -17,7 +17,7 @@ const chains=new WeakMap<Joint,Chain>()
  * unchanged. Run the returned updater after IK, even in a fitting pose. */
 export function installKnees(g:Tailor,legs:Limb[]){
   const links=legs.map(leg=>{
-    const fold=g.joint('Knee fold '+leg.s,leg.knee.rest.clone())
+    const fold=g.joint('무릎 접힘 '+leg.s,leg.knee.rest.clone())
     const link={...leg,fold,source:g.source}
     for(const joint of [leg.thigh,leg.knee,leg.foot,fold])chains.set(joint,link)
     return link

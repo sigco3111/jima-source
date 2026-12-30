@@ -15,7 +15,7 @@ import type {Resident} from './resident.ts'
 type Figure=ReturnType<typeof person>
 type Head=ReturnType<typeof masterHead>
 const {sin,cos,exp,abs,max}=Math
-const mask='Estuary · facial loops'
+const mask='하구 · 얼굴 고리'
 
 // Copy the face up to its original jaw / throat edge. The last fourteen
 // bands belong to the previous shirt. fitCollar allocates the new arrays
@@ -97,7 +97,7 @@ export function lumaFace(figure:Figure,look:Look,cast:readonly Resident[]){
   }
   const head=part(mask,skin),left=part('Cornea.L',eyes),right=part('Cornea.R',eyes)
   part('Estuary · pinnae',skin)
-  const fibre=part('Estuary · brows and lashes',paint('fibre')),dental=part('Palate',paint('mouth'))
+  const fibre=part('하구 · 눈썹과 속눈썹',paint('fibre')),dental=part('Palate',paint('mouth'))
   const pose=restFace(),live:T.Mesh[]=[head,fibre,dental]
   const express:Head['express']=p=>{
     Object.assign(pose,p)

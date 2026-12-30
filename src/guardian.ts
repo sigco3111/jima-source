@@ -106,7 +106,7 @@ function faceDetails(head:T.Group){
   body.sheet(n,m,(u,v)=>skin(start+TAU*u,-step+PI*v),0xffffff,(u,v)=>[start+TAU*u,-step+PI*v])
   const surface=body.build(head,'face')
   seam(surface,n,m)
-  surface.name='Momo • sun freckles'
+  surface.name='모모 • 햇볕 주근깨'
   const normals=surface.geometry.getAttribute('normal')
   function cheek(a:number,b:number,lift:number){
     const x=(a-start)*n/TAU,y=(b+step)*m/PI
@@ -545,7 +545,7 @@ function legs(group:T.Group,bounds:Boundaries,gait:Gait){
 }
 export function createGuardian(w:World,bounds:Boundaries,gait:Gait,onGreet?:()=>void):Update {
   const base=at(w.root,[GUARD.x,GUARD.y,GUARD.z],GUARD.angle)
-  base.name='Momo, the shorekeeper'
+  base.name='모모, 해안지기'
   const head=at(base)
   const {cheek,smile}=faceDetails(head)
   const eyes=[eyeRig(head,-1,cheek),eyeRig(head,1,cheek)]
@@ -553,7 +553,7 @@ export function createGuardian(w:World,bounds:Boundaries,gait:Gait,onGreet?:()=>
   gait.solveLegs=legs(base,bounds,gait)
   const profile=shoreDetail(base,'guardian')
   const nose=at(head,spot(0,.044))
-  nose.name='Greet Momo'
+  nose.name='모모에게 인사하기'
   const world=V()
   let touched=-100,now=0,attend=0,looking=false,work=0,nap=0
   w.addAction({species:'momo',anchor:nose,radius:1.18,reach:4.35,focus:on=>looking=on,use(){

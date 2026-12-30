@@ -70,7 +70,7 @@ export function street({mass:d}:Marks){
     const start=lot.z+s*lot.d/2
     const road=[-60,axis,-9].find(z=>(z-start)*s>0&&abs(z-start)<17)
     const end=road===undefined ? start+s*1.29 : road-s*(road===axis?3.55:2.3)
-    const tea=lot.name==='Tea steps'
+    const tea=lot.name==='차 계단'
     const garden=road===axis&&abs(220-lot.x)<9
     // Four garden paths land on the court, between tree beds and piers.
     const stop=((garden?axis-s*4.9:end)-start)*s

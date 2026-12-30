@@ -78,7 +78,7 @@ float havenMark(float d,float u,float stroke,float aa){
 export function ageDetail(root:T.Object3D,i:number){
   const age=residents[i]?.age
   if(!(age>38))return
-  const face=root.getObjectByName('Estuary · facial loops')
+  const face=root.getObjectByName('하구 · 얼굴 고리')
   if(!(face instanceof T.Mesh)||!(face.material instanceof T.MeshPhongMaterial))return
   const ink=face.material
   if(ink.userData.havenYears)return

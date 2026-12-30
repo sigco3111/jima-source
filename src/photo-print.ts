@@ -47,15 +47,15 @@ export function photoPrint(source:HTMLCanvasElement,place:string,night:boolean,l
   const photo=document.createElement('canvas')
   photo.width=source.width;photo.height=source.height
   const c=photo.getContext('2d',{alpha:false})
-  if(!c||!photo.width||!photo.height)throw new Error('No image')
+  if(!c||!photo.width||!photo.height)throw new Error('이미지 없음')
   c.drawImage(source,0,0)
   const card=printPostcard(photo,place,night)
   const host=document.createElement('div'),root=host.attachShadow({mode:'open'})
   root.innerHTML=`<style>${css}</style><dialog aria-labelledby="camera-heading">
     <header><h2 id="camera-heading">${cameraGlyph}Field camera</h2>
-      <button aria-label="Return to the island" title="Return to the island (Esc)">${cross}</button></header>
+      <button aria-label="섬으로 돌아가기" title="섬으로 돌아가기 (Esc)">${cross}</button></header>
     <figure></figure>
-    <footer><div role="group" aria-label="Print style"><button autofocus>Postcard</button><button>Photo</button></div>
+    <footer><div role="group" aria-label="인쇄 스타일"><button autofocus>엽서</button><button>사진</button></div>
       <button class="save">${down}Save PNG</button><small role="status"></small>
     </footer>
   </dialog>`
@@ -64,7 +64,7 @@ export function photoPrint(source:HTMLCanvasElement,place:string,night:boolean,l
   const strip=[mounted,plain,save,exit]
   for(const [i,image] of [card,photo].entries()){
     image.setAttribute('role','img')
-    image.setAttribute('aria-label',(i?'Photograph of ':'Postcard from ')+place+(night?' at night':' by day'))
+    image.setAttribute('aria-label',(i?'사진: ':'엽서: ')+place+(night?' 밤':' 낮'))
     dialog.querySelector('figure')!.append(image)
   }
   function style(framed:boolean){
@@ -103,7 +103,7 @@ export function photoPrint(source:HTMLCanvasElement,place:string,night:boolean,l
     save.disabled=true
     function fail(){
       save.disabled=false
-      status.textContent='Couldn’t save this image. Try again.'
+      status.textContent='이 이미지를 저장하지 못했습니다. 다시 시도해 주세요.'
     }
     try{
       // A confirmed download must survive an immediate return to play.

@@ -267,7 +267,7 @@ export function pilotFigure(g:BufferGeometry,f:Measurements,bones:readonly Bone[
   if(f.name!=='Isao'||!g.userData.unified)return ()=>{}
   const {position:p,skinWeight:sw,skinIndex:si}=g.attributes
   const first=bones.findIndex(b=>b.name==='Shoulder -1')
-  const end=bones.findIndex(b=>b.name==='Rib cage')
+  const end=bones.findIndex(b=>b.name==='갈비 우리')
   if(first<0||end<=first)return ()=>{}
   // The inner arm and chest sit almost flush in the bind pose. Track
   // the sleeve by skin influence instead of a cut through both surfaces.

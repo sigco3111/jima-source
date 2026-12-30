@@ -162,7 +162,7 @@ export function eyeRig(head:T.Group,sign:number,cheek:Cheek,name='Momo',lensScal
   const gaze=new T.Vector2(),glint=new T.Vector2()
   const closeAmount={value:0},returnLook={value:0}
   const glass=new T.ShaderMaterial({
-    name:name+' • tide glass',
+    name:name+' • 조수 유리',
     uniforms:{gaze:{value:gaze},glint:{value:glint},centre:{value:centre},lensScale:{value:lensScale},closeAmount,returnLook,uHour:skyPhase,key:{value:lightDirection}},
     vertexShader:vertex,fragmentShader:fragment
   })

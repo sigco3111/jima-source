@@ -63,7 +63,7 @@ export function islanders(w:World,bounds:Boundaries,voices:ReturnType<typeof mak
   // A custom floor directly under w.root is reserved for Momo's stairs
   // by bootContact. The porch uses the same world axes as the street.
   const porches=new Group()
-  porches.name='Haven · door approaches'
+  porches.name='헤이븐 · 문 앞 동선'
   if(!preview)w.root.add(porches)
   const frames:Frame[]=[]
   const player=footTraffic()

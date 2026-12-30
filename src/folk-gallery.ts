@@ -15,7 +15,7 @@ export function folkGallery(w:World,bounds:Boundaries):Update{
   const interiors=folkInteriors(w)
   const houses=folkSites.map((p,i)=>{
     const root=at(w.root,[p.x,p.y,p.z],p.angle)
-    root.name='North bank '+i
+    root.name='북쪽 둑 '+i
     return {p,wide:i<4,c:Math.cos(p.angle),s:Math.sin(p.angle),walls:folkHouse(root,i),deck:folkDeck(root,i)}
   })
   const bridges=folkBridges(w.root)

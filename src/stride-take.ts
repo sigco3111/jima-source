@@ -1,10 +1,10 @@
 /** A level swing from 396 pairs of foot-off and strike events. See THIRD_PARTY.md. */
 export const strideCredit = {
-  author: 'Lucas Schreff, Johanna Vielemeyer, Roy Müller and Lisa Tronicke',
+  author: '루카스 슈레프, 요한나 피엘레마이어, 로이 뮐러, 리자 트로니케',
   title: 'Dataset ramp walking, v1 (2025)',
   source: 'https://doi.org/10.6084/m9.figshare.29300888.v1',
   license: 'https://creativecommons.org/licenses/by/4.0/',
-  changes: 'JIMA foot swing adapted from level trials. Aligned 3D ankle, toe and heel markers for 11 walkers, pooled and smoothed for planted boots.'
+  changes: 'JIMA의 발 흔들기는 평지 시험에서 적응했다. 걷는 사람 11명의 3D 발목·발끝·뒤꿈치 표지를 정렬하고, 부츠 디딤에 맞게 합산해 다듬었다.'
 } as const
 
 // Uniform cubic B-spline controls × 10,000 from fit.py. Three equal end

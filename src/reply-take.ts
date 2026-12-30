@@ -7,7 +7,7 @@ export const replyCredit = {
   author:'Georgia Institute of Technology and Deaf Professional Arts Network',
   source:'https://signdata.cc.gatech.edu/view/datasets/popsign_v1_0/index.html',
   license:'https://creativecommons.org/licenses/by/4.0/',
-  changes:'Measured arm timing and individual finger bends, mirrored, smoothed and retargeted for JIMA.'
+  changes:'팔 타이밍과 손가락 굽힘을 계측해 대칭화하고 다듬어 JIMA에 맞췄다.'
 } as const
 
 // Wrist lift, outward wrist and elbow, palm tilt, finger spread and bend.

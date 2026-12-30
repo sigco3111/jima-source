@@ -221,7 +221,7 @@ function motes(d:Garden,uniforms:Record<string,T.IUniform>) {
         #include <colorspace_fragment>
       }`
   }))
-  particles.name='Pollen lights'
+  particles.name='꽃가루 등불'
   particles.renderOrder=3
   return particles
 }
@@ -614,7 +614,7 @@ function minnows(parent:T.Group,clock:Clock) {
         #include <colorspace_fragment>
       }`
   }),count)
-  school.name='Glass minnows'
+  school.name='유리 피라미'
   school.instanceMatrix.setUsage(T.DynamicDrawUsage)
   school.boundingSphere=new T.Sphere(V(POOL.x,-.235,14.96),4.18)
   parent.add(school)
@@ -652,11 +652,11 @@ function minnows(parent:T.Group,clock:Clock) {
 
 export function nursery(w:World,bounds:Boundaries):Update {
   const root=at(w.root)
-  root.name='Tidal nursery'
+  root.name='조수 보육장'
   const rng=random(31647)
   const d=new Garden(),stones=new Draw()
   bed(w,bounds,d,stones,rng)
-  stones.build(root,'stone').name='Fluted basalt'
+  stones.build(root,'stone').name='골 진 현무암'
   // Plan the negative space first. The low pads drift either side of a
   // clear ribbon of visible sand and the skyline stays free for the ray.
   const flowers=[
@@ -695,7 +695,7 @@ export function nursery(w:World,bounds:Boundaries):Update {
   const living=new T.Mesh(d.buds(),new T.ShaderMaterial({
     vertexColors:true,side:T.DoubleSide,uniforms,vertexShader:plantVertex,fragmentShader:plantFragment,
   }))
-  living.name='Tide lilies'
+  living.name='조수 백합'
   living.castShadow=true
   const near=living.geometry.index!
   const far=new T.BufferAttribute(new (near.array instanceof Uint16Array?Uint16Array:Uint32Array)(d.distant),1)

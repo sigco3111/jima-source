@@ -10,8 +10,8 @@ import type {World} from './world.ts'
 
 export const stormRise=12
 const departure=6
-export const returnClue:Destination={x:POOL.x,z:POOL.z,label:'The returning tide',
-  note:'The storm has opened a path home. Return to the tide pool on the western shore, where you first woke.'}
+export const returnClue:Destination={x:POOL.x,z:POOL.z,label:'돌아오는 조수',
+  note:'폭풍이 집으로 가는 길을 열었다. 처음 깨어난 서쪽 해안의 조수 웅덩이로 돌아가라.'}
 const easeAngle=(a:number)=>Math.atan2(Math.sin(a),Math.cos(a))
 
 // The storm belongs to the same island as the first wake-up. It can be
@@ -27,7 +27,7 @@ export function returnCurrent(w:World,scene:T.Scene,reduce:()=>boolean,small:boo
   const peach=new T.Color(0xffae7d),mint=new T.Color(0x8ceddb)
   const cloud=new T.Color(0xa9aff9),lavender=new T.Color(0xaa82aa)
   const anchor=new T.Object3D()
-  anchor.name='Follow the tide home'
+  anchor.name='조수를 따라 집으로'
   anchor.position.set(POOL.x+.13,1.18,POOL.z-2.04)
   w.root.add(anchor)
   let seconds=-1,exit=0,painted=false

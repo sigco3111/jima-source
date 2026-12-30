@@ -131,8 +131,8 @@ export function treehouse(parent:Group,details:Group){
     const q=edge(t,-.03,5.541)
     garland(fine,q,1.415+.604*cos(24*t),landing+travel*t)
   }
-  wood.build(parent,'wood').name='Crownleaf · crescent deck'
-  paint.build(parent,'paint',false,true).name='Crownleaf · scalloped awning'
-  lamp.build(parent,'sun',false,false).name='Crownleaf · silk lamps'
-  fine.build(details,'paint',false,true).name='Crownleaf · trailing gardens'
+  wood.build(parent,'wood').name='왕관잎 · 초승달 갑판'
+  paint.build(parent,'paint',false,true).name='왕관잎 · 물결 차양'
+  lamp.build(parent,'sun',false,false).name='왕관잎 · 비단 등'
+  fine.build(details,'paint',false,true).name='왕관잎 · 늘어진 정원'
 }

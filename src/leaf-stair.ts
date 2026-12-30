@@ -47,7 +47,7 @@ function fiddleheads(parent:Group){
     const a=TAU*i/6
     line(jewel,arc(9,t=>ray(a+.54*t,.223*sin(PI*t),-.338*cos(PI*t))),.015,honey)
   }
-  jewel.build(kernel,'sun',false,false).name='Crownleaf · sleeping seed'
+  jewel.build(kernel,'sun',false,false).name='왕관잎 · 잠든 씨앗'
   d.build(parent,'paint',false,true).name='Crownleaf · fiddleheads'
   gold.build(parent,'sun',false,false).name='Crownleaf · curl'
   return kernel
@@ -65,7 +65,7 @@ function wingedSeeds(parent:Group){
   parent.add(...seeds)
   const duration=6.3
   let time=duration
-  for(const m of seeds){m.visible=false;m.name='Crownleaf · winged seed'}
+  for(const m of seeds){m.visible=false;m.name='왕관잎 · 날개 씨앗'}
   function tick(dt:number,still:boolean){
     if(time===duration)return
     time=min(duration,time+dt)
@@ -120,15 +120,15 @@ export function leafStair(w:World,reduced:()=>boolean,tell:(s:string)=>void){
     }})
     return target
   }
-  const sprout=action('Wake the crownleaf',seed,()=>!awake,()=>{
+  const sprout=action('왕관잎 깨우기',seed,()=>!awake,()=>{
     awake=true
-    tell('The leaves are opening into steps. Follow the golden rims around the trunk to the little house above.')
+    tell('잎이 계단으로 열리고 있어. 줄기를 감싼 금빛 테두리를 따라 위쪽 작은 집까지 올라가.')
     w.sound('seed',seed.clone().add(centre))
     if(reduced())restore(true)
   },on=>{focus=on})
-  const seeds=action('Scatter the winged seeds',basket,()=>leafWalk.count===crownleaf.steps&&flight.ready(),()=>{
+  const seeds=action('날개 씨앗 흩뿌리기',basket,()=>leafWalk.count===crownleaf.steps&&flight.ready(),()=>{
     flight.launch()
-    tell('Watch the seeds drift towards the valley. A single gust can plant a whole new orchard.')
+    tell('씨앗이 골짜기로 흘러가는 걸 봐. 한 번의 돌풍이 새 과수원을 통째로 심기도 해.')
   })
   const tick:Update=(time,dt,eye)=>{
     const dist=centre.distanceToSquared(eye)
@@ -153,10 +153,10 @@ export function leafStair(w:World,reduced:()=>boolean,tell:(s:string)=>void){
   // Guide visitors to the first step before pointing to the basket on the upper landing.
   function guide(){
     const {x,z}=w.camera.position
-    if(!awake)return {point:sprout,note:'Wake the great leaves in the orchard. Their upper branches look back across Luma.'}
+    if(!awake)return {point:sprout,note:'과수원의 큰 잎을 깨워. 위쪽 가지가 루마를 돌아본다.'}
     if((leafWalk.floor(x,z)??0)<crownleaf.y+porchHeight-.45)
-      return {point:sprout,note:'Follow the golden leaf rims to the lookout above Luma.'}
-    return {point:seeds,note:flight.ready()?'Scatter the winged seeds from the basket on the railing.':'Watch the seeds drift towards Luma.'}
+      return {point:sprout,note:'금빛 잎 테두리를 따라 루마 위 전망대까지 가.'}
+    return {point:seeds,note:flight.ready()?'난간 위 바구니에서 날개 씨앗을 흩뿌려.':'씨앗이 루마 쪽으로 흘러가는 걸 봐.'}
   }
   return {tick,save:()=>awake,restore,guide}
 }

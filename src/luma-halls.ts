@@ -7,7 +7,7 @@ import {hallFurniture,lumaHalls} from './luma-plan.ts'
 import {Marks,box,place,lathe,lantern,dye,plum,cedar,copper,gold,ivory,sea,flower,panel} from './luma-draw.ts'
 
 const {sin,cos,PI,abs}=Math
-const labels=['Wake the seed pod','Turn the knot wheel','Raise the lantern','Open the dye shell']
+const labels=['씨앗 꼬투리 깨우기','매듭 바퀴 돌리기','등잔 올리기','염색 조개 열기']
 const trades=[
   [0x628831,0xa8c347,0xf79331,0xffd472,0xc14635],
   [0x175178,0x389fa8,0xf4d689,0xf3f0cc,0x5ba3bb],

@@ -9,10 +9,10 @@ import type {Update,World} from './world.ts'
 const x=keepsake.x+watchLantern.x,z=keepsake.z+watchLantern.z
 export const watchVisitor={x,z:keepsake.z+2.05,yaw:0,pitch:-.266}
 export const watchPull={...watchVisitor,pitch:-.544}
-export const watchClue='Hold both photographs to the little boat’s lantern. Turn the night glass until three silver stars fill the gold rings.'
-const turnHint='Turn the night glass until the silver stars settle in the three gold rings.'
-const readHint='Read the letters in the glass or return to the sail. Your place is marked.'
-const pullHint='All three stars fit. Read the sail again or pull the brass ring below the glass to call the storm.'
+export const watchClue='사진 두 장을 작은 배의 등잔에 갖다 대라. 밤 유리를 돌려 은빛 별 셋이 금빛 고리를 채우게 하라.'
+const turnHint='밤 유리를 돌려 은빛 별들이 금빛 고리 셋에 자리 잡게 하라.'
+const readHint='유리 속 글을 읽거나 돛으로 돌아가라. 네 자리는 표시돼 있다.'
+const pullHint='별 셋이 다 맞았다. 돛을 다시 읽거나, 유리 아래 놋쇠 고리를 당겨 폭풍을 불러라.'
 const radius=.308,brass=0xe19943,shadow=0x573442,gilt=0xffdb86,sea=0x116464,ivory=0xfff4bf
 const rise=.56,turn=.34,initial=3,stops=8,step=TAU/stops
 const stars=[[178,251],[358,106],[572,180]] as const
@@ -270,7 +270,7 @@ function glass(root:T.Group){
 export function watchGlass(w:World,enabled:()=>boolean,calm:()=>boolean,tell:(s:string)=>void,complete:()=>void,
     letters?:{open:()=>void,finished:()=>boolean}){
   const root=at(w.root,[x,w.ground(keepsake.x,keepsake.z)+watchLantern.y,z])
-  root.name='The last light'
+  root.name='마지막 빛'
   const g=glass(root),aim=V(),to=V()
   let now=0,started=-Infinity,turned=-Infinity,tug=-Infinity,slot=initial
   let raised=false,called=false,focused=false,seen=false

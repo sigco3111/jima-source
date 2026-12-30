@@ -12,7 +12,7 @@ export function mothling(parent:T.Group,kind:'lantern'|'loom'){
   if(lamp){
     const light=new Draw()
     light.egg([0,-.011,0],[.016,.026,.017],0xffdf77,12,7)
-    light.build(parent,'sun',false,false).name='Wax light'
+    light.build(parent,'sun',false,false).name='을(를) 부른 뒤 같은 유리 원판으로 돌아와라.'
   }else{
     // The working tip stays at the stitches in the moving sail's frame.
     form.stroke([[0,.047,.06],[0,-.083,-.068],[0,-.047,-.148]],[.008,.006,.003],honey,6,9)

@@ -108,7 +108,7 @@ function windRose(h:Court){
   }
   wheel.egg(V(),[.231,.231,.173],deep,14,8)
   wheel.egg(V(0,0,.131),[.147,.147,.104],honey,10,5)
-  const pin=mount(h.root,wheel,'paint','The sail tester')
+  const pin=mount(h.root,wheel,'paint','돛 시험하는 사람')
   pin.position.copy(hub)
   h.motion.push((t,calm)=>{pin.rotation.z=calm?.387:t*.531+.213*sin(t*1.17)})
 }

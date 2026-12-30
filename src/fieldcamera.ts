@@ -338,8 +338,8 @@ function braid(d:Draw){
 // State is analytic so a held frame or a comparison view cannot drift.
 function loop(g:Tailor,prop:Joint,k:number){
   const pivot=V(0,-.085,-.016),below=V(0,-.119,0)
-  const cradle=g.joint('Cord pivots',prop.rest.clone().add(pivot))
-  const loop=g.joint('Cord bight',cradle.rest.clone().add(below))
+  const cradle=g.joint('줄 회전축',prop.rest.clone().add(pivot))
+  const loop=g.joint('줄 고리',cradle.rest.clone().add(below))
   const follow:Influence=(_x,y)=>[cradle,loop,smooth(.097,.272,-y)]
   mount(g,prop,'webbing',braid,follow)
   const axis=V(1,0,0),force=V(),q=new T.Quaternion()

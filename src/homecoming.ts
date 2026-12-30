@@ -9,23 +9,23 @@ import type {Lens} from './lens.ts'
 // One clock runs the live cutter, captions, score cue and photograph.
 // No wall-clock animation can advance past a paused or hidden game.
 const lines=[
-  [2.5,5.8,'The rescue crew found me before sunset.'],
-  [6.4,10,'On Earth, it was still the day we left.'],
-  [10.9,14.1,'They put me down as the only survivor.'],
-  [14.8,18.9,'I knew the others had made it. I’d met their families.']
+  [2.5,5.8,'구조대가 해 지기 전에 나를 찾았어.'],
+  [6.4,10,'지구에서는 우리가 떠난 그날이 아직 그날이었어.'],
+  [10.9,14.1,'그들은 나를 유일한 생존자로 기록했어.'],
+  [14.8,18.9,'다른 사람들도 살아 나온 걸 알고 있었어. 그 사람들 가족을 만났으니까.']
 ] as const
 const recollection=14.45,end=19.65
 type NaoMemory={personal:boolean,shared:boolean}
 // The visitor can solve the glass without ever telling Nao the name.
 function familyNote({personal,shared}:NaoMemory){
   if(shared)return personal?
-    'Remember how I knew your life jacket? Yui drew it on the first page of our family book.':
-    'I wrote Yui’s name under the red hand on the first page of our family book.'
+    '내가 어떻게 당신 구명조끼를 알았는지 기억나? 유이가 우리 가족 책 첫 페이지에 그걸 그렸어.':
+    '우리 가족 책 첫 페이지 붉은 손 아래에 유이 이름을 적었어.'
   return personal?
-    'Gran copied your jacket from the first page of our family book. Two blue stitches and all.':
-    'There’s a sketch of your orange jacket on the first page of our family book.'
+    '할머니가 우리 가족 책 첫 페이지를 보고 당신 재킷을 베꼈어. 파란 실 두 코까지.':
+    '우리 가족 책 첫 페이지에 당신 주황색 재킷 스케치가 있어.'
 }
-const last='I put my copy of this photo on the last page.'
+const last='이 사진 내 사본은 마지막 페이지에 넣었어.'
 
 const style=`
   :host{position:fixed;inset:0;z-index:10;pointer-events:none;color:#fffbeb;
@@ -98,9 +98,9 @@ export function homecoming(lens:Lens,title:()=>void,reprise:()=>void,memory:NaoM
   const ui=host.attachShadow({mode:'open'})
   ui.innerHTML=`<style>${style}${creditsStyle}</style>
     <aside aria-hidden="true"></aside>
-    <section aria-label="A photograph from Haven" aria-hidden="true">
+    <section aria-label="헤이븐에서 찍은 사진" aria-hidden="true">
       <figure>
-        <div class="side front"><img alt="Nao waves beside Isao, Rin and Kei beneath the blossoms at Spring Hall.">
+        <div class="side front"><img alt="봄의 집 꽃 아래에서 나오가 이사오, 린, 게이 옆에서 손을 흔든다.">
           <figcaption>Spring Hall, Haven <small>JIMA</small></figcaption></div>
         <div class="side back" aria-hidden="true">${naoInk}
           <article><p>${familyNote(memory)}</p><p>${last}</p>${naoSignature}</article>
@@ -108,10 +108,10 @@ export function homecoming(lens:Lens,title:()=>void,reprise:()=>void,memory:NaoM
       </figure>
     </section>
     <footer><p aria-live="polite" aria-atomic="true"></p></footer>
-    <nav hidden aria-label="Journey’s end">
-      <button aria-keyshortcuts="F"><kbd aria-hidden="true">F</kbd><span>Read note</span></button>
-      <button aria-keyshortcuts="C"><kbd aria-hidden="true">C</kbd>Credits</button>
-      <button aria-keyshortcuts="E"><kbd aria-hidden="true">E</kbd><span>Return to title</span></button>
+    <nav hidden aria-label="여정의 끝">
+      <button aria-keyshortcuts="F"><kbd aria-hidden="true">F</kbd><span>쪽지 읽기</span></button>
+      <button aria-keyshortcuts="C"><kbd aria-hidden="true">C</kbd>크레딧</button>
+      <button aria-keyshortcuts="E"><kbd aria-hidden="true">E</kbd><span>타이틀로 돌아가기</span></button>
     </nav>`
   const footer=ui.querySelector('footer')!,text=footer.querySelector('p')!,nav=ui.querySelector('nav')!
   const shade=ui.querySelector('aside')!,frame=ui.querySelector('section')!,card=ui.querySelector('figure')!
@@ -133,7 +133,7 @@ export function homecoming(lens:Lens,title:()=>void,reprise:()=>void,memory:NaoM
     roll.hidden=frame.hidden=false
     command.textContent=reading?'View photo':'Read note'
     turn.setAttribute('aria-pressed',String(reading))
-    exit.textContent='Return to title'
+    exit.textContent='타이틀로 돌아가기'
     roll.focus({preventScroll:true})
   }
   function credits(){

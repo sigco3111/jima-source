@@ -4,7 +4,7 @@ export const runCredit = {
   title: 'Jogging near Arakawa river, Tokyo (3 May 2022)',
   source: 'https://commons.wikimedia.org/wiki/File:Jogging_-_near_arakawa_river_-_tokyo_japan_-_2022_may_3.webm',
   license: 'https://creativecommons.org/licenses/by/4.0/',
-  changes: 'JIMA sampled four strides, projected the visible arm and trunk, fitted periodic angles and mirrored them for a two-arm jog.'
+  changes: 'JIMA는 네 걸음을 표본으로 삼아 보이는 팔과 몸통을 투영하고 주기 각도를 맞춰 두 팔 달리기에 대칭 적용했다.'
 } as const
 
 // Signed pitch from the downward vertical in the camera plane. Positive

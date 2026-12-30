@@ -164,7 +164,7 @@ export function spindrift(height:(x:number,z:number)=>number){
       }
       geometry.setDrawRange(start,max(0,end-start))
     }
-    m.name='Shore spray'
+    m.name='해안 물보라'
     m.renderOrder=1
     parent.add(m)
   }

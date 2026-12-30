@@ -45,38 +45,38 @@ function select(s:State):ArmAction{
   return 'idle'
 }
 const tone={
-  calm:'Breath and shoulders settle evenly.',
-  joy:'Lift the sternum with a buoyant rebound.',
-  wonder:'Raise the chin and pause in surprise.',
-  concern:'Lean in slightly, elbows close to the ribs.',
-  tired:'Let the shoulders sink on a long exhale.'
+  calm:'숨과 어깨가 고르게 가라앉는다.',
+  joy:'가슴뼈를 가볍게 띄우며 반동을 준다.',
+  wonder:'턱을 들고 놀란 듯 잠시 멈춘다.',
+  concern:'몸을 살짝 숙이고 팔꿈치를 갈비뼈 가까이 둔다.',
+  tired:'길게 내쉬며 어깨를 내린다.'
 }
-const look={ahead:'Look ahead.',visitor:'Look toward the visitor.',partner:'Follow a companion with the eyes.',work:'Look down at the work surface.',sky:'Glance up toward the sky.'}
-const weather={clear:'Stand easy in still air.',wind:'Brace gently against a crosswind.',rain:'Tuck the chin against the rain.',night:'Move quietly in dim light.'}
+const look={ahead:'앞을 본다.',visitor:'손님 쪽을 본다.',partner:'시선으로 동행을 따라간다.',work:'작업대를 내려다본다.',sky:'하늘을 올려다본다.'}
+const weather={clear:'바람 없는 곳에서 편히 선다.',wind:'맞바람에 가볍게 버틴다.',rain:'비를 피해 턱을 당긴다.',night:'어둑한 빛 속에서 조용히 움직인다.'}
 const actionText={
-  idle:'Rest with a slight shift of weight.',
-  talk:'Turn one palm up in a small conversational gesture.',
-  wave:'Raise one hand to shoulder height and wave twice.',
-  reach:'Extend one forearm toward the work surface and slow before contact.',
-  walk:'Walk forward at an even pace with relaxed counter-swing.'
+  idle:'무게를 살짝 옮기며 쉰다.',
+  talk:'대화하듯 손바닥 하나를 살짝 들어 보인다.',
+  wave:'한 손을 어깨 높이로 들어 두 번 흔든다.',
+  reach:'한쪽 팔뚝을 작업대 쪽으로 뻗고 닿기 전에 늦춘다.',
+  walk:'편안한 반동으로 일정한 속도로 앞으로 걷는다.'
 }
 const taskText={
-  idle:'',walk:'',wave:'',talk:'',reach:'',read:'Study an open book.',write:'Trace a short line of writing.',
-  inspect:'Examine a small object.',watch:'Scan the distance.',carry:'Steady the load.',
-  drink:'Maintain the cup grip.',steer:'Keep both palms on the helm.',dance:'Keep the established dance pose.'
+  idle:'',walk:'',wave:'',talk:'',reach:'',read:'펼친 책을 살핀다.',write:'짧은 글줄을 따라간다.',
+  inspect:'작은 물건을 살펴본다.',watch:'먼 곳을 훑어본다.',carry:'짐을 고정한다.',
+  drink:'컵 쥔 자세를 유지한다.',steer:'두 손바닥을 키에 둔다.',dance:'정해진 춤 자세를 유지한다.'
 }
 const relation={
-  alone:'',watching:'Watching',listening:'Listening to',speaking:'Speaking to',greeting:'Greeting',busy:'Working beside'
+  alone:'',watching:'Watching',listening:'듣는 중: ',speaking:'말하는 중: ',greeting:'Greeting',busy:'옆에서 일하는 중: '
 }
 export function motionCue(input:MotionState):MotionCue{
   const s=state(input),action=select(s)
   const side=leadSide(s,action)===1?'left':'right'
-  const using=action==='wave'||action==='talk'||action==='reach'?'Lead with the '+side+' hand.':''
-  const held=s.hands==='free'?'':s.hands==='both'?'Preserve both grips.':'Keep the '+s.hands+' hand fixed on its prop.'
-  const other=s.partner==='visitor'?'the visitor':s.partner==='none'?'a companion':s.partner
-  const interaction=s.interaction==='alone'?'':s.interaction==='busy'&&s.partner==='none'?'Focused on a task.':relation[s.interaction]+' '+other+'.'
-  const prompt=['One adult islander.',interaction,taskText[s.task],actionText[action],using,held,tone[s.emotion],look[s.gaze],
-    s.weather==='clear'&&action==='walk'?'Still air.':weather[s.weather],action==='walk'?'Keep each planted foot steady.':'Keep both feet planted.'].filter(Boolean).join(' ')
+  const using=action==='wave'||action==='talk'||action==='reach'?'앞장서는 사람: '+side+' hand.':''
+  const held=s.hands==='free'?'':s.hands==='both'?'두 손의 쥠을 모두 유지한다.':'유지: '+s.hands+' 손을 소품에 고정한다.'
+  const other=s.partner==='visitor'?'손님':s.partner==='none'?'a companion':s.partner
+  const interaction=s.interaction==='alone'?'':s.interaction==='busy'&&s.partner==='none'?'일에 집중하고 있다.':relation[s.interaction]+' '+other+'.'
+  const prompt=['어른 섬 주민 한 명.',interaction,taskText[s.task],actionText[action],using,held,tone[s.emotion],look[s.gaze],
+    s.weather==='clear'&&action==='walk'?'바람 없는 공기.':weather[s.weather],action==='walk'?'디딘 발을 각각 고정한다.':'두 발을 모두 디딘 채 유지한다.'].filter(Boolean).join(' ')
   return {version:1,...s,action,prompt}
 }
 

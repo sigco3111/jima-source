@@ -43,7 +43,7 @@ function plumage(){
   map.needsUpdate=true
   const m=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,map})
   m.color.setScalar(1.13)
-  m.name='Feather pilot · wet plumage'
+  m.name='깃 키잡이 · 젖은 깃'
   return m
 }
 
@@ -365,10 +365,10 @@ function pattern(small:boolean){
  * owns travel, scale, root pitch and roll. Each pilot has its own skeleton. */
 export function featherPilot(small=false){
   const root=new T.Group()
-  root.name='Feather pilot'
+  root.name='깃 키잡이'
   const shape=pattern(small)
   const mesh=new T.SkinnedMesh(shape.geo,material??=plumage())
-  mesh.name='Feather pilot · mantle'
+  mesh.name='깃 키잡이 · 망토'
   mesh.boundingSphere=new T.Sphere(V(),1.79)
   mesh.receiveShadow=true
   mesh.castShadow=true
@@ -390,7 +390,7 @@ export function featherPilot(small=false){
     joint('Wing '+s,0,.224*s,-.034,.36)
     joint('Rays '+s,bones.length-1,.446*s,-.123,-.236)
   }
-  const rotor=joint('Nacre screw',5,0,0,-.432)
+  const rotor=joint('진주층 나사',5,0,0,-.432)
   for(const s of [-1,1])joint('Primaries '+s,s<0?7:9,.19*s,0,-.37)
   mesh.bind(new T.Skeleton(bones))
   // The outer quill ends are rigid on the primary bones. Keep each one

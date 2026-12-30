@@ -10,7 +10,7 @@ export function printPostcard(photo:HTMLCanvasElement,place:string,night:boolean
   card.width=w+2*border
   card.height=h+border+foot
   const c=card.getContext('2d',{alpha:false})
-  if(!c)throw new Error('Postcard paper unavailable')
+  if(!c)throw new Error('엽서 종이를 쓸 수 없음')
   const paper=c.createLinearGradient(0,0,w,h+foot)
   paper.addColorStop(0,'#f8e5be')
   paper.addColorStop(.42,'#fff8e4')

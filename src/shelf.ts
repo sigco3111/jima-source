@@ -4,17 +4,17 @@ import {clamp} from './math.ts'
 // worn tread. Neighbours reserve their own verge outside that tread.
 type Route={name:string,width:number,points:[number,number][]}
 export const shelfRoutes:Route[]=[
-  {name:'Haven road',width:4,points:[[111,-34.5],[132,-34.5],[150,-34.5],[166,-34.5]]},
+  {name:'헤이븐 길',width:4,points:[[111,-34.5],[132,-34.5],[150,-34.5],[166,-34.5]]},
   {name:'Crossing',width:6,points:[[166,-34.5],[220,-34.5],[276,-34.5]]},
-  {name:'Glass Archive',width:5,points:[[220,-126],[220,-113],[220,-80],[220,-34.5],[220,10]]},
-  {name:'West lane',width:4,points:[[189,-80],[189,10]]},
-  {name:'East lane',width:4,points:[[251,-80],[251,10]]},
-  {name:'North lane',width:4,points:[[166,-60],[276,-60]]},
-  {name:'South lane',width:4,points:[[166,-9],[276,-9]]},
-  {name:'Salt road',width:3.2,points:[[276,-34.5],[293,-34.5],[311,-44],[330,-40],[354,-46],[377,-37]]},
+  {name:'유리 기록관',width:5,points:[[220,-126],[220,-113],[220,-80],[220,-34.5],[220,10]]},
+  {name:'서쪽 골목',width:4,points:[[189,-80],[189,10]]},
+  {name:'동쪽 골목',width:4,points:[[251,-80],[251,10]]},
+  {name:'북쪽 골목',width:4,points:[[166,-60],[276,-60]]},
+  {name:'남쪽 골목',width:4,points:[[166,-9],[276,-9]]},
+  {name:'소금길',width:3.2,points:[[276,-34.5],[293,-34.5],[311,-44],[330,-40],[354,-46],[377,-37]]},
   {name:'Orchard',width:2.8,points:[[146,-34.5],[149,-15],[157,0],[174,25],[193,32],[218,28]]},
-  {name:'Reed beds',width:2.8,points:[[220,10],[218,28],[233,45],[256,56],[253,82],[235,96]]},
-  {name:'North pass',width:2.8,points:[[152,-34.5],[151,-71],[163,-88],[180,-98],[194,-99],[220,-95],[245,-101],[258,-122],[277,-142],[291,-172]]}
+  {name:'갈대밭',width:2.8,points:[[220,10],[218,28],[233,45],[256,56],[253,82],[235,96]]},
+  {name:'북쪽 고개',width:2.8,points:[[152,-34.5],[151,-71],[163,-88],[180,-98],[194,-99],[220,-95],[245,-101],[258,-122],[277,-142],[291,-172]]}
 ]
 export const shelfPads=[
   {x:131,z:-31.4,r:3,y:4.55},

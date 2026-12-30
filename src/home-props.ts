@@ -277,7 +277,7 @@ function survey(w:World,f:Fittings){
   const bearing=soundings(f)
   sheet.sheet(40,4,(u,v)=>[mix(-.683,.683,u),.005+.052*Math.pow(2*u-1,14),mix(.391,-.391,v)],
     u=>tint(0xffffff,1-.23*Math.pow(2*u-1,10)))
-  sheet.build(f.group,chart(),false).name='Reef survey'
+  sheet.build(f.group,chart(),false).name='산호초 조사'
   for(const s of [-1,1]){
     d.stroke([[s*.703,.058,.433],[s*.703,.058,-.433]],.057,cream,20,2)
     d.ring([s*.703,.058,.433],[0,0,1],.045,.007,0xbc6e3c,18,6)
@@ -297,7 +297,7 @@ function survey(w:World,f:Fittings){
     face.stroke([mark(i%3===0?.159:.201),mark(.22)],i%3===0?.008:.004,gold,5,1)
     if(i%3===0)lance(face,mark(.026),mark(.144),.022,[0,.004,0],axis,main,cream,4)
   }
-  face.build(dial).name='Tide finder'
+  face.build(dial).name='조수 찾기'
   const needle=new Draw()
   for(const s of [-1,1]){
     lance(needle,[0,.117,0],[0,.115,s*.212],.036,[0,.014,0],axis,s>0?dye:cream,s>0?0xff9b46:light)
@@ -306,7 +306,7 @@ function survey(w:World,f:Fittings){
   needle.egg([0,.137,0],[.019,.016,.019],light,12,7)
   const pin=needle.build(dial)
   pin.name='Navigator’s hand'
-  const turn=lever(w,dial,[0,.11,0],['Find the inlet','Find the reef'],'chime',5.1)
+  const turn=lever(w,dial,[0,.11,0],['내만 찾기','산호초 찾기'],'chime',5.1)
   return (dt:number)=>{
     const t=turn(dt)
     pin.rotation.y=-.88+2.75*t
@@ -406,11 +406,11 @@ function watch(w:World,f:Fittings){
     d.egg([side*.514,.03,.381],[.007,.007,.003],ink,7,4)
   }
   const pivot=at(f.group,[0,.142,0]),book=leaf.build(pivot,paper)
-  book.name='Watch register'
+  book.name='관측 등록부'
   book.geometry.morphTargetsRelative=true
   book.geometry.morphAttributes.position=[new T.Float32BufferAttribute(flex,3)]
   book.updateMorphTargets()
-  const turn=lever(w,pivot,[0,0,.065],['Turn the watch page','Turn back'],'flutter',4.91)
+  const turn=lever(w,pivot,[0,0,.065],['관측 페이지 넘기기','되돌아가기'],'flutter',4.91)
   // The keeper's spectacles sit folded over the stack.
   for(const s of [-1,1]){
     d.ring([-1+s*.095,.262,-.064],axis,.078,.008,ink,24,6)
@@ -789,7 +789,7 @@ export function windowLamp(w:World,id:number,f:Fittings){
   const crystal=new Draw()
   crystal.egg([x,.485,0],[.226,.274,.226],(u,v)=>tint(0xffffff,.783+.243*sin(v*PI)+.088*cos(6*TAU*u)),36,14)
   const lightMat=new T.MeshBasicMaterial({vertexColors:true,map:pearlPaper(id)})
-  crystal.build(f.group,lightMat,false,false).name='Harbour pearl'
+  crystal.build(f.group,lightMat,false,false).name='항구 진주'
   for(let i=0;i<6;i++){
     const a=TAU*(i+.5)/6,p=(r:number,y:number)=>V(x+r*sin(a),y,r*cos(a))
     d.stroke([p(.149,.266),p(.212,.393),p(.225,.497),p(.208,.602),p(.146,.709)],.0095,band,6,9)
@@ -809,7 +809,7 @@ export function windowLamp(w:World,id:number,f:Fittings){
   })
   pool.build(f.group,spot,false,false)
   const off=col(0x737887),on=col(0xffefa7)
-  const glow=lever(w,f.group,[x,.495,0],['Light the pearl','Dim the pearl'],'chime',7.32,'pearl')
+  const glow=lever(w,f.group,[x,.495,0],['진주 밝히기','진주 어둡게 하기'],'chime',7.32,'pearl')
   f.group.updateMatrix()
   const source=V(x,.485,0).applyMatrix4(f.group.matrix)
   return {source,update(dt:number){

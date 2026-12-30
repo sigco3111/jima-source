@@ -50,7 +50,7 @@ export function shoreDetail(root:Group,part:'shell'|'guardian'){
       if(o.parent!==root&&!/^(Shellwood wall |Springwood reveal |Root light|Hanging husks)/.test(name))return
       // The tiles form the largest colour field, even at sea. Keep the
       // overlapping edges intact so the blue-green wash stays continuous.
-      if(name==='Sea-glazed scales')return
+      if(name==='바다 유약 비늘')return
     }else if(m!=='face'&&m!=='skin'&&m!=='limb'&&m!=='paint')return
     // Very fine inlay and secondary lacquer break into noise long before
     // the profile. Let them leave first to stagger the transition cost.
@@ -67,7 +67,7 @@ export function shoreDetail(root:Group,part:'shell'|'guardian'){
     simple.setIndex(new BufferAttribute(indices,1))
     simple.boundingSphere=g.boundingSphere
     const low=new Mesh(simple,o.material)
-    low.name='Coastal profile '+name
+    low.name='해안 윤곽 '+name
     low.castShadow=o.castShadow
     low.receiveShadow=o.receiveShadow
     // Joint solving writes directly to the leg matrix, not to a detached

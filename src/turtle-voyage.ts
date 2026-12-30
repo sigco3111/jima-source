@@ -33,7 +33,7 @@ export function turtleVoyage(w:World,bounds:Boundaries,art:Art,visitor:()=>Look,
   const current=openWater(w.root)
   const wake=turtleWake(boat.finTips)
   const focus=new T.Object3D()
-  focus.name='Board the tide turtle'
+  focus.name='조수 거북이 타기'
   focus.position.set(mooring.x+.86,1.11,mooring.z+.18)
   w.root.add(boat.root,wake.root,focus)
   const from=new T.Vector3()

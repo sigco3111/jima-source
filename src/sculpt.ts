@@ -147,7 +147,7 @@ export function bodySculpt(mesh:T.SkinnedMesh,form:Fit,arms:Handle[],joints:Join
   const ankle=cage?joints.find(j=>j.name==='Foot -1')!.rest.y:.087*k
   const knee=joints.find(j=>j.name==='Knee -1')!.rest.y
   const guide=cage?riseGuide(f,knee,ankle):undefined
-  const end=joints.find(q=>q.name==='Rib cage')!.slot
+  const end=joints.find(q=>q.name==='갈비 우리')!.slot
   const type:Taps[]=joints.map(j=>{
     const i=arms.find(a=>j.slot>=a.shoulder.slot&&j.slot<(a.s<0?arms[1].shoulder.slot:end))
     const rigid=/Expedition camera|Cord pivots|Cord bight|Compass|Stylus|Ledger/.test(j.name)

@@ -28,7 +28,7 @@ export function stairHeight(s:FolkStair,x:number,z:number){
 }
 
 // A glance and a conversation share the same line test. The initial
-// height is the visitor's eye, the destination is the resident's chest.
+// height is the visitor'의 눈에는 목적지가 곧 주민's chest.
 export function withinEarshot(bounds:Boundaries,eye:Point,at:Point,lift=0){
   const dx=at.x-eye.x,dz=at.z-eye.z,dy=at.y+lift-eye.y
   if(Math.abs(dy)>1.22||dx*dx+dy*dy+dz*dz>2.98**2)return false

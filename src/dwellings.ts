@@ -58,7 +58,7 @@ export function dwellings(w:World,art:Art,crew:Crew,gates:ReturnType<typeof porc
       d.stroke([[0,-.315,0],[0,-.42,0]],t=>.012+.029*Math.sin(t*Math.PI),0x67d2cf,12,12)
       d.build(chime,'paint',true,true)
       const anchor=at(peg,[0,-.296,0])
-      anchor.name='Ring for '+names[i]
+      anchor.name='울리기: '+names[i]
       stage.actions.push({anchor,radius:.24,reach:2.36,
         enabled:()=>crew.available(i)&&!crew.owner(i)&&crew.state(i).task!=='visit'&&ring[i]<.15,
         use:()=>{

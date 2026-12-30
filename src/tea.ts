@@ -19,7 +19,7 @@ const ground=()=>0
  * move independently of the upper body when a deep glance loads a collar.
  * Sample after that correction, including expression morphs, before IK. */
 function drinkingPoint(figure:Figure,group:T.Group){
-  const face=group.getObjectByName('Estuary · facial loops') as T.Mesh|undefined
+  const face=group.getObjectByName('하구 · 얼굴 고리') as T.Mesh|undefined
   const g=face?.geometry
   const rim:number[]|undefined=g?.userData.loops?.lip
   const at=V(),anchor=V(),point=V(),support:number[]=[]
@@ -81,11 +81,11 @@ export function teaBeat(t:number){
  * foot level, local +Z towards the street. Callers cull the complete stand. */
 export function teaStation(parent:T.Group,look:Look=baseA,makeFace?:(figure:Figure,look:Look)=>Face){
   const root=at(parent),local=at(root)
-  root.name='Sunplum tea'
+  root.name='해살자두 차'
   local.scale.copy(bodyScale(look))
   const id=look.body===1?1:0
   const figure=person(local,id,look)
-  figure.group.name='Tea keeper'
+  figure.group.name='차지기'
   const face=makeFace?.(figure,look)??actorPortrait(figure.head,id,look,figure)
   figure.group.traverse(child=>{
     if(child instanceof T.Mesh){

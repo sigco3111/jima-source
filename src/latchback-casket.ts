@@ -245,7 +245,7 @@ function lock(rig:BearRig,lid:Bone){
   const line=Array.from({length:19},(_,i)=>circle(mix(-.146,.646,i/18),.039,.055).add(V(0,.023,0)))
   d.stroke([V(.03,-.073,.055),...line,V(-.03,-.073,.055),V(0,-.075,.055),V(.03,-.073,.055)],.006,light,5,26)
   rig.bind(jaw,d,'inlay');rig.bind(jaw,black)
-  const reed=rig.joint(jaw,'Salt reeds',[0,-.031,.052]),braid=rig.joint(jaw,'Plait',[0,-.031,.052])
+  const reed=rig.joint(jaw,'소금 갈대',[0,-.031,.052]),braid=rig.joint(jaw,'Plait',[0,-.031,.052])
   for(const b of [reed,braid]){
     const cord=new Draw()
     for(let i=0;i<3;i++){

@@ -75,7 +75,7 @@ export function tiedFall(cut:Cut,style:number,settings:HairShape){
   const {position,skinIndex,skinWeight,lockInfo}=g.attributes
   const n=mesh.skeleton.bones.length-1
   const path=mesh.skeleton.bones.map((bone,j)=>{
-    bone.name=(braid?'Reed plait ':'Tide knot ')+j
+    bone.name=(braid?'갈대 땋기 ':'조수 매듭 ')+j
     return {bone,rest:vec(),pattern:vec(),goal:vec(),pos:vec(),speed:vec(),
       frame:new T.Quaternion(),depth:0,u:j/n}
   })

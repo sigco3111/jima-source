@@ -11,7 +11,7 @@ const {min,max,floor,round}=Math
 // different mark from a boulder half submerged in a pool. Take the strongest
 // occlusion at each sample; clustered stones mustn't turn the beach black.
 export function strandShade(parent:T.Group,height:(x:number,z:number)=>number){
-  const land=parent.getObjectByName('Cape and shallows') as T.Mesh
+  const land=parent.getObjectByName('곶과 얕은물') as T.Mesh
   const p=land.geometry.attributes.position
   let stride=1
   while(p.getZ(stride)===p.getZ(0))stride++

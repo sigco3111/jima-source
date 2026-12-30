@@ -1119,25 +1119,25 @@ function flowers(group:Meadow,small:boolean,soil:Surface,runners:Planting,room:R
       curls.add(u,y-.014,v,size,cos(a),sin(a),size,.296,col(0xff9647),4,.91+.085*buds())
     }
   }
-  curls.grow(group,'Pearl croziers',crozier(),m)
+  curls.grow(group,'진주 지팡이',crozier(),m)
   const cover=new Plant()
   for(let i=0;i<6;i++){
     const a=i*2.4,r=.147+.065*cos(a)
     leaf(cover,V(),a,r,.041+.038*sin(2*a),.057,.042,i%2?0x73ad55:0xb9c94b,5)
   }
-  runners.grow(group,'Pathside sorrel',specimen(cover,.109),m)
-  star.grow(group,'Suncups and starflowers',blossom(false),m)
-  cup.grow(group,'Wind poppies',poppy(),m)
-  lily.grow(group,'Coral daylilies',blossom(true),m)
-  iris.grow(group,'Lagoon irises',blossom(true,true),m)
-  spike.grow(group,'Wind spires',spire(false),m)
-  oat.grow(group,'Sea oats',spire(true),m)
-  fern.grow(group,'Sword ferns',bracken(),m)
+  runners.grow(group,'길가 밤애기',specimen(cover,.109),m)
+  star.grow(group,'해접시와 별꽃',blossom(false),m)
+  cup.grow(group,'바람 양귀비',poppy(),m)
+  lily.grow(group,'산호 원추리',blossom(true),m)
+  iris.grow(group,'석호 붓꽃',blossom(true,true),m)
+  spike.grow(group,'바람 첨탑',spire(false),m)
+  oat.grow(group,'바다 귀리',spire(true),m)
+  fern.grow(group,'칼잎 고사리',bracken(),m)
 }
 
 export function growMeadow(w:World,small:boolean){
   const group=new Meadow(w.camera),soil=landSurface(w).height,room=nursery(w)
-  group.name='Wildflower meadows'
+  group.name='들꽃 초원'
   w.root.add(group)
   const runners=blades(w,group,small,soil,room)
   flowers(group,small,soil,runners,room)

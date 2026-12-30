@@ -25,39 +25,39 @@ export function hallVisit(job:string){
 
 export const hallLines:Record<string,{greeting:string,question:string,answer:string,close:string}>={
   'map painter':{
-    greeting:'Hold this corner for me? The whole coast keeps curling up.',
-    question:'Did you draw it from here?',
-    answer:'From the window, and from a boat. You need both to know where a reef ends.',
-    close:'I’ll hold this side steady.'
+    greeting:'이 모서리 좀 잡아 줄래? 해안선이 자꾸 말려 올라가서.',
+    question:'여기서 그린 거예요?',
+    answer:'창에서도, 배에서도 그렸어요. 산호초가 어디서 끝나는지 알려면 둘 다 필요하거든요.',
+    close:'이쪽은 내가 잡고 있을게요.'
   },
   bookbinder:{
-    greeting:'Two more minutes in this breeze and I can close the book.',
-    question:'Why out here?',
-    answer:'The glue dries flat. Down on the street every passing cart sprinkles a little grit between the pages.',
-    close:'I’ll let the breeze through.'
+    greeting:'이 바람에 2분만 더 있으면 책을 닫을 수 있어요.',
+    question:'왜 밖에서 해요?',
+    answer:'풀이 반듯하게 말라요. 길에서 하면 지나가는 수레마다 페이지 사이에 모래를 뿌리거든요.',
+    close:'바람이 지나가게 할게요.'
   },
   'tide recorder':{
-    greeting:'See these two rows? One is my tide watch. One is the turtle’s.',
-    question:'How does she mark a tide?',
-    answer:'One knock on the wharf with the end of her beak. If she’s early I come back here and check the moon tables.',
-    close:'I’ll listen for her knock.'
+    greeting:'이 두 줄이 보여요? 하나는 내 조수 기록, 하나는 거북이 기록이에요.',
+    question:'거북이는 조수를 어떻게 표시해요?',
+    answer:'부둣가를 부리 끝으로 한 번 두드려요. 거북이가 이르면 여기 돌아와서 달력과 맞춰 보죠.',
+    close:'그 노크 소리를 들으며 있을게요.'
   },
   'coastal pilot':{
-    greeting:'I can see the colour change in the channel from here.',
-    question:'What do you look for?',
-    answer:'A green seam in the blue. It moves a little every tide. I call down when it’s safe to leave.',
-    close:'I’ll look for the green.'
+    greeting:'여기서도 수로 색이 바뀌는 게 보여요.',
+    question:'뭘 보세요?',
+    answer:'파란 물속의 초록 이음매요. 조수마다 조금씩 움직이죠. 안전하면 아래로 소리쳐요.',
+    close:'초록색을 찾아볼게요.'
   },
   'lamp warden':{
-    greeting:'I’m counting the panes we’ll need before dusk.',
-    question:'Are any missing?',
-    answer:'Just one. A gull mistook its reflection for company. I’ve asked Jiro to cut a little star into the next one.',
-    close:'I hope the gull spots it.'
+    greeting:'해 지기 전에 필요한 유리창 개수를 세고 있어요.',
+    question:'빠진 게 있어요?',
+    answer:'하나요. 갈매기가 비친 제 모습을 친구로 착각했어요. 지로한테 다음 유리에 작은 별을 새겨 달라고 했죠.',
+    close:'갈매기가 그걸 보면 좋겠네요.'
   },
   'glass cutter':{
-    greeting:'I’m looking for the patch of sunlight that hits the arch at noon.',
-    question:'What will you put there?',
-    answer:'A little piece of amber glass. With any luck there’ll be a golden fish on the ground when people walk through.',
-    close:'I’ll look down at noon.'
+    greeting:'정오에 아치에 내리쬐는 햇살 자리를 찾고 있어요.',
+    question:'거기에 뭘 넣을 거예요?',
+    answer:'호박색 유리 조각이요. 운이 좋으면 사람들이 지나갈 때 바닥에 황금 물고기가 생길 거예요.',
+    close:'정오에 발밑을 볼게요.'
   }
 }

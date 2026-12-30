@@ -74,10 +74,10 @@ export function homePin(id:number):Place{
     return {id:'home',x:x+EXPANSE,z,label:name+'’s home',note:local[name].home}
   }
   const {home}=resident,{x,z}=entry[home],{level,site}=folkHomes[home]
-  const route=site>=4?'The front door faces the lane.':[
-    'Stay on the ground floor and follow the boards behind the stairs.',
-    'Climb one flight from the street and turn onto the gallery.',
-    'Climb one flight, cross the gallery and take the next stairs up.'
+  const route=site>=4?'정문은 골목을 향해 있어.':[
+    '1층에 머물며 계단 뒤 판자길을 따라가.',
+    '거리에서 한 층 올라가 회랑으로 돌아.',
+    '한 층 올라 회랑을 건너 다음 계단으로 올라가.'
   ][level]
   return {id:'home',x,z,label:name+'’s home',note:address(home)+' '+route}
 }

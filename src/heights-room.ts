@@ -106,7 +106,7 @@ export function teaCounter(h:Court){
     pot.egg(glaze(a,-.05),[.012,.012,.012],straw,6,3)
   }
   for(const y of [-.148,-.172])line(pot,arc(30,u=>glaze(u*TAU,y+.007*sin(10*u*TAU))),.005,deep,4)
-  mount(fixture,pot,'paint','Celadon teapot')
+  mount(fixture,pot,'paint','청자 주전자')
   const x=rim.x,t=rim.z
   // A turned saucer has a flat top and a thin outward bevel. This keeps
   // the rim shading stable at the low grazing angle from the bench.
@@ -118,12 +118,12 @@ export function teaCounter(h:Court){
   h.fine.ring([x,top+.146,t],up,.118,.009,tide,16,4)
   const pour=new Draw()
   line(pour,[[0,0,0],[0,-.217,0]],.015,honey,6)
-  const stream=mount(h.detail,pour,'paint','Falling tea',false)
+  const stream=mount(h.detail,pour,'paint','쏟아지는 차',false)
   stream.position.copy(rim)
   const cup=at(h.detail,[x,top+.095,t]),tea=new Draw()
   tea.egg([0,0,0],[.095,.008,.095],0xb35522,16,4)
-  mount(cup,tea,'paint','Amber infusion',false)
-  const state=h.action('heights-tea','Pour tea',[-.057,1.206,t],'burble',2.75,.514,2.26,true)
+  mount(cup,tea,'paint','호박빛 우림',false)
+  const state=h.action('heights-tea','차 따르기',[-.057,1.206,t],'burble',2.75,.514,2.26,true)
   h.motion.push((time,calm)=>{
     const a=time-state.start,fall=smooth(.64,.81,a)*smooth(1.96,1.75,a)
     fixture.rotation.z=(calm?-.31:-.63)*smooth(0,.78,a)*smooth(2.63,1.77,a)

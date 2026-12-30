@@ -57,9 +57,9 @@ function gardenBeds(field:Field,plan:ReturnType<typeof gardenPlan>,small:boolean
 
 export function windGardens(w:World,small:boolean,reduced:()=>boolean,crown:T.Texture){
   const group=new T.Group()
-  group.name='Wind gardens'
+  group.name='바람 정원'
   const grass=new T.Group()
-  grass.name='Wildflower verges'
+  grass.name='들꽃 길가'
   group.add(grass)
   w.root.add(group)
   const field={height:landSurface(w).height,biome:shelfBiome,edge:shelfClearance,pads:shelfPads}

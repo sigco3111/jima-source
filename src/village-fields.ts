@@ -42,9 +42,9 @@ function seedRattle(w:World,root:Group,f:Field,site:typeof fieldStops[number]){
     for(let k=-1;k<=1;k++)sprig(draw,offset(p,0,.143,0),q+k*.8,k?.113:.169,k?-.066:.013,.04,jade,k?0x7a942d:0xb0cb4a)
   }
   const rattle=material('paint')
-  mount(pivot,draw,rattle,'Dry seed pods')
+  mount(pivot,draw,rattle,'마른 씨앗 꼬투리')
   let angle=0,speed=0,pulse=0
-  w.addAction({anchor:spot,label:'Brush the seed pods',radius:.257,reach:2.24,
+  w.addAction({anchor:spot,label:'씨앗 꼬투리 털기',radius:.257,reach:2.24,
     use(){
       speed=speed>0?-2.85:2.85
       pulse=1
@@ -65,7 +65,7 @@ function seedRattle(w:World,root:Group,f:Field,site:typeof fieldStops[number]){
 /** Sunfold sits in the saddle between the two outcrops above Windwood. */
 export function villageFields(w:World,bounds:Boundaries,small:boolean,calm:()=>boolean,crown?:Texture):Update{
   const root=at(w.root)
-  root.name='Sunfold fields'
+  root.name='해살골 밭'
   const f=new Field(w.ground,small,crown)
   const pods=fieldStops.map(site=>{
     shelter(f,site)
@@ -85,7 +85,7 @@ export function villageFields(w:World,bounds:Boundaries,small:boolean,calm:()=>b
   bounds.extend(f.clearance())
   const {breeze,canopy}=f.finish(root)
   const view=groveHorizon(root,small?19:27,small?29:39,
-    m=>m.name==='Dry seed pods'?0:m.name==='Sunfold grain'?.144:.233,canopy)
+    m=>m.name==='마른 씨앗 꼬투리'?0:m.name==='해살골 곡식'?.144:.233,canopy)
   return (time,dt,eye)=>{
     const quiet=calm()
     breeze(time,quiet)

@@ -129,33 +129,33 @@ export const islandNames=['Nao','Isao','Rin','Kei'] as const
 export const studies:ReadonlyArray<{
   title:string, look:Look, second:number
 }>=[
-  {title:'Estuary keeper',look:baseA,second:7},
-  {title:'Research pilot',look:baseB,second:6},
-  {title:'Kite weaver',look:cartographer,second:2},
-  {title:'Weather reader',look:weatherObserver,second:4},
-  {title:'Bay runner',look:bayRunner,second:9},
+  {title:'하구지기',look:baseA,second:7},
+  {title:'탐사 키잡이',look:baseB,second:6},
+  {title:'연 짜는 사람',look:cartographer,second:2},
+  {title:'날씨 읽는 사람',look:weatherObserver,second:4},
+  {title:'만 달리기꾼',look:bayRunner,second:9},
   {
-    title:'Solo pilot',second:1,
+    title:'혼자 타는 키잡이',second:1,
     look:{body:1,width:.95,height:1,skin:0xe6a476,face:3,hair:3,hairColor:0x342636,
       eyes:0x613b2b,accessory:0,outfit:3,cloth:0xf3bc42,trim:0xe6642d},
   },
   {
-    title:'Shell tailor',second:4,
+    title:'조개 재단사',second:4,
     look:{body:0,width:1,height:1,skin:0xffcfaa,face:0,hair:0,hairColor:0x974128,
       eyes:0x70804a,accessory:2,outfit:0,cloth:0xc7492a,trim:0x127b80},
   },
   {
-    title:'Reed keeper',second:3,
+    title:'갈대지기',second:3,
     look:{body:1,width:1.05,height:1.05,skin:0xbe7858,face:1,hair:1,hairColor:0xbab6b5,
       eyes:0xaa610f,accessory:1,outfit:1,cloth:0x305e94,trim:0xe2a23f},
   },
   {
-    title:'Tide scribe',second:4,
+    title:'조수 기록관',second:4,
     look:{body:2,width:.95,height:1,skin:0x85523f,face:2,hair:2,hairColor:0x22243b,
       eyes:0x468b89,accessory:3,outfit:2,cloth:0xffda77,trim:0x427969},
   },
   {
-    title:'Rain courier',second:2,
+    title:'비 전령',second:2,
     look:{body:0,width:1,height:1.05,skin:0xf4c3a4,face:2,hair:4,hairColor:0x75482b,
       eyes:0x325c93,accessory:0,outfit:4,cloth:0xe8e5c8,trim:0x2a6f7e},
   },

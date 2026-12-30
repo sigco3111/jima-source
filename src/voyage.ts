@@ -57,7 +57,7 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
     s.margin=true
     if(turned)s.note=true
   })
-  const action=actions.find(a=>a.anchor.name==='Guide the guardian')!
+  const action=actions.find(a=>a.anchor.name==='수호자를 이끌기')!
   const steer=action.use
   const visible=action.enabled
   const helmLabel=action.label
@@ -71,7 +71,7 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
     passing.steer=0
     aside=undefined
     action.conversation=phase==='helm'
-    action.label=phase==='helm'?'Ride with Nao':helmLabel
+    action.label=phase==='helm'?'나오와 함께 타기':helmLabel
     s.elapsed=s.stall=wait=0
     road=[]
   }
@@ -84,67 +84,67 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
     voices.show({speaker:'Nao',resident:0,text,choices:choices.map(c=>c[0]),select:i=>choices[i]?.[1]?.()})
   }
   function leave():Reply{
-    if(s.phase==='meet'||s.phase==='return')return ['Show me the way',invite]
-    if(s.phase==='helm')return ['Ride to Haven',takeTrip]
-    return ['Thank you, Nao']
+    if(s.phase==='meet'||s.phase==='return')return ['길을 알려 줘',invite]
+    if(s.phase==='helm')return ['헤이븐으로 가기',takeTrip]
+    return ['고마워요, 나오']
   }
   function bells(){
-    ask('Three bells in Haven. Ring them in order and a light skims the water, all the way to the far bank. You can see it even in the fog.',
-      s.note?['Wave, wing, sun.']:['Which order?',()=>ask('Turn over the folded chart on Momo’s bench. I drew the marks there in case I ever had to ring them in a hurry.',
-        ['I’ll look'],leave())],leave())
+    ask('헤이븐에 종이 세 개 있어. 차례로 울리면 빛이 물 위를 스쳐 건너편 둑까지 간다. 안개 속에서도 보인다.',
+      s.note?['Wave, wing, sun.']:['무슨 순서야?',()=>ask('모모 벤치에 접힌 도표를 펼쳐 봐. 급히 울려야 할 때를 대비해 표시를 그려 뒀어.',
+        ['찾아볼게요'],leave())],leave())
   }
   function sailLoft(){
     if(lit()){
-      ask('Kei makes our sails. I saw the light sweep the bay and heard all three bells. Whoever rang them gave Kei a way through that mist.',
-        ['I rang them',()=>ask('You did? Oh, thank you. I’ve been out on that water when all you can see is the end of your own oar.',leave())],leave())
+      ask('게이가 우리 돛을 만들어. 빛이 만을 훑고 종 세 개가 다 들렸어. 울린 사람이 게이에게 안개를 뚫을 길을 준 거야.',
+        ['내가 울렸어요',()=>ask('그랬어? 아, 고마워. 자기 노 끝만 보이는 물에서 나도 헤엄쳐 본 적 있어.',leave())],leave())
       return
     }
-    ask('Kei makes our sails. When the mist comes down, even Kei can miss the turn for home. See that bank of white over the bay?',
-      ['How can I help?',bells],leave(),['I’ll keep a lookout'])
+    ask('게이가 우리 돛을 만들어. 안개가 내려오면 게이도 집으로 가는 굽이를 놓칠 수 있어. 만 위로 하얗게 깔린 게 보여?',
+      ['어떻게 도와줄까?',bells],leave(),['내가 지켜볼게요'])
     worry=.94
   }
   function kei():Reply{
-    return [lit()?'Who was the light for?':'Is anyone still out there?',sailLoft]
+    return [lit()?'그 빛은 누구를 위한 거였어?':'아직 밖에 있는 사람이 있어?',sailLoft]
   }
   function families(){
     s.history=true
-    ask('Haven’s our village. Gran could name every family by the flowers in their windows. I wish I could ask her what to do when a stranger comes ashore.',
-      ['Has it happened before?',()=>ask('Nobody here remembers it. Isao keeps the watch books. Maybe there’s something in the oldest one.',
-        kei(),leave(),['I need a moment'])],
+    ask('헤이븐이 우리 마을이야. 할머니는 집집마다 창가의 꽃으로 가족을 다 알아보셨어. 낯선 사람이 떠밀려 오면 어떻게 할지 물어보고 싶어.',
+      ['전에도 이런 일이 있었어?',()=>ask('여기선 아무도 기억 못 해. 이사오가 관측 장부를 맡고 있어. 제일 오래된 장부에 뭔가 있을지도.',
+        kei(),leave(),['잠깐만'])],
       kei(),leave())
   }
   function jacket():Reply{
-    return [s.personal?'About Gran’s drawings…':'You know this jacket?',more]
+    return [s.personal?'할머니 그림에 대해서…':'이 재킷을 알아?',more]
   }
   function more(){
     const again=s.personal
     s.personal=true
-    ask(again?'My gran used to draw those jackets on scraps of sailcloth. I’d ask for a little boat under each one. She always drew the two blue stitches first.':
-      'My gran used to draw those jackets for me. I thought she’d made up that colour. Wait. Even the two blue stitches by the buckle are there.',
-      ['Who lives here?',families],kei(),reunion()?familyName():leave())
+    ask(again?'할머니가 돛천 조각에 그런 재킷을 그리곤 하셨어. 난 그 밑에 작은 배를 그려 달라고 했지. 늘 파란 실 두 코를 먼저 그리셨어.':
+      '할머니가 나를 위해 그런 재킷을 그려 주셨어. 그 색은 지어낸 줄 알았어. 잠깐. 버클 옆 파란 실 두 코까지 있네.',
+      ['여기 누가 살아?',families],kei(),reunion()?familyName():leave())
     worry=.54
   }
   function familyName():Reply{
-    return [s.shared?'More about Yui':'I found a name',familyBook]
+    return [s.shared?'유이에 대해 더':'이름을 찾았어',familyBook]
   }
   function familyBook(){
     if(!reunion())return
     const again=s.shared
     s.shared=true
-    ask(again?'Yui. I keep saying it to myself. Will you tell me a little more about her?':
-      'Yui. Your best friend left that red handprint? I used to fit my fingers inside hers and wish I knew her name. What was she like?',
-      ['She fixed everything',()=>ask(s.personal?
-        'Even that buckle of yours. Gran copied the drawing from the first page of our family book. I want to put a picture of us on the last.':
-        'Then I know where Gran got it. She stitched our family book back together so many times it barely shuts. There’s still room for a picture of us.',
-        ['Let’s take one together'])],
-      ['She hated being in photos',()=>ask('Oh, that runs in the family. All right. One picture. You and me, and Momo if she’ll hold still.',
-        ['I’ll stand beside you'])],
-      ['I miss her',()=>ask('Sit with me a minute. You can tell me about your best friend, and I’ll tell you what became of her family.',
-        ['I’d like that'])])
+    ask(again?'유이. 자꾸 혼자 되뇌게 돼. 조금 더 얘기해 줄래?':
+      '유이. 네 가장 친한 친구가 그 붉은 손자국을 남겼다고? 난 그 손에 내 손가락을 맞춰 보며 이름을 알고 싶어 했어. 어떤 사람이었어?',
+      ['무엇이든 고쳐 줬어',()=>ask(s.personal?
+        '네 버클까지도. 할머니가 우리 가족 책 첫 페이지에서 그 그림을 베꼈어. 마지막 페이지엔 우리 사진을 넣고 싶어.':
+        '그럼 할머니가 어디서 얻었는지 알겠네. 우리 가족 책은 꿰매고 꿰매서 이제 겨우 닫혀. 우리 사진 넣을 자리는 아직 있어.',
+        ['같이 한 장 찍자'])],
+      ['사진 찍히는 걸 싫어했어',()=>ask('아, 그건 집안 내력이네. 좋아. 한 장만. 너와 나, 모모가 가만히 있어 준다면 셋이서.',
+        ['네 옆에 설게'])],
+      ['보고 싶어',()=>ask('잠깐 같이 앉아. 가장 친한 친구 얘기를 들려주면, 그 가족이 어떻게 됐는지 내가 알려 줄게.',
+        ['좋아'])])
   }
   function shell(){
-    ask('She grew every plank. When I was small, all she had was a little roof to keep the rain off. I made the quilt. Badly.',
-      leave(),jacket(),['Stay here a while'])
+    ask('널빤지를 전부 자기가 키웠어. 내가 어릴 땐 비를 피할 작은 지붕뿐이었어. 이불은 내가 만들었는데, 솜씨가 형편없었지.',
+      leave(),jacket(),['여기서 좀 쉬어'])
   }
   function invite(){
     if(s.phase!=='meet'&&s.phase!=='return')return
@@ -156,14 +156,14 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
     const eye=w.camera.position
     const [u,v]=home.local(eye.x,eye.z)
     if(!cabinLevel(u,v)||v>HOME.deck){
-      hint('Come inside and talk to Nao')
+      hint('안으로 들어가 나오와 얘기해')
       return
     }
     s.rides++
     shift('crossing')
     steer()
     pilot.desired=halt
-    hint('Nao is steering. You can walk around the cabin.',5)
+    hint('나오가 키를 잡고 있어. 선실을 둘러봐도 돼.',5)
   }
   // Save-isolated ride preview. Start from Nao's real helm position,
   // then run the same boarding action, controls and mooring as the story.
@@ -184,29 +184,29 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
     steer()
   }
   function offer(talking=false){
-    const choices:Reply[]=[['Ride to Haven',takeTrip],['Not yet']]
-    if(talking)choices.push(reunion()?['Can we talk first?',()=>ask('Of course. Momo can wait. What’s on your mind?',familyName(),jacket(),leave())]:jacket())
-    ask('Come up beside me. I’ll steer us to Haven. You’re free to look around the cabin while we go. Ready?',
+    const choices:Reply[]=[['헤이븐으로 가기',takeTrip],['아직은 안 돼']]
+    if(talking)choices.push(reunion()?['먼저 얘기해도 돼?',()=>ask('그럼. 모모는 기다릴 수 있어. 무슨 생각이야?',familyName(),jacket(),leave())]:jacket())
+    ask('내 옆으로 올라와. 헤이븐까지 내가 키를 잡을게. 가는 동안 선실을 둘러봐도 돼. 준비됐어?',
       ...choices)
   }
   function underway(){
     if(s.phase==='arrive'){
-      ask(berthed(pilot)?'There’s the bridge. Give her a moment to fold her legs, then you can try the pearl yourself.':
-        'She’s feeling for a safe spot. Once she settles we can try again.', ['I’ll wait'])
+      ask(berthed(pilot)?'저기 다리야. 다리를 접을 시간을 조금 주고, 그다음 진주를 직접 만져 봐.':
+        '안전한 자리를 더듬는 중이다. 자리를 잡으면 다시 해 보자.', ['기다릴게'])
     }else if(pilot.at.x<32){
-      ask('Feel that under your feet? Bend your knees a little and let her do the work.',
-        ['How do you steer?',()=>ask('A light touch on the pearl. She’ll let you guide her once I’ve brought us into Haven.', ['I’ll wait my turn'])],
-        ['Did you make the quilt?',()=>ask('I did. See that crooked seam? I tried to sew it while she walked.', ['I can see why'])])
+      ask('발밑에 느껴져? 무릎을 살짝 굽히고 모모가 하게 두면 돼.',
+        ['어떻게 조종해?',()=>ask('진주를 살짝 만지면 돼. 내가 헤이븐으로 데려가면 네가 이끌 수 있을 거야.', ['차례를 기다릴게'])],
+        ['이불은 네가 만든 거야?',()=>ask('그랬어. 저 삐뚤어진 이음매 보여? 모모가 걷는 동안 꿰매 보려고 했어.', ['왜 그랬는지 알겠어'])])
     }else if(pilot.at.x<51){
-      ask('Here’s my favourite bend. As a girl I’d lean right up to the glass and pretend we were sailing.',
-        ['Can we get out on the water?',()=>ask('Follow the market lane down to the wharf. Look for a boat with a very long neck.', ['A neck? I’ll look'])],
-        ['I’ll look out the window'])
+      ask('내가 제일 좋아하는 굽이야. 어릴 땐 창에 바짝 붙어서 우리가 항해하는 척했어.',
+        ['물 위로 나갈 수 있어?',()=>ask('시장 골목을 따라 부두로 내려가. 목이 아주 긴 배를 찾아봐.', ['목이? 찾아볼게'])],
+        ['창밖을 볼게'])
     }else{
-      ask('Momo likes to turn around before she kneels. That way the first thing you see from the steps is the road home.',
-        lit()?kei():[s.note?'What are the bells on your chart?':'Where should I go first?',()=>ask(
-          s.note?'Over the bridge. Ring the bells the way I drew them. A wave, a wing and the sun.':
-          'Over the bridge to the bells. Turn over the chart on the bench here if you’d like to see the order.', ['Thank you, Nao'])],
-        ['I’ll watch her turn'])
+      ask('모모는 무릎을 굽히기 전에 몸을 돌리는 걸 좋아해. 그래야 계단에서 제일 먼저 집으로 가는 길이 보이거든.',
+        lit()?kei():[s.note?'도표의 종들은 뭐야?':'어디부터 가면 좋을까?',()=>ask(
+          s.note?'다리 건너. 내가 그린 대로 종을 울려. 물결, 날개, 그리고 해.':
+          '다리 건너 종까지. 순서를 보고 싶으면 여기 벤치에 놓인 도표를 펼쳐 봐.', ['고마워요, 나오'])],
+        ['도는 걸 볼게'])
     }
   }
   action.use=()=>{
@@ -219,44 +219,44 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
     }
     manual()
   }
-  const hello=actions.find(a=>a.anchor.name==='Greet Momo')
+  const hello=actions.find(a=>a.anchor.name==='모모에게 인사하기')
   if(hello){
     const pat=hello.use
     hello.use=()=>{s.pet=true;pat()}
   }
   function landing(){
-    if(reunion())return s.shared?'I still want to hear about Yui. I’ve got a whole book of names, and you knew her.':
-      'You’ve got that look Gran used to get when she found something in the old pages. What did you find?'
-    if(!atHaven(GUARD.x,GUARD.z))return 'Your hands are steadier than mine were. Tap the pearl again if you like. Momo knows the way back to the beach.'
-    return lit()?'There, beyond the stone bridge. See the light from the terrace? I can breathe a little easier now.':
-      'There, beyond the stone bridge. That’s Haven. The path at the foot of the back steps winds through the flowers. It’ll take you to the bells.'
+    if(reunion())return s.shared?'아직 유이 얘기가 듣고 싶어. 난 이름 책을 한 권 갖고 있고, 넌 유이를 알았잖아.':
+      '할머니가 오래된 페이지에서 뭔가 찾았을 때 하던 표정이야. 뭘 찾았어?'
+    if(!atHaven(GUARD.x,GUARD.z))return '네 손이 내 손보다 안정됐어. 원하면 진주를 다시 눌러. 모모는 해변으로 돌아가는 길을 알아.'
+    return lit()?'저기, 돌다리 건너. 테라스에서 나오는 빛 보여? 이제 좀 숨이 쉬어진다.':
+      '저기, 돌다리 건너가 헤이븐이야. 뒷계단 아래 길이 꽃 사이로 이어져. 종까지 데려다줄 거야.'
   }
   function greeting(ready:boolean){
     if(s.met===1){
       // Ask just one question. A short yes can only answer the offer,
       // never double as a reply about whether the visitor is hurt.
-      const ride=ready?' Would you like a ride into Haven?':' Are you all right?'
-      if(lit())return 'I know every face in Haven. You’re new here. I’m Nao. There’s something about that life jacket…'+ride
-      if(s.pet)return 'Momo, you found someone! Easy now. I’m Nao. I’ve never met anyone from outside Haven. That life jacket…'+ride
-      if(s.margin)return 'You found my chart! I’m Nao. I thought I knew everyone in Haven. That life jacket looks familiar.'+ride
-      return 'Oh, you’re soaked. Here, take my hand. I’m Nao. That’s Momo. I know every face in Haven. Only your jacket looks familiar.'+ride
+      const ride=ready?' 헤이븐까지 태워 줄까?':' 괜찮아?'
+      if(lit())return '헤이븐 얼굴은 다 알아. 넌 처음이네. 난 나오야. 그 구명조끼엔 뭔가 있어…'+ride
+      if(s.pet)return '모모, 누굴 찾았어! 천천히. 난 나오야. 헤이븐 밖에서 온 사람은 처음 만나. 그 구명조끼…'+ride
+      if(s.margin)return '내 도표를 찾았구나! 난 나오야. 헤이븐 사람은 다 아는 줄 알았어. 그 구명조끼가 익숙해 보여.'+ride
+      return '어머, 흠뻑 젖었네. 자, 손 잡아. 난 나오야. 저건 모모고. 헤이븐 얼굴은 다 알아. 네 재킷만 익숙해 보여.'+ride
     }
-    if(!ready)return 'I’ll be here by the salve flowers. We can go together once Momo gets back.'
-    if(s.delivered)return 'Momo’s ready when you are. Would you like another ride into Haven?'
-    return 'Momo’s ready when you are. Would you like a ride into Haven?'
+    if(!ready)return '난 연고 꽃 옆에 있을게. 모모가 돌아오면 같이 가자.'
+    if(s.delivered)return '준비되면 모모가 갈 거야. 헤이븐까지 한 번 더 태워 줄까?'
+    return '준비되면 모모가 갈 거야. 헤이븐까지 태워 줄까?'
   }
   function converse(){
     if(s.phase==='helm'){offer(true);return}
     if(s.phase==='lead'||s.phase==='jump'||s.phase==='climb'){
-      ask('Let me through and follow me up. The first step is a little high. Take a short run at it.', ['I’ll follow'])
+      ask('비켜 줄게, 따라 올라와. 첫 계단이 조금 높아. 짧게 뛰어 봐.', ['따라갈게'])
       return
     }
     if(s.phase==='arrive'||s.phase==='crossing'){underway();return}
     const found=reunion()
     if(s.phase==='moored'){
       ask(landing(),
-        ['Tell me about home',()=>ask('I got caught in the rain as a kid. I asked a little forest creature if I could sit under her roof. We’ve both grown a bit since then.', ['Thank you, Nao'])],
-        found?familyName():jacket(),found?jacket():['See you outside'])
+        ['집 얘기 좀 해 줘',()=>ask('어릴 때 비를 맞은 적이 있어. 작은 숲속 생물에게 그 지붕 밑에 앉아도 되냐고 물었지. 그 뒤로 우리 둘 다 좀 컸어.', ['고마워요, 나오'])],
+        found?familyName():jacket(),found?jacket():['밖에서 볼게'])
       return
     }
     const ready=gait.resting&&pilot.mode==='idle'
@@ -266,8 +266,8 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
       shift('meet')
     }
     s.met++
-    ask(greeting(ready),ready?['Take me to Haven',invite]:['I’ll wait for Momo'],
-      found?jacket():['That house is alive?',shell],found?familyName():jacket())
+    ask(greeting(ready),ready?['헤이븐으로 데려가 줘',invite]:['모모를 기다릴게'],
+      found?jacket():['그 집이 살아 있어?',shell],found?familyName():jacket())
     if(s.met===1)surprise=1
   }
 
@@ -299,7 +299,7 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
       shift('return')
       return
     }
-    hint('Follow the beach to Momo’s steps')
+    hint('해변을 따라 모모 계단까지')
   }
   function gather(){
     shift('gather')
@@ -400,11 +400,11 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
       // The route can end at a nearby free cell while the visitor is on
       // the jump mark. Signal the obstruction even before Nao reaches it.
       if(apart(eye,p)<.89){
-        hint('Step back to let Nao jump',.4)
+        hint('물러나 나오가 뛰게 하기',.4)
       }
       if(approach(dt,p,1.581)){
         if(here<.89||Math.abs(u)<.66&&v>HOME.end-.95&&v<HOME.end+1.3){
-          hint('Step back to let Nao jump',.4)
+          hint('물러나 나오가 뛰게 하기',.4)
         }else{
           nao.turn(HOME.angle+PI,dt)
           if(abs(shortest(HOME.angle+PI-nao.angle))<.12){
@@ -415,7 +415,7 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
       }
       if(s.stall>.45&&here<1.4){
         nao.pace*=exp(-dt*15)
-        hint('Step aside to let Nao through',.4)
+        hint('비켜서 나오가 지나가게 하기',.4)
       }
     }
     // While waiting on the beach she can step out of a walking line.
@@ -465,7 +465,7 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
       const [px,pz]=home.local(eye.x,eye.z)
       const ahead=cabinLevel(px,pz)&&hypot(px-indoor.x,pz-indoor.z)<.8&&pz<indoor.z
       if(!ahead)s.climb+=dt
-      else hint('Make room for Nao',.36)
+      else hint('나오 자리 만들기',.36)
       const v=Math.max(-.953,HOME.end-.165-s.climb*1.19)
       const u=-.826*smooth(1.36,-.826,v)
       point(u,v,v<=HOME.deck?HOME.y:treadAt(v))
@@ -473,7 +473,7 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
       nao.turn(follow,dt,3.5)
       if(v<=-.953){
         shift('helm')
-        hint('Join Nao at the pearl',5.5)
+        hint('진주 옆 나오에게 가기',5.5)
       }
     }
     nao.pose(worldTime,dt,undefined,0,0,0,0,contact)
@@ -491,12 +491,12 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
       if(s.rides>0&&berthed(pilot)){
         s.delivered=true
         shift('moored')
-        hint('Welcome to Haven. You can guide Momo at the pearl now.',4.42)
+        hint('헤이븐에 온 걸 환영해. 이제 진주에서 모모를 이끌 수 있어.',4.42)
       }else{
         // A blocked route can kneel at an earlier safe spot. Let Nao
         // resume from there rather than counting it as a completed ride.
         shift('helm')
-        hint('Talk to Nao to continue to Haven')
+        hint('나오와 얘기해 헤이븐으로 계속')
       }
     }
     const steering=+(s.phase==='crossing'||s.phase==='arrive')
@@ -532,7 +532,7 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
       if(s.stall>=1.8||s.elapsed>travelLimit){
         pilot.release()
         shift('arrive')
-        hint('Momo is finding a place to rest')
+        hint('모모가 쉴 자리를 찾는 중')
       }
     }
   }
@@ -606,7 +606,7 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
     if(s.rides<=0)s.delivered=false
     if(s.phase==='moored'&&!s.delivered)shift('helm')
     action.conversation=s.phase==='helm'
-    action.label=action.conversation?'Ride with Nao':helmLabel
+    action.label=action.conversation?'나오와 함께 타기':helmLabel
     if(s.phase==='away')return
     nao.place(p.x,p.z,p.angle,p.y)
     nao.stride=p.stride
@@ -624,7 +624,7 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
   }
   function prompt(focused=false){
     if(voices.active)return ''
-    if(pilot.mode==='back')return 'Momo is finding safe footing'
+    if(pilot.mode==='back')return '모모가 안전한 발디딤을 찾는 중'
     const [u,v]=home.local(observer.x,observer.z)
     const onBoard=cabinLevel(u,v)
     // A visitor on the sand needs the jump even if Nao boarded first.
@@ -634,18 +634,18 @@ export function voyage(w:World,bounds:Boundaries,gait:Gait,voices:Voices,actions
     // the escort cue and give her room to cross the landing first.
     if(focused&&(s.phase==='meet'||s.phase==='return'||s.phase==='helm'||s.phase==='crossing'||s.phase==='arrive'))return ''
     if(worldTime<hideNotice){
-      if(onBoard&&notice==='Join Nao at the pearl'&&v<1.93)return ''
+      if(onBoard&&notice==='진주 옆 나오에게 가기'&&v<1.93)return ''
       if(!(onBoard&&notice===firstStep))return notice
     }
     if(!focused&&onBoard&&v<1.93&&!s.delivered&&['away','return','meet'].includes(s.phase))
-      return 'Meet Nao by the rear steps before guiding Momo'
-    if(s.phase==='lead'&&(!focused||s.elapsed<6))return 'Follow Nao to Momo’s rear steps'
-    if(s.phase==='moored'&&s.elapsed>4.5&&s.elapsed<10&&atHaven(GUARD.x,GUARD.z)&&onBoard)return 'Take the rear steps and follow the path to the stone bridge'
+      return '모모를 이끌기 전에 뒷계단에서 나오를 만나기'
+    if(s.phase==='lead'&&(!focused||s.elapsed<6))return '나오를 따라 모모 뒷계단으로'
+    if(s.phase==='moored'&&s.elapsed>4.5&&s.elapsed<10&&atHaven(GUARD.x,GUARD.z)&&onBoard)return '뒷계단을 올라 길을 따라 돌다리로'
     if(s.phase==='meet'&&s.met===0&&s.elapsed>.3&&s.elapsed<5.5){
-      if(onBoard)return 'Someone is calling from the steps…'
-      if(apart(nao,observer)<7)return 'Nao   ·   Are you all right?'
+      if(onBoard)return '계단에서 누가 부르고 있어…'
+      if(apart(nao,observer)<7)return '나오   ·   괜찮아?'
     }
-    if(s.phase==='return'&&s.call>0&&s.elapsed<7&&apart(nao,observer)<6)return 'A voice on the path…'
+    if(s.phase==='return'&&s.call>0&&s.elapsed<7&&apart(nao,observer)<6)return '길에서 들리는 목소리…'
     if(atWake&&!focused&&s.elapsed>=12&&s.elapsed<18)return firstLook
     return ''
   }

@@ -1,11 +1,11 @@
 /** 100STYLE, Followed_ID.bvh, frames 537–657. See THIRD_PARTY.md. */
 export const attentionCredit = {
   title: 'The 100STYLE Dataset – Followed_ID',
-  author: 'Ian Mason, Sebastian Starke and Taku Komura',
+  author: '이안 메이슨, 세바스찬 스타르케, 타쿠 코무라',
   source: 'https://zenodo.org/records/8127870',
   project: 'https://www.ianxmason.com/100style/',
   license: 'https://creativecommons.org/licenses/by/4.0/',
-  changes: 'JIMA isolated a planted look behind, removed stance drift and fitted a smaller, mirrorable glance with independent hip, chest and head timing.'
+  changes: 'JIMA는 뒤쪽에 심어진 시선을 분리하고 자세 흔들림을 없애, 골반·가슴·머리 타이밍이 독립적인 작고 대칭 가능한 곁눈질로 맞췄다.'
 } as const
 
 export const attentionDuration=2

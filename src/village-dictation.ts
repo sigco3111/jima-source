@@ -48,15 +48,15 @@ export function createDictation({status,result,change}:Callbacks){
       if(!offer||!api.install)return
       if(Date.now()>confirmUntil){
         confirmUntil=Date.now()+8000
-        return status('Tap again to install English dictation on this device.')
+        return status('다시 눌러 이 기기에 영어 받아쓰기를 설치하세요.')
       }
       confirmUntil=0
       const install=current=new AbortController()
       change(false,true)
-      status('Installing English dictation…')
+      status('영어 받아쓰기 설치 중…')
       // The browser owns the download. Cancelling restores the keyboard
       // and discards a late install result without starting the microphone.
-      const timeout=setTimeout(()=>{cancel();status('Select the microphone to check again.')},60000)
+      const timeout=setTimeout(()=>{cancel();status('마이크를 선택해 다시 확인하세요.')},60000)
       install.signal.onabort=()=>clearTimeout(timeout)
       void (async()=>{
         let ok=false
@@ -64,7 +64,7 @@ export function createDictation({status,result,change}:Callbacks){
         catch{ /* A declined language pack leaves the keyboard available. */ }
         if(install.signal.aborted)return
         cancel()
-        status(ok&&ready?'Tap the microphone to speak.':'Dictation unavailable. You can still type.')
+        status(ok&&ready?'마이크를 눌러 말하세요.':'받아쓰기를 쓸 수 없습니다. 직접 입력해도 됩니다.')
       })()
       return
     }
@@ -73,7 +73,7 @@ export function createDictation({status,result,change}:Callbacks){
     try{
       const reader=new api()
       reader.processLocally=true
-      if(reader.processLocally!==true)return close('On-device dictation unavailable.')
+      if(reader.processLocally!==true)return close('기기 내 받아쓰기를 쓸 수 없습니다.')
       reader.lang=options.langs[0]
       reader.continuous=reader.interimResults=true
       let quiet=0,deadline=0,words='',send=false,stopping=false,final=false
@@ -84,8 +84,8 @@ export function createDictation({status,result,change}:Callbacks){
         clearTimeout(quiet)
         clearTimeout(deadline)
         change(false,true)
-        status('Finishing dictation…')
-        deadline=setTimeout(()=>close('Dictation timed out. Try typing your reply.'),4000)
+        status('받아쓰기 마무리 중…')
+        deadline=setTimeout(()=>close('받아쓰기 시간이 초과됐습니다. 답변을 입력해 보세요.'),4000)
         try{reader.stop()}catch{cancel()}
       }
       finish=()=>stop(false)
@@ -101,7 +101,7 @@ export function createDictation({status,result,change}:Callbacks){
         if(signal.aborted||stopping)return
         clearTimeout(deadline)
         deadline=setTimeout(finish,12000)
-        status('Listening on this device… Pause for 3 seconds to send, or stop to edit.')
+        status('이 기기에서 듣는 중… 3초 멈추면 보내고, 멈추면 고칠 수 있습니다.')
       }
       reader.onresult=({results})=>{
         if(signal.aborted)return
@@ -111,20 +111,20 @@ export function createDictation({status,result,change}:Callbacks){
         clearTimeout(quiet)
         if(words&&!stopping)quiet=setTimeout(()=>stop(true),3000)
       }
-      reader.onerror=e=>close(e.error==='not-allowed'?'Microphone access denied. You can still type.':
-        e.error==='no-speech'?'No speech detected. Try again or type your reply.':'Dictation unavailable. You can still type.')
+      reader.onerror=e=>close(e.error==='not-allowed'?'마이크 접근이 거부됐습니다. 직접 입력해도 됩니다.':
+        e.error==='no-speech'?'말소리가 감지되지 않았습니다. 다시 하거나 답변을 입력하세요.':'받아쓰기를 쓸 수 없습니다. 직접 입력해도 됩니다.')
       reader.onend=()=>{
         if(signal.aborted)return
         if(document.hidden)return cancel()
-        if(!words)return close('No speech detected. Try again or type your reply.')
+        if(!words)return close('말소리가 감지되지 않았습니다. 다시 하거나 답변을 입력하세요.')
         cancel()
         result(words,send&&final)
       }
-      deadline=setTimeout(()=>close('Microphone request timed out.'),30000)
+      deadline=setTimeout(()=>close('마이크 요청 시간이 초과됐습니다.'),30000)
       change(true,false)
-      status('Waiting for microphone access…')
+      status('마이크 접근을 기다리는 중…')
       reader.start()
-    }catch{close('On-device dictation unavailable. You can still type.')}
+    }catch{close('기기 내 받아쓰기를 쓸 수 없습니다. 직접 입력해도 됩니다.')}
   }
   return {start,finish:()=>finish(),cancel,available}
 }

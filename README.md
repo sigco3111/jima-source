@@ -1,86 +1,111 @@
 <p align="center">
-  <a href="https://itchson.github.io/jima/"><img src="docs/images/jima-title.webp" width="100%" alt="Play JIMA. A little wooden house rests on the back of a giant crab by the sea."></a>
+  <a href="https://sigco3111.github.io/jima-source/"><img src="docs/images/jima-title.webp" width="100%" alt="바다 위 거대한 게의 등에 올려진 작은 목조 주택, 지마의 타이틀 아트."></a>
 </p>
 
-<h1 align="center">JIMA</h1>
+<h1 align="center">지마 · JIMA 한국어판</h1>
 
 <p align="center">
-  <strong>A first-person island mystery by <a href="https://x.com/itchson">itchson</a></strong><br>
-  <a href="https://itchson.github.io/jima/"><strong>Play in your browser ↗</strong></a> &nbsp; · &nbsp;
-  <a href="#first-steps">First steps</a> &nbsp; · &nbsp;
-  <a href="#run-locally">Run locally</a> &nbsp; · &nbsp;
-  <a href="#inside-the-game">Inside the game</a>
+  <strong><a href="https://x.com/itchson">itchson</a>이 만든 1인칭 섬 미스터리, 한국어판</strong><br>
+  <a href="https://sigco3111.github.io/jima-source/"><strong>브라우저에서 플레이 ↗</strong></a> &nbsp; · &nbsp;
+  <a href="#시작하기">시작하기</a> &nbsp; · &nbsp;
+  <a href="#직접-실행하기">직접 실행하기</a> &nbsp; · &nbsp;
+  <a href="#게임-안에서">게임 안에서</a> &nbsp; · &nbsp;
+  <a href="#기술-상세">기술 상세</a>
 </p>
 
-You set out from Okinawa to photograph a creature no one can name. A storm takes your boat. When you wake on a strange shore, the first house you find is breathing.
+> **비공식 한국어판입니다.** 원작 *JIMA*는 itchson이 만들었고, 코드는 MIT 라이선스로 공개되어 있습니다. 영상·음악·그림·스토리 등 원작 미디어의 권리는 원작자에게 있으며, 이 저장소는 원작을 한국어로 번역해 플레이할 수 있게 한 비공식판입니다. 원작자 요청이 있으면 저장소를 비공개로 전환합니다. 원문 README는 [README.en.md](README.en.md)에 그대로 보존했습니다.
 
-Her name is Momo. Ask Nao for a lift to Haven and climb aboard. While she steers, walk around the cabin. Look out the window as the coast slips past. Take a closer look at the chart on the bench.
+오키나와에서 배를 타고, 아무도 이름 붙이지 못한 생물을 찍으러 나섰다가 폭풍에 휩쓸립니다. 낯선 해변에서 눈을 떴을 때 처음 만난 집은… 숨을 쉬고 있습니다.
+
+그 집의 이름은 모모. 나오에게 부탁해 헤이븐까지 올라타면, 나오가 키를 잡는 동안 선실을 거닐 수 있습니다. 창밖으로 해안이 흘러가고, 벤치 위에는 접힌 도표가 놓여 있습니다.
 
 <p align="center">
-  <img src="docs/images/cabin-glow.webp" width="49%" alt="The view through the curved wooden window of Momo’s lantern-lit cabin.">
-  <img src="docs/images/haven-lane.webp" width="49%" alt="A sunlit lane through Haven, with a waterfall and a house spanning the road.">
-  <br><sub>Inside Momo’s cabin &nbsp; · &nbsp; The road through Haven</sub>
+  <img src="docs/images/cabin-glow.webp" width="49%" alt="등잔 불빛이 비치는 모모의 굽은 나무 창 너머 풍경.">
+  <img src="docs/images/haven-lane.webp" width="49%" alt="폭포와 길을 가로지르는 집이 있는, 햇살 드는 헤이븐 골목.">
+  <br><sub>모모의 선실 &nbsp; · &nbsp; 헤이븐으로 가는 길 &nbsp; (원작 자료)</sub>
 </p>
 
-Nobody in Haven remembers the last time a stranger washed ashore. Find out what the people here know, what they’ve forgotten, and why someone on this island was looking for a way home long before you arrived.
+헤이븐 사람 중 누구도 마지막으로 낯선 사람이 떠밀려 온 때를 기억하지 못합니다. 이 사람들이 무엇을 알고 무엇을 잊었는지, 그리고 왜 이 섬의 누군가가 나보다 훨씬 오래전부터 집으로 가는 길을 찾고 있었는지 알아내야 합니다.
 
-## First steps
+## 시작하기
 
-[Open the game](https://itchson.github.io/jima/) in a browser with WebGL 2 and hardware acceleration. For a first visit, try a desktop, a mouse and headphones. On a phone, turn to landscape and drag on the left to move or the right to look.
+[게임 열기](https://sigco3111.github.io/jima-source/) — WebGL 2와 하드웨어 가속이 켜진 브라우저가 필요합니다. 처음이라면 데스크톱에서 마우스와 헤드폰을 권합니다. 휴대폰에서는 화면을 가로로 돌리고, 왼쪽을 끌어 이동하고 오른쪽을 끌어 시점을 돌립니다.
 
-| Action | Keyboard and mouse |
+| 동작 | 키보드·마우스 |
 | --- | --- |
-| Look around | Click the scene, then move the mouse. Hold right click or **Q** to zoom. |
-| Move | **WASD** to walk, **Shift** to run, **Space** to jump |
-| Talk | Approach someone and press **E**. Choose a reply or type your own and press **Enter**. |
-| Interact with objects | **E** or left click |
-| Field journal and map | **B** |
-| Camera and postcards | **C** in the world or journal. Save a picture as a PNG. |
-| Pause, settings and save slots | **P** |
-| Sound | **M** to mute |
-| Opening film | **C** for captions, **K** or **Esc** to skip. The opening contains flashes and sudden motion. |
+| 둘러보기 | 장면을 클릭한 뒤 마우스를 움직입니다. 오른쪽 클릭이나 **Q**를 누르고 있으면 확대 |
+| 이동 | **WASD** 걷기, **Shift** 달리기, **Space** 점프 |
+| 대화 | 다가가서 **E**. 추천 답변을 고르거나 직접 입력하고 **Enter** |
+| 사물 조작 | **E** 또는 왼쪽 클릭 |
+| 현장 일지·지도 | **B** |
+| 사진기·엽서 | 세계에서 **C**, 또는 일지 안에서. 사진은 PNG로 저장 |
+| 일시정지·설정·저장 슬롯 | **P** |
+| 소리 | **M** 음소거 |
 
-<details>
-<summary>Need a hand getting aboard?</summary>
+> 처음 걸음이 헷갈린다면: 나오에게 헤이븐까지 데려다 달라고 하고, 나오가 올라갈 자리를 비켜 준 다음 짧게 뛰어 모모의 첫 계단에 오르면 됩니다. 안에서 나오나 진주 옆에서 **E**를 눌러 **헤이븐으로 가기**를 고르세요. 나오가 키를 잡는 동안에도 선실을 걸어 다닐 수 있습니다.
 
-Walk up to Nao and ask her to take you to Haven. Give her room to climb up, then take a short running jump onto Momo’s first step. Inside, press **E** by Nao or the pearl and choose **Ride to Haven**. You can walk around while she pilots.
-
-</details>
-
-Your voyage stays in this browser profile. There’s an autosave and three manual slots. Clearing site data can erase them. If the browser releases the pointer, click the game once to resume looking around.
+진행 상황은 브라우저 프로필에 저장됩니다. 자동 저장 하나와 수동 슬롯 세 개가 있고, 사이트 데이터를 지우면 함께 사라집니다. 포인터가 풀리면 게임을 한 번 클릭하면 다시 시점을 잡을 수 있습니다.
 
 <p align="center">
-  <a href="https://itchson.github.io/jima/"><img src="docs/images/dusk.webp" width="100%" alt="A sky ray skims the water beneath a peach and lavender sunset."></a>
-  <br><sub>Shell Beach at dusk · Captured in the browser</sub>
+  <img src="docs/images/dusk.webp" width="100%" alt="복숭아빛과 라벤더빛 노을 아래 물 위를 스치는 하늘가오리.">
+  <br><sub>해 질 무렵의 해안 &nbsp; (원작 자료)</sub>
 </p>
 
-## Run locally
+## 게임 안에서
 
-Use **Node.js 24** and **pnpm 11**. The checkout includes the browser playback files for the film and score.
+- **움직이는 집.** 모모의 항해는 키잡이·플레이어·선실을 함께 움직입니다. 나오가 섬 길을 따라 모모를 몰아도 플레이어는 흔들리는 마루를 걸어 다닐 수 있습니다.
+- **변하는 섬.** 달곶과 조수 거북이는 빛과 때를 퍼즐의 일부로 씁니다. 소스에는 이야기의 스포일러가 들어 있습니다.
+- **마을 사람 36명.** 각자 직업과 집안, 취향이 있고, 인사·근황·기억·소지품 이야기를 나눕니다. 대화에서 알게 된 사실은 그 사람과의 기억으로 남습니다.
+- **현장 일지.** 만난 사람, 다녀온 장소, 본 생물을 스케치로 남깁니다. 지도에는 지금 걷는 길과 고른 목적지가 표시됩니다.
+- **사진기와 원판.** 놋쇠 사진기에 유리 원판을 끼워 햇살과 달빛을 각각 담습니다. 같은 원판을 빛만 바꿔 다시 쓰면 다른 장면이 남습니다.
+- **종과 조수 퍼즐.** 헤이븐의 종 세 개를 도표에 적힌 순서로 울리면 빛이 물 위를 건넙니다. 조수 거북이를 타고 금빛 벌레 떼를 따라가면 열쇠를 찾습니다.
+- **기기 안에서 도는 대화와 음성.** 자유롭게 입력한 말에는 기기에서 도는 소형 언어모델이 인물에 맞춰 짧게 답합니다. 모델과 음성 파일은 첫 실행 때 내려받아 브라우저에 캐시되며, 추론 서버나 API 키는 필요하지 않습니다.
 
-~~~sh
-git clone https://github.com/itchson/jima-source.git
+## 기술 상세
+
+| 항목 | 내용 |
+| --- | --- |
+| 언어 | TypeScript (strict), 547개 파일 · 약 123,000줄 |
+| 렌더링 | Three.js r188 (WebGL 2), 자체 셰이더와 캔버스 텍스처로 그린 간판·장부·표지 |
+| 번들 | esbuild로 `src/main.ts` 하나를 IIFE 단일 파일로 묶어 `dist/index.html` 생성 (약 19MB, 미디어 별도) |
+| 패키지 | pnpm 11 / Node 24 (lockfile 고정) |
+| 미디어 | 오프닝 영화 `opening.mp4` + 자막 `opening.vtt`, 스코어 FLAC 8개 (합계 약 135MB) |
+| 저장 | 브라우저 저장소의 자동 저장 1개 + 수동 슬롯 3개, 항해 상태를 직렬화 |
+| 배포 | 정적 파일만으로 동작. `dist/`를 HTTPS로 올리면 되고, 서비스 워커가 재방문을 캐시 |
+| 테스트 | `node --test tests/*.test.ts` (노 젓기·항해 경로·대화·일지·카메라 등 36개) |
+
+**빌드가 만들어 내는 것.** `tools/build.mjs`가 esbuild로 코드를 묶고, 라이선스·크레딧 고지(`tools/player-notices.txt`)를 HTML에 넣은 뒤, 미디어 파일을 `dist/`로 복사하고 서비스 워커 캐시 목록을 씁니다. 결과물은 파일 하나(`index.html`)와 미디어뿐이라 서버 없이 동작합니다.
+
+**애니메이션 파이프라인.** 걷기·달리기·앉기·인사 같은 동작은 공개 모션 데이터셋(CC BY)에서 계측해 리타기팅한 클립으로 만들었고, `src/ardy-takes.ts`와 `src/`의 클립 모듈이 그 수치를 담고 있습니다. 대화 중 손짓·고개 젓기는 별도 레이어로 섞입니다.
+
+**대화 엔진.** 미리 쓴 대사(`src/folk-stories.json`, `haven-biographies.json`)를 우선 사용하고, 그 밖의 입력은 규칙 기반 의도 분류와 기기 내 모델(SmolLM2-135M, Transformers.js)로 처리합니다. 음성은 Kokoro-82M을 브라우저 워커에서 돌립니다.
+
+## 직접 실행하기
+
+Node.js 24와 pnpm 11이 필요합니다. 저장소에는 오프닝 영화와 스코어 재생 파일이 함께 들어 있습니다.
+
+```sh
+git clone https://github.com/sigco3111/jima-source.git
 cd jima-source
 pnpm install --frozen-lockfile
 pnpm build
 pnpm start
-~~~
+```
 
-Open [localhost on port 4173](http://127.0.0.1:4173/). The local server exposes only the built game in `dist/`. To host it elsewhere, publish the contents of that directory together over HTTPS. Keep video byte ranges enabled for seeking and playback.
+`localhost:4173`에서 열립니다. 로컬 서버는 `dist/`에 만들어진 게임만 내보냅니다. 다른 곳에 올리려면 `dist/` 안의 파일을 HTTPS로 함께 배포하고, 영상 탐색을 위해 바이트 범위 요청을 켜 두세요.
 
-Run `pnpm check` for TypeScript and `pnpm test` for gameplay regression tests. Rebuild after changing the source.
+`pnpm check`는 TypeScript 검사, `pnpm test`는 게임플레이 회귀 테스트입니다. 소스를 고쳤다면 다시 빌드하세요.
 
-## Inside the game
+## 한국어판 작업 범위
 
-- **A moving home.** [Momo’s voyage](src/voyage.ts) coordinates the pilot, the player and the cabin. The player can walk across the moving floor while Nao takes the island road.
-- **A changing island.** [Moon Cape](src/moonwatch.ts) and the [tide turtle](src/turtle-voyage.ts) use the light and time of day as parts of their puzzles. The source contains story spoilers.
-- **Conversations on your device.** [Chat](src/edge-chat.ts) uses SmolLM2 and [voices](src/edge-kokoro.ts) use Kokoro in browser workers. The first run can download about 162 MB for chat and 130 MB for voice from Hugging Face, plus runtime files from jsDelivr. The browser can cache them when space allows. No inference server or API key is required. Story replies remain available while models load or if they’re turned off.
-- **Performance.** The game targets 30 FPS by default. Try 60 FPS under **Settings → Graphics & camera**. Use **Settings → On-device AI** to manage model downloads.
+- 마을 사람 36명의 인사·대화·기억·기록, 생물 도감, 일지·지도·수첩, 사진기·원판 안내, 목표 문구, 설정·저장 화면, 랜딩 화면과 오류 문구까지 번역했습니다. 대사는 해요체로 통일했습니다.
+- 오프닝 영화 자막(`media/opening.vtt`)도 한국어로 옮겼습니다.
+- 이름은 한글로 적었습니다(나오, 모모, 헤이븐, 루마, 래치백, 신더백, 왕관잎 등). 원작의 고유명사 표기를 존중해 음차했습니다.
+- **남은 영어**: 개발용 진단 문자열, 원작 크레딧·모션 데이터셋 출처 표기, 그리고 기기 내 받아쓰기(영어 전용) 안내. 자유 입력 대화의 의도 분류는 원작의 영어 규칙을 그대로 두었기 때문에, 추천 답변을 고르면 한국어로 진행되지만 직접 입력한 한국어 문장은 모델 답변으로 처리됩니다.
+- 원작 테스트 36개는 영어 대사를 검증하는 항목이 있어 한국어판에서는 12개가 실패합니다. 코드 회귀가 아니라 번역에 따른 차이입니다.
 
-## Credits and license
+## 크레딧과 라이선스
 
-Created by [itchson](https://x.com/itchson) for the Astra 12-Day Challenge. Built with TypeScript and Three.js, with Astra 6.3 and Codex. Original score created in ACE Studio.
-
-JIMA’s original game code is open source under the [MIT License](LICENSE). The film, score, artwork, story, character designs and other media have separate terms. See [asset credits and third-party notices](THIRD_PARTY.md) before redistributing them.
-
-**[Play JIMA ↗](https://itchson.github.io/jima/)**
+- 원작: **JIMA** — itchson ([x.com/itchson](https://x.com/itchson), [원작 저장소](https://github.com/itchson/jima-source), [원작 플레이](https://itchson.github.io/jima/)). Astra 12-Day Challenge 출품작.
+- 원작 게임 코드는 MIT 라이선스입니다(`LICENSE`). 영상·음악·그림·스토리·캐릭터 디자인 등 미디어의 권리는 원작자에게 있으며, 원작자는 "게임을 빌드하고 플레이하는 용도"로 미디어 사용을 허용하고 그 밖의 용도는 문의하도록 안내하고 있습니다. 이 저장소는 그 미디어를 그대로 담은 비공식 번역판이며, 원작자 요청 시 비공개로 전환합니다.
+- 캐릭터 모델·모션·폰트·라이브러리 등 제3자 자료의 출처와 라이선스는 [THIRD_PARTY.md](THIRD_PARTY.md)와 게임 안 크레딧에 그대로 남겨 두었습니다.

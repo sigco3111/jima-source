@@ -110,7 +110,7 @@ export function fabricMotion(mesh:SkinnedMesh,start:number,style:number,f:Fit,hi
                              panels:Joint[],root:Object3D,site:FabricSite){
   if(style<6||style>9)return
   const bone=(name:string)=>mesh.skeleton.getBoneByName(name) as Joint
-  const ribs=bone('Rib cage'),thighs=[bone('Hip -1'),bone('Hip 1')]
+  const ribs=bone('갈비 우리'),thighs=[bone('Hip -1'),bone('Hip 1')]
   const k=f.scale,edge=style===8?[bone('Skort back'),bone('Skort front')]:panels
   const breath=style===6||style===9?bind(mesh,start,style,k,hip,chest,ribs,panels,thighs):0
   const spring=new FabricMotion()

@@ -93,7 +93,7 @@ function carriage(root:Group){
     d.stroke([[s*.126,-.038,.247],[s*.112,-.071,.334],[s*.081,-.072,.37]],.023,gold,7,5)
   }
   d.stroke([[-.137,-.071,.367],[.137,-.071,.367]],[.029,.041,.029],0x8c382a,10,6)
-  d.build(tray).name='Cinderback · brass cradle'
+  d.build(tray).name='신더백 · 놋쇠 요람'
   const food=new Draw()
   for(let j=0;j<3;j++){
     food.stroke(Array.from({length:33},(_,i)=>{
@@ -106,10 +106,10 @@ function carriage(root:Group){
   food.stroke([[0,.232,0],[.03,.276,0]],.011,0x69502c,6,3)
   lance(food,[.023,.256,0],[.139,.254,0],.048,[0,.042,0],up,0x538638,0xb5ce4b)
   const ingredients=food.build(tray)
-  ingredients.name='Sunplum, braid and sea glass'
+  ingredients.name='해살자두, 땋은 머리, 바다 유리'
 
   const lens=at(tray)
-  lens.name='Prism lens'
+  lens.name='프리즘 렌즈'
   const rim=new Draw(),glass=new Draw()
   rim.ring([0,0,0],[0,0,1],.164,.02,0xad4d27,36,8)
   rim.ring([0,0,.009],[0,0,1],.156,.013,gold,36,8)
@@ -139,9 +139,9 @@ export function furnace(root:Group,coals:Draw,chimneys:Vent[]){
   const d=new Draw()
   oven(d,coals)
   const brick=d.build(root)
-  brick.name='Cinderback · vaulted hearth'
+  brick.name='신더백 · 아치형 화덕'
   const bed=coals.build(root,'sun',false,false)
-  bed.name='Cinderback · flues and coals'
+  bed.name='신더백 · 연도와 숯'
   const {tray,ingredients,lens,glint}=carriage(root)
 
   const haze=new Draw()
@@ -152,7 +152,7 @@ export function furnace(root:Group,coals:Draw,chimneys:Vent[]){
   halo.transparent=halo.forceSinglePass=true
   halo.depthWrite=false
   const air=haze.build(root,halo,false,false)
-  air.name='Cinderback · radiant air'
+  air.name='신더백 · 빛나는 공기'
 
   // One animated batch. Each tongue narrows around its moving centre
   // line, anchored to one coal below the pan. Warm seeds leave the flues.

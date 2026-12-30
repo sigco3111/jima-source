@@ -198,7 +198,7 @@ export function northShore(w:World,bounds:Boundaries,art:Art,small:boolean,chart
   const seed=random(81222)
   root.name='North shore · honey bay'
   w.root.add(root)
-  const height=w.root.getObjectByName('Cape and shallows')?landSurface(w).height:w.ground
+  const height=w.root.getObjectByName('곶과 얕은물')?landSurface(w).height:w.ground
   const sprayNormals=saltTree(bark,wash,bloom,small)
   // Keep the tree's survey point as the street rises behind the galleries.
   // Offset the print as a whole to keep flowers on their original forks.
@@ -251,11 +251,11 @@ export function northShore(w:World,bounds:Boundaries,art:Art,small:boolean,chart
   // The sea atlas samples this chart once at startup. Carry the line of
   // foam around the actual sloping faces instead of the clearance discs.
   if(chart)bakeFoam(chart,stone)
-  const strand=w.root.getObjectByName('Shore outcrops')
+  const strand=w.root.getObjectByName('해안 바위')
   const mineral=strand instanceof Mesh&&!Array.isArray(strand.material)?strand.material:'stone'
-  trimTips(stone).build(root,mineral).name='Salt shale'
-  bark.build(root,barkMaterial()).name='Windward sea almond'
-  const tuft=w.root.getObjectByName('Painted upper shade')
+  trimTips(stone).build(root,mineral).name='소금 셰일'
+  bark.build(root,barkMaterial()).name='바람 맞은 바다 아몬드'
+  const tuft=w.root.getObjectByName('칠한 위쪽 그늘')
   let shade=tuft instanceof Mesh&&!Array.isArray(tuft.material)?tuft.material:null
   if(!shade){
     const map=art.crown?.clone()??null
@@ -264,7 +264,7 @@ export function northShore(w:World,bounds:Boundaries,art:Art,small:boolean,chart
     shade.name='tuft'
   }
   const canopy=wash.build(root,shade)
-  canopy.name='Westward canopy'
+  canopy.name='서쪽 수관'
   // Keep the painted folds. Salt roses follow the tree in the same draw
   // and retain their own normals.
   const normal=canopy.geometry.getAttribute('normal'),donor=V(),face=V()
@@ -274,7 +274,7 @@ export function northShore(w:World,bounds:Boundaries,art:Art,small:boolean,chart
     normal.setXYZ(i,face.x,face.y,face.z)
   }
   const detail=trimTips(bloom).build(root,'leaves',false)
-  detail.name='Sea daffodils'
+  detail.name='바다 수선화'
   const daffodils=distanceFade(detail,37,55)
   const bay=distanceFade(root,126,161)
   return (_time,_dt,eye)=>{

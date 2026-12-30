@@ -438,11 +438,11 @@ export function masterHead(stand=true,faceID=4,complexion=0xe4a174,eyesColor=0x6
     return obj
   }
   const base=()=>!stand&&makeMask?makeMask():keyed(mask(stand),'face')
-  const face=mount('Estuary · facial loops',base,skin,true)
+  const face=mount('하구 · 얼굴 고리',base,skin,true)
   mount('Estuary · pinnae',()=>pinnae().geometry(),skin)
   const rightEye=mount('Cornea.R',()=>keyed(sclera(-1),'eye'),eyes)
   const leftEye=mount('Cornea.L',()=>keyed(sclera(1),'eye'),eyes)
-  const fibre=mount('Estuary · brows and lashes',()=>keyed(filaments(pilot),'fibre'),paint('fibre'))
+  const fibre=mount('하구 · 눈썹과 속눈썹',()=>keyed(filaments(pilot),'fibre'),paint('fibre'))
   const dental=mount('Palate',()=>keyed(mouth(),'mouth'),paint('mouth'))
   if(stand){
     mount('Collar',()=>collar().geometry(),paint('garment'))

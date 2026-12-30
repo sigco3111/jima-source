@@ -10,9 +10,9 @@ import type {Boundaries} from './walk.ts'
 // On the upper terrace the water gate faces the climb. The sail shed
 // and long table face each other across the lane to the orchard.
 export function settlement(w:World,b:Boundaries,reduce:()=>boolean){
-  const well=new Court(w,b,'Court of names',36.5,-28.05,-Math.PI/2)
-  const hall=new Court(w,b,'The long table',48.5,-39.35,0)
-  const yard=new Court(w,b,'Mending loft',49,-27.95,Math.PI)
+  const well=new Court(w,b,'이름의 마당',36.5,-28.05,-Math.PI/2)
+  const hall=new Court(w,b,'긴 탁자',48.5,-39.35,0)
+  const yard=new Court(w,b,'수선 다락',49,-27.95,Math.PI)
   nameTree(well)
   longTable(hall)
   sailLoft(yard)

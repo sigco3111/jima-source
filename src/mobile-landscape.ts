@@ -80,9 +80,9 @@ function rotationGuide(){
       <path d="M121 104h38l-28 2zm6 6h22l-17 2zm8 6h8l-6 2z" fill="#ffd997"/>
       <path d="M58 110h18m4 7h23m46 2h16m-62-12h9" stroke="#5ca39c" stroke-linecap="round"/>
     </svg>
-    <h1 id="rotate-heading">Turn your device sideways</h1>
-    <p id="rotate-help" role="status">Jima plays in landscape.</p>
-    <button type="button" hidden>Play in fullscreen</button>`
+    <h1 id="rotate-heading">기기를 옆으로 돌려 주세요</h1>
+    <p id="rotate-help" role="status">지마는 가로 화면으로 플레이합니다.</p>
+    <button type="button" hidden>전체 화면으로 재생</button>`
   guide.addEventListener('cancel',event=>event.preventDefault())
   const button=guide.querySelector('button')!
   // Only a direct tap may request fullscreen or lock orientation. Engines
@@ -95,7 +95,7 @@ function rotationGuide(){
         if(!document.fullscreenElement)await document.documentElement.requestFullscreen()
         if(guide.open&&document.fullscreenElement)await screen.orientation.lock('landscape')
       }catch{
-        guide.querySelector('p')!.textContent='Enable auto-rotate, then turn your device sideways.'
+        guide.querySelector('p')!.textContent='자동 회전을 켜고 기기를 옆으로 돌려 주세요.'
         button.hidden=true
       }finally{button.disabled=false}
     }

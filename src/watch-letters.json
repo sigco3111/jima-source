@@ -1,7 +1,27 @@
 [
-  ["Under the red hand", "“Our fleet made land together. One still missing. Photographer, orange jacket, two blue stitches at the buckle. Please keep a light for him.  — Yui”", "I know that writing"],
-  ["Yui’s notes", "“I found a way home. Set the stars in their rings and pull to bring the storm back to the pool. I can fit two. I’ve worn a hole in the third.”", "Turn the page"],
-  ["A later entry", "“We raised the first roof in Haven today. My little girl hammered in the last peg. She wants to try the stars with me tonight. I made her a stool.”", "Read the last entry"],
-  ["In Nao’s hand", "“The woman who left the red hand helped build Haven. She died of old age some 1,850 years ago, still short one star. Gran traced our family back to her.  — Nao”", "Yui mended my buckle"],
-  ["My journal", "My best friend sewed those stitches this morning. Here, nearly two thousand years have passed. Nao is her descendant. Haven grew from the families of the fleet.", "Look at the third star"]
+  [
+    "붉은 손 아래",
+    "“우리 함대는 함께 뭍에 닿았다. 아직 한 명이 없다. 사진사, 주황색 재킷, 버클에 파란 실 두 코. 부디 그를 위해 불을 밝혀 달라. — 유이”",
+    "이 글씨를 알아요"
+  ],
+  [
+    "유이의 기록",
+    "“집으로 가는 길을 찾았다. 별을 제 고리에 맞춰 놓고 당기면 폭풍이 다시 물웅덩이로 돌아온다. 둘은 들어갈 수 있다. 세 번째는 구멍이 났다.”",
+    "페이지를 넘긴다"
+  ],
+  [
+    "나중 기록",
+    "“오늘 헤이븐에서 첫 지붕을 올렸다. 우리 딸이 마지막 말뚝을 박았다. 오늘 밤 나와 함께 별을 해 보겠다고 한다. 아이에게 걸상을 만들어 주었다.”",
+    "마지막 기록을 읽는다"
+  ],
+  [
+    "나오의 필체",
+    "“붉은 손을 남긴 여자가 헤이븐을 세우는 데 힘을 보탰다. 별 하나가 모자란 채로 약 1,850년 전 늙어 세상을 떠났다. 할머니가 우리 집안을 그 여자까지 거슬러 찾아냈다. — 나오”",
+    "유이가 내 버클을 꿰매 줬다"
+  ],
+  [
+    "내 일지",
+    "가장 친한 친구가 오늘 아침 그 바늘땀을 꿰맸다. 그런데 여기서는 거의 이천 년이 지났다. 나오는 그 후손이다. 헤이븐은 함대의 가족들에게서 자랐다.",
+    "세 번째 별을 본다"
+  ]
 ]

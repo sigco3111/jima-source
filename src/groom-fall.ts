@@ -280,7 +280,7 @@ export function fall(mesh:T.SkinnedMesh,look:HairShape,rigs:FallingLock[]){
     const holder=mesh.parent
     if(!holder)return
     const socket=holder.parent as (T.Object3D&{shoulderFrame?:T.Quaternion})|null
-    const worn=socket&&(socket.shoulderFrame||torso||socket.name==='Portrait socket')
+    const worn=socket&&(socket.shoulderFrame||torso||socket.name==='초상 홈')
     // Use only character-local transforms. The orbit turntable is above
     // this frame and never contributes to gravity or angular momentum.
     const scale=1/max(.001,holder.scale.x)

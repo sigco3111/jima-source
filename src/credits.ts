@@ -16,49 +16,49 @@ const {mark,beach,horizon}=artwork()
 function roles(names:readonly string[],jobs:string[]){
   return '<dl>'+names.map((name,i)=>`<div><dt>${jobs[i]}</dt><dd>${name}</dd></div>`).join('')+'</dl>'
 }
-const cast=roles(islandNames,['Momo’s pilot','Watchkeeper','Glasshouse keeper','Sailmaker'])
+const cast=roles(islandNames,['Momo’s pilot','Watchkeeper','유리온실지기','Sailmaker'])
 const village=roles(neighbors.map(p=>p.name),neighbors.map(p=>p.job))
 
 const credits=`
   <header>
     <h1 aria-label="Jima">JIMA</h1>
-    <h2>A game by</h2>
+    <h2>만든 사람</h2>
     <strong>itchson</strong>
     <em>@itchson on X</em>
     <p class="subtitle">Astra 12-Day Challenge</p>
   </header>
-  <h2>Cast</h2>
-  <p>The photographer</p><em>Played by you</em>
+  <h2>출연</h2>
+  <p>사진사</p><em>당신이 연기한 사람</em>
   ${cast}
-  <p>Yui</p><em>The name in the glass</em>
-  <h2>The people of Haven</h2>
+  <p>Yui</p><em>유리 속의 이름</em>
+  <h2>헤이븐 사람들</h2>
   ${village}
-  <h2>Island companions</h2>
-  <p>Momo &amp; Latchback</p>
-  <p>The moon wolf &amp; the tide turtle</p>
-  <h2>Development</h2>
-  <p>Astra 6.3</p><em>Primary development model</em>
-  <p>Three.js</p><em>World rendering</em>
-  <h2>Voices &amp; conversation</h2>
-  <p>Kokoro</p><em>Voices of Haven</em>
-  <p>LFM3</p><em>Custom language adaptation for Jima</em>
-  ${typeof __PAGES__!=='undefined'&&__PAGES__?'<p>SmolLM2 · Transformers.js</p><em>On-device island conversations</em>':''}
-  <h2>Original score</h2>
-  <p>itchson</p><em>Created in ACE Studio</em>
-  <h2>Music of the island</h2>
-  <p>High Tide</p>
-  <p>First Light</p>
-  <p>Market on the Steps</p>
-  <p>A Light in the Courtyard</p>
-  <p>Where the Shoals End</p>
-  <p>A Wing Made of Stars</p>
-  <p>Amber in the Deep</p>
-  <p>The Current Home</p>
+  <h2>섬의 동료들</h2>
+  <p>모모와 래치백</p>
+  <p>달 늑대와 조수 거북이</p>
+  <h2>개발</h2>
+  <p>Astra 6.3</p><em>주 개발 모델</em>
+  <p>Three.js</p><em>월드 렌더링</em>
+  <h2>목소리와 대화</h2>
+  <p>Kokoro</p><em>헤이븐의 목소리</em>
+  <p>LFM3</p><em>지마를 위한 한국어 번역</em>
+  ${typeof __PAGES__!=='undefined'&&__PAGES__?'<p>SmolLM2 · Transformers.js</p><em>기기 안에서 이루어지는 섬 대화</em>':''}
+  <h2>오리지널 스코어</h2>
+  <p>itchson</p><em>ACE Studio에서 제작</em>
+  <h2>섬의 음악</h2>
+  <p>만조</p>
+  <p>첫 빛</p>
+  <p>계단 위의 시장</p>
+  <p>마당의 불빛</p>
+  <p>여울이 끝나는 곳</p>
+  <p>별로 만든 날개</p>
+  <p>깊은 곳의 호박빛</p>
+  <p>흐름이 머무는 집</p>
   <div id="credits-thanks">
-    <h2>Special thanks</h2>
+    <h2>특별히 고마운 사람들</h2>
     <strong>Tibo</strong>
-    <em>For all the daily resets along the way.</em>
-    <p class="subtitle">Thank you for playing Jima.</p>
+    <em>가는 길의 모든 하루를 위해.</em>
+    <p class="subtitle">지마를 플레이해 주셔서 고맙습니다.</p>
   </div>`
 
 export const creditsStyle=`
@@ -110,7 +110,7 @@ export function filmCredits(root:ShadowRoot,label:HTMLElement){
   stage.className='film'
   stage.hidden=true
   stage.innerHTML=`<div class="beach" aria-hidden="true"></div>
-    <div data-credits tabindex="-1" role="region" aria-label="Film credits"><div class="roll">${credits}</div></div>`
+    <div data-credits tabindex="-1" role="region" aria-label="영상 크레딧"><div class="roll">${credits}</div></div>`
   // Clones avoid retaining a completed rescue via the global artwork.
   if(mark)stage.querySelector('h1')!.replaceChildren(mark.cloneNode(true))
   if(beach)stage.querySelector<HTMLElement>('.beach')!.style.backgroundImage=beach

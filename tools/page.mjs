@@ -31,7 +31,7 @@ function installSplash(){
   function progress(n){
     meter.setAttribute('aria-valuemax',stages)
     meter.setAttribute('aria-valuenow',n)
-    meter.setAttribute('aria-valuetext',n+' of '+stages+' stages complete')
+    meter.setAttribute('aria-valuetext',n+' / '+stages+' 단계 완료')
     meter.style.setProperty('--distance',n/stages*100+'%')
   }
   function stopFade(){
@@ -79,8 +79,8 @@ function installSplash(){
     caption.setAttribute('role','alert')
     caption.setAttribute('aria-live','assertive')
     caption.textContent=/webgl|graphics context/i.test(typeof detail==='string'?detail:detail?.message)
-      ?'Jima needs WebGL 2. Check hardware acceleration.'
-      :'Jima couldn’t open. Please try again.'
+      ?'지마는 WebGL 2가 필요합니다. 하드웨어 가속을 확인해 주세요.'
+      :'지마를 열지 못했습니다. 다시 시도해 주세요.'
     meter.hidden=true
     cover.className='failed'
     retry.hidden=false
@@ -130,7 +130,7 @@ ${licence.replaceAll('--','—')} -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#020609">
-<title>Jima</title>
+<title>지마 · JIMA 한국어판</title>
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}html,body,canvas{width:100%;height:100%;margin:0;display:block;overflow:hidden;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}body{background:#9bdaed}canvas:focus{outline:none}
@@ -191,14 +191,14 @@ body{background:#020609}
 <noscript><style>#arrival,#passage{display:none}</style></noscript>
 </head>
 <body>
-<canvas inert aria-label="Jima. Click to look around, WASD to walk, Space to jump, E to interact. Arrow keys to look. M to mute." tabindex="0"></canvas>
-<section id="landing" aria-label="Jima">
+<canvas inert aria-label="지마. 눌러서 둘러보고, WASD로 걷고, Space로 뛰고, E로 상호작용하세요. 방향키로 시점을 옮기고, M으로 음소거합니다." tabindex="0"></canvas>
+<section id="landing" aria-label="지마">
 ${frontispiece(splash)}
 <div id="voyage">
-<p id="arrival" role="status" aria-live="polite" aria-atomic="true">Preparing the voyage</p>
-<div id="passage" role="progressbar" aria-label="Opening Jima"><i><b></b></i><span aria-hidden="true">${miniMomo}</span></div>
-<button id="again" hidden>Try again</button>
-<noscript>Turn on JavaScript to visit Jima.</noscript>
+<p id="arrival" role="status" aria-live="polite" aria-atomic="true">항해를 준비하는 중</p>
+<div id="passage" role="progressbar" aria-label="지마를 여는 중"><i><b></b></i><span aria-hidden="true">${miniMomo}</span></div>
+<button id="again" hidden>다시 시도</button>
+<noscript>지마를 보려면 JavaScript를 켜 주세요.</noscript>
 </div>
 </section>
 <script data-splash>(${installSplash.toString()})()</script>

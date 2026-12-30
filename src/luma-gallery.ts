@@ -112,8 +112,8 @@ export function shade(b:Marks,a:LumaLot,kind:number,x:number,y:number,z:number,w
     return
   }
   if(kind===1||!first&&seed%5!==1)return
-  const pull=kind!==2&&(a.name==='Tea steps'||a.open&&seed%2===0||seed%4===3)
-  const c=a.name==='Tea steps'?0xe8744c:cloth[(a.colour+seed%4)%cloth.length]
+  const pull=kind!==2&&(a.name==='차 계단'||a.open&&seed%2===0||seed%4===3)
+  const c=a.name==='차 계단'?0xe8744c:cloth[(a.colour+seed%4)%cloth.length]
   const top=y+h/2+.113
   box(d,x,top,z+.159,w+.113,.086,.318,umber)
   panel(d,x,top+.02,z+.324,w+.116,.028,copper)
@@ -194,12 +194,12 @@ export function gallery(b:Marks,a:LumaLot,w:number,y:number,z:number,front:boole
     crest(t,at,y+.287,z+.973,a.open?hall:a.colour%3+4,.341)
   }
   // The west end of the kitchen rail is seen from Mio's tea stand.
-  if(a.name==='Sunplum Kitchen'&&side===-1){
+  if(a.name==='해살자두 부엌'&&side===-1){
     basket(t,w/2-1.059,y,z+1.035,seed,rose)
     basket(t,w*.154,y,z+1.035,seed+3,gold)
   }
   if(!front)return
   if(a.open)basket(t,-w*.316,y,z+1.035,seed,seed%2?0xff8066:gold)
   else if(!banner&&w>4.9)basket(t,min(.289*w,w/2-1.127),y,z+1.035,seed,seed%2?rose:gold)
-  else if(a.name==='Tea steps')basket(t,w/2-.942,y,z+1.035,seed,0xfa6b54)
+  else if(a.name==='차 계단')basket(t,w/2-.942,y,z+1.035,seed,0xfa6b54)
 }

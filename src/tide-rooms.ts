@@ -126,7 +126,7 @@ function keepsake(room:TideRoom,f:Finish,p:Place):Keepsake{
     for(const s of [-1,1])jar(a,.681*s,.769,.014,s===1?.257:.365,.125,s===1?pine:clay)
     f.contact(0,.769,-.046,.426,.216)
     return {pivot:[0,1.456,.069],hit:[0,1.456,.146],paint:d,
-      label:'Spin the seeds',cue:'flutter',seconds:3.65,pose(o,t){o.rotation.z=-TAU*2*smooth(0,1,Math.sqrt(t))}}
+      label:'씨앗 돌리기',cue:'flutter',seconds:3.65,pose(o,t){o.rotation.z=-TAU*2*smooth(0,1,Math.sqrt(t))}}
   }
   if(room.name==='clock'){
     shelf(f,p,.666,deep)
@@ -162,7 +162,7 @@ function keepsake(room:TideRoom,f:Finish,p:Place):Keepsake{
     pin(d,0,0,.063,.031,lemon)
     f.contact(0,.666,-.059,.827,.221)
     return {pivot:[0,1.417,.039],hit:[0,1.417,.109],paint:d,
-      label:'Wind the tide clock',cue:'chime',seconds:4.3,pose(o,t){o.rotation.z=.786-TAU*smooth(0,1,t)}}
+      label:'조수 시계 감기',cue:'chime',seconds:4.3,pose(o,t){o.rotation.z=.786-TAU*smooth(0,1,t)}}
   }
   return room.name==='lodge'?steamer(f,p):swallow(f,p)
 }
@@ -199,7 +199,7 @@ function steamer(f:Finish,p:Place):Keepsake{
   d.stroke([[0,.21,.346],[0,.297,.346]],[.05,.041,.083,.081,.042],walnut,10,4)
   d.ring([0,.261,.346],up,.08,.009,lemon,12,4)
   f.contact(0,.805,offset,.491,.347)
-  return {paint:d,pivot:[0,1.063,offset-.346],hit:[0,1.191,.213],label:'Lift the steamer',
+  return {paint:d,pivot:[0,1.063,offset-.346],hit:[0,1.191,.213],label:'찜솥 들어 올리기',
     cue:'hatch',seconds:4,pose(o,t){o.rotation.x=-1.069*(smooth(0,.282,t)-smooth(.696,1,t))}}
 }
 
@@ -234,7 +234,7 @@ function swallow(f:Finish,p:Place):Keepsake{
   d.stroke([[0,.039,0],[0,-.211,0]],.014,brass,6,1)
   d.egg([0,-.228,0],[.068,.088,.056],red,9,5)
   f.contact(0,.721,-.041,.537,.269)
-  return {paint:d,pivot:[0,1.306,.036],hit:[.061,1.382,.179],label:'Rock the swallow',
+  return {paint:d,pivot:[0,1.306,.036],hit:[.061,1.382,.179],label:'제비 흔들기',
     cue:'call',seconds:4.2,pose(o,t){o.rotation.z=-.161+.346*sin(4*TAU*t)*(1-t)**2}}
 }
 
@@ -501,7 +501,7 @@ function eveningLight(group:T.Group,lamps:T.Vector3[]){
 // when a neighbouring window puts the next floor's contents in reach.
 export function tideRooms(root:T.Group,w:World):Update{
   const finish=new Finish(),eye=V(),group=at(root)
-  group.name='Tide rooms'
+  group.name='조수 방'
   const lamps:T.Vector3[]=[]
   const moves:((dt:number)=>void)[]=[]
   for(const room of tidePlan){
@@ -517,7 +517,7 @@ export function tideRooms(root:T.Group,w:World):Update{
     hangings(finish,room)
     const frame=at(group,[p.u,room.y,p.v],p.side*PI/2),anchor=at(frame,hit)
     const part=paint.build(at(frame,pivot),'paint',false)
-    part.name='Tide rooms · '+label
+    part.name='조수 방 · '+label
     anchor.name=label
     let t=1
     function enabled(){
@@ -538,12 +538,12 @@ export function tideRooms(root:T.Group,w:World):Update{
       pose(part,t===1?0:t)
     })
   }
-  finish.wood.build(group,'wood',false).name='Tide rooms · Cedar'
-  finish.paint.build(group,'paint',false).name='Tide rooms · Lacquer'
+  finish.wood.build(group,'wood',false).name='조수 방 · 삼나무'
+  finish.paint.build(group,'paint',false).name='조수 방 · 옻'
   finish.shadow.build(group,new T.MeshBasicMaterial({
     side:T.DoubleSide,vertexColors:true,transparent:true,blending:T.MultiplyBlending,
     depthWrite:false,forceSinglePass:true,premultipliedAlpha:true
-  }),false,false).name='Tide rooms · Floor wash'
+  }),false,false).name='조수 방 · 마루 물빛'
   const pools=eveningLight(group,lamps)
   villagePaint(group)
   return (_,dt)=>{pools();for(const step of moves)step(dt)}

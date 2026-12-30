@@ -160,7 +160,7 @@ export function badger(root:Group){
   }
   d.stroke([[0,-.072,.491],[0,-.139,.474]],.006,0x633a23,5,3)
   const mask=d.build(neck)
-  mask.name='Cinderback · honey mask'
+  mask.name='신더백 · 꿀 가면'
   const normal=mask.geometry.attributes.normal
   for(let j=0;j<=22;j++){
     const a=seam+j*37,b=a+36
@@ -169,8 +169,8 @@ export function badger(root:Group){
     normal.setXYZ(b,n.x,n.y,n.z)
   }
   const frills=ears.build(neck)
-  frills.name='Cinderback · folded ears'
+  frills.name='신더백 · 접힌 귀'
   const gaze=eyes.build(neck,'ink',false,false)
-  gaze.name='Cinderback · blinking eyes'
+  gaze.name='신더백 · 깜빡이는 눈'
   return {neck,ears:frills,gaze}
 }

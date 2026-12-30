@@ -7,7 +7,7 @@ import {penumbra} from './shade.ts'
 // frame of each plant. The lower vertex weights of a tuft are exactly zero.
 export function gardenWind(time:{value:number},strength:{value:number},low:boolean,crown:T.Texture){
   return new T.ShaderMaterial({
-    name:'Garden washes',vertexColors:true,lights:true,side:T.DoubleSide,
+    name:'정원 물빛',vertexColors:true,lights:true,side:T.DoubleSide,
     uniforms:{...T.UniformsUtils.clone(T.UniformsLib.lights),
       uClock:time,uStrength:strength,uHour:skyPhase,sun:{value:lightDirection},uLeaf:{value:crown}},
     defines:low?{UNDERGROWTH:1}:{},

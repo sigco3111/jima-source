@@ -12,7 +12,7 @@ const maxChains=128,maxJoints=128
 const zones:GroomZone[]=['fringe','left','right','back','crown']
 const storageKey=(slot:number)=>'jima.groom.1.'+slot
 const maxChars=1024*1024
-const damaged='This hairstyle is incomplete or damaged. Try another variation.'
+const damaged='이 머리 모양은 불완전하거나 손상되었습니다. 다른 변형을 시도해 보세요.'
 
 function requireValue(ok:unknown,message=damaged):asserts ok{
   if(!ok)throw new Error(message)
@@ -76,7 +76,7 @@ function guide(raw:unknown,count:number):GroomGuide{
  * detached from the caller and from any unrelated generation metadata. */
 export function validateGroom(data:unknown):GroomData{
   const raw=record(data)
-  requireValue(raw.version===1,'This hairstyle uses an unsupported format. Try a new variation.')
+  requireValue(raw.version===1,'이 머리 모양은 지원하지 않는 형식입니다. 새 변형을 시도해 보세요.')
   const chains=list(raw.chains,0,maxChains).map(chain)
   const used=new Set<GroomZone>()
   let remaining=maxGuides
@@ -92,10 +92,10 @@ export function validateGroom(data:unknown):GroomData{
 }
 
 function title(value:unknown){
-  requireValue(typeof value==='string'&&value.length<=256,'Choose a shorter hairstyle name.')
+  requireValue(typeof value==='string'&&value.length<=256,'머리 모양 이름을 더 짧게 지어 주세요.')
   const name=value.trim().replace(/\s+/gu,' ')
   requireValue(name&&[...name].length<=64&&!/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(name),
-    'Give the hairstyle a name of 1 to 64 characters.')
+    '머리 모양 이름은 1~64자로 지어 주세요.')
   return name
 }
 
@@ -164,17 +164,17 @@ export function loadLibrary():StoredGroom[]{
 
 export function storeGroom(slot:number,name:string,data:GroomData,seed:number):StoredGroom{
   requireValue(Number.isInteger(slot)&&slot>=first&&slot<=last,'Choose a hairstyle slot from 15 to 22.')
-  requireValue(Number.isSafeInteger(seed)&&seed>=0,'This hairstyle needs a valid generation seed.')
+  requireValue(Number.isSafeInteger(seed)&&seed>=0,'이 머리 모양에는 올바른 생성 시드가 필요합니다.')
   const item={slot,name:title(name),data:validateGroom(data),seed:seed===0?0:seed}
   const text=encode(item)
-  requireValue(text.length<=maxChars,'This hairstyle is too large to save. Try fewer guides.')
+  requireValue(text.length<=maxChars,'머리 모양이 너무 커서 저장할 수 없습니다. 가이드를 줄여 보세요.')
   try{
     localStorage.setItem(storageKey(slot),text)
   }catch(error){
     const code=(error as {name?:string}|null)?.name
     if(code==='QuotaExceededError'||code==='NS_ERROR_DOM_QUOTA_REACHED')
-      throw new Error('Browser storage is full. Your saved hairstyles are unchanged.')
-    throw new Error('This browser could not save the hairstyle. Check local storage permissions.')
+      throw new Error('브라우저 저장 공간이 가득 찼습니다. 저장한 머리 모양은 그대로입니다.')
+    throw new Error('이 브라우저에서 머리 모양을 저장하지 못했습니다. 로컬 저장 권한을 확인해 주세요.')
   }
   return item
 }

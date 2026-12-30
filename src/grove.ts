@@ -67,13 +67,13 @@ export function growForest(w:World,bounds:Boundaries,art:Pick<Art,'crown'>,small
     const grove=new T.Group()
     grove.name=name
     grove.position.x=village
-    g.build(grove,stem).name='Windward heartwood'
+    g.build(grove,stem).name='바람 맞은 심재'
     // The broad wash pivots about its central twig. Its signed UV is also
     // the wind weight. The map transform restores the painted coordinates.
     for(let i=1;i<tufts.uv.length;i+=2)tufts.uv[i]-=.5
-    tufts.build(grove,leafMaterial,true).name='Painted upper shade'
+    tufts.build(grove,leafMaterial,true).name='칠한 위쪽 그늘'
     const tips=sprays.build(grove,leaves,false)
-    tips.name='Leaf rosettes'
+    tips.name='잎 로제트'
     // The painted crown has the full silhouette. Retire only the small
     // solid leaves, relative to the closest point of their own tree bank.
     tips.geometry.computeBoundingBox()
@@ -492,14 +492,14 @@ export function growForest(w:World,bounds:Boundaries,art:Pick<Art,'crown'>,small
       rosette(sprays,seed,tip,.553,9,hue.getHex(),0x437945,.228,6)
     }
   }
-  bank('Windward survivor')
+  bank('바람을 견딘 나무')
   function stand(name:string,sites:number[][]){
     for(const [x,z,r,a,n,raise,ears] of sites)tree(x,z,r,a,n,raise,false,ears)
     bank(name)
   }
-  stand('Inlet trail',[[-12.24,17.82,.81,1.1,7,0,-1.981],[-7.37,19.82,.583,.138,6],[-3.302,20.471,1.14,-.53,9,0,-2.41]])
-  stand('Southern headland',[[1.139,22.206,.544,-1.936,6],[5.823,21.132,.639,1.17,7],[11.588,16.787,.747,.81,7,0,2.631]])
-  stand('The ridge',[[16.516,13.92,.596,-1.27,5],[18.108,15.9,.779,.774,8,.57],
+  stand('내만 길',[[-12.24,17.82,.81,1.1,7,0,-1.981],[-7.37,19.82,.583,.138,6],[-3.302,20.471,1.14,-.53,9,0,-2.41]])
+  stand('남쪽 곶',[[1.139,22.206,.544,-1.936,6],[5.823,21.132,.639,1.17,7],[11.588,16.787,.747,.81,7,0,2.631]])
+  stand('능선',[[16.516,13.92,.596,-1.27,5],[18.108,15.9,.779,.774,8,.57],
     [18.262,-9.456,.604,1.43,6,1.556],[15.987,-9.731,.773,1.226,7,1.274]])
 
   function fan(axis:Spine,x:number,y:number,z:number,r:number){
@@ -565,7 +565,7 @@ export function growForest(w:World,bounds:Boundaries,art:Pick<Art,'crown'>,small
   garland(span,V(21.344,9.155,3.74),.52,false)
   garland(hanging,V(20.77,6.76,5.106),.545,true)
   garland(gate,V(18.624,5.824,-4.379),.445,true)
-  bank('The village arch')
+  bank('마을 아치')
   village=0
 
   // The outer lip of the lagoon falls below water at x=-28. Bring the
@@ -597,7 +597,7 @@ export function growForest(w:World,bounds:Boundaries,art:Pick<Art,'crown'>,small
     graft([twig],bud,.02)
     rosette(sprays,detailSeed,bud,r*.724,6,0xc2da69,0x287650,.21,4)
   }
-  bank('Salt wind grove')
+  bank('소금바람 숲')
 
   // A salt-bent crown frames the water above the eastern curve, clear
   // of the turning court. Keep its low bough over the outer grass bank.
@@ -615,7 +615,7 @@ export function growForest(w:World,bounds:Boundaries,art:Pick<Art,'crown'>,small
     [56.237,7.894,25.06,1.671],[60.726,9.18,26.951,2.026],[57.16,9.277,27.616,1.918]])fan(bend,tx,ty,tz,r)
   for(const [tx,ty,tz,r] of [[58.416,5.274,23.868,1.419],[59.467,6.348,25.217,1.675],
     [56.377,5.988,23.446,1.388],[57.473,5.129,24.962,1.251]])fan(low,tx,ty,tz,r)
-  bank('The valley bend')
+  bank('골짜기 굽이')
   const sx=33.57,sz=-.771
   roots(sx,sz,.594)
   const shoulder=limb([[sx,ground(sx,sz)-.38,sz],[33.46,7.136,-.223],[33.05,7.379,.604],
@@ -632,7 +632,7 @@ export function growForest(w:World,bounds:Boundaries,art:Pick<Art,'crown'>,small
     [32.412,5.194,4.16,1.112],[35.193,4.456,3.211,1.122]])fan(trail,tx,ty,tz,r)
   garland(trail,V(32.184,5.834,5.344),.464,true)
   garland(trail,V(33.695,5.319,5.114),.388,false)
-  bank('The high shoulder')
+  bank('높은 어깨')
   // The windward branches frame the shell on the ridge below the
   // loom-house. Plant last so no earlier tree changes its silhouette.
   tree(16.625,-19.51,1.063,-.96,9,1.22)
@@ -641,6 +641,6 @@ export function growForest(w:World,bounds:Boundaries,art:Pick<Art,'crown'>,small
     [16.55,7.89,-18.78,1.51],[15.38,6.33,-17.52,1.35],[14.82,3.42,-16.87,1.5],
     [17.65,6.07,-18.51,1.365],[15.31,4.56,-16.16,1.11]])
     crown(V(x,y,z),r,.44+.43*seed())
-  bank('North saddle')
+  bank('북쪽 안부')
   return (_,__,eye)=>{for(const update of banks)update(eye)}
 }

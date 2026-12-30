@@ -7,7 +7,7 @@ export class CasementGlass extends MeshBasicMaterial {
   constructor(){
     super({vertexColors:true,side:DoubleSide,transparent:true,
       opacity:.17,depthWrite:false,forceSinglePass:true})
-    this.name='Haven window glass'
+    this.name='헤이븐 창유리'
   }
 }
 

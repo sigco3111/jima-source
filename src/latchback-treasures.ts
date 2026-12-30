@@ -104,7 +104,7 @@ function purse(d:Draw){
 function keepsake(rig:BearRig,base:Bone){
   const x=-.054,y=.146,z=.537
   const hook=new Draw()
-  const hanger=rig.joint(base,'Keepsake hook',[x,.63,z-.04])
+  const hanger=rig.joint(base,'기념 고리',[x,.63,z-.04])
   // Local to the pin so the polished tip goes through the ring and
   // swings freely below the top of the cupboard when unloaded.
   hook.egg([0,0,0],[.043,.022,.041],0xd99838,10,4)
@@ -113,7 +113,7 @@ function keepsake(rig:BearRig,base:Bone){
     [0,-.092,.074],[0,-.073,.09]],.011,(u,v)=>tint(0xe88f32,1+.52*sin(TAU*u)+.25*v),8,14)
   hook.egg([0,-.073,.089],[.016,.017,.015],gold,8,5)
   rig.bind(hanger,hook,'gold')
-  const leaf=rig.joint(base,'Cabinet jade leaf',[x,y,z])
+  const leaf=rig.joint(base,'장 속 옥잎',[x,y,z])
   const dial=new Draw(),wire=new Draw(),brass=new Draw()
   drawJadeLeaf(dial,wire)
   brass.ring([0,0,-.019],[0,0,1],.354,.014,0xedac45,44,6)

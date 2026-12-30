@@ -135,7 +135,7 @@ export function villageHeights(w:World,bounds:Boundaries,reduce:()=>boolean,crow
   const spur=new Boundaries()
   const make=(tea:boolean)=>{
     const {x,z}=tea?teaDeck:bookDeck
-    const h=new Court(w,spur,tea?'Wind tea veranda':'Cove reading room',x,z,0)
+    const h=new Court(w,spur,tea?'바람차 베란다':'만 독서실',x,z,0)
     veranda(h,tea)
     rafters(h,tea)
     windowBoxes(h,tea)

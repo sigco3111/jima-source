@@ -102,7 +102,7 @@ function salt(small:boolean){
         #include <colorspace_fragment>
       }`
   }))
-  mesh.name='Pilot wash'
+  mesh.name='키잡이 물빛'
   mesh.renderOrder=-1
   mesh.frustumCulled=false
   let head=0,last=-Infinity
@@ -132,7 +132,7 @@ function salt(small:boolean){
 export function pilotPods(w:World,blocked:(x:number,z:number,r:number)=>boolean,small:boolean,
   reduce=()=>false,escort:()=>Escort|undefined=()=>undefined):Update{
   const group=new T.Group()
-  group.name='Feather pilots'
+  group.name='깃 키잡이들'
   group.visible=false
   w.root.add(group)
   const wash=salt(small)

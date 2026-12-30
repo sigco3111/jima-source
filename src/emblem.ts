@@ -135,7 +135,7 @@ void main(){
 }`
 export function emblem(parent:T.Object3D){
   const root=at(parent), mount=at(root,[-17,-2,0])
-  root.name='JIMA · pearl and tide'
+  root.name='JIMA · 진주와 조수'
   const letters=alphabet()
   const cut=(outlines:Glyph[],depth:number,bevelSize:number,coat:T.Material,z:number,y=0)=>{
     const g=new T.ExtrudeGeometry(outlines,{depth,bevelSize,bevelSegments:4,bevelThickness:bevelSize,curveSegments:16})

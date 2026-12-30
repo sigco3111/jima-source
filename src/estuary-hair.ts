@@ -1148,7 +1148,7 @@ vec3 comb(vec3 n,vec3 v,vec3 tint,float visibility){
 `
 function hairMaterial(dye:T.Color,study:{value:number},cut:number){
   const m=new T.MeshPhongMaterial({vertexColors:true,side:T.DoubleSide})
-  m.name='Estuary · woven hair'
+  m.name='하구 · 땋은 머리'
   m.customProgramCacheKey=()=> 'estuary-woven-hair-2'
   m.onBeforeCompile=s=>{
     Object.assign(s.uniforms,{study,reed:{value:+(cut===5)},cove:{value:+(cut===6)},lacquer:{value:+(cut>=13)},ebb:{value:+(cut>=14)},dye:{value:dye},keyDir:{value:lightDirection},phase:skyPhase})
@@ -1272,7 +1272,7 @@ export function estuaryHair(parent:T.Object3D,cut:number,dye:T.Color,faceID:numb
       // the local portrait socket so only the character can move the hair.
       if(!settle){
         const socket=parent.parent as (T.Object3D&{shoulderFrame?:T.Quaternion})|null
-        if(socket&&(args[5]||socket.shoulderFrame||socket.name==='Portrait socket'))
+        if(socket&&(args[5]||socket.shoulderFrame||socket.name==='초상 홈'))
           rotation.copy(socket.quaternion).multiply(parent.quaternion)
         else rotation.copy(parent.quaternion)
         pose.setFromQuaternion(rotation)

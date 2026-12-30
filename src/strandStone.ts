@@ -209,5 +209,5 @@ export function erode(src:Draw,blocks:Outcrop[],material:T.Material,parent:T.Gro
     sum.normalize()
     for(let k=a;k<=b;k++)n.setXYZ(k,sum.x,sum.y,sum.z)
   }
-  mesh.name='Shore outcrops'
+  mesh.name='해안 바위'
 }

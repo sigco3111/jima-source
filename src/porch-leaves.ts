@@ -223,7 +223,7 @@ function grip(g:Draw,s:number,face:number,c:Stain){
 
 function leaf(root:T.Group,id:number,s:number,opal:T.MeshLambertMaterial,latch:T.MeshLambertMaterial,c:Stain){
   const panel=at(root,[0,0,rail]),wood=new Draw(),g=new Draw(),glass=new Draw()
-  panel.name=s<0?'Port sliding leaf':'Starboard sliding leaf'
+  panel.name=s<0?'좌현 미닫이':'우현 미닫이'
   // A dark backing closes the joints between the individual boards.
   // This keeps each bevel distinct when viewed along a sliding leaf.
   wood.beam([s*.496,.017,0],[s*.496,2.631,0],.821,.031,c.ink,plane,.07)
@@ -279,7 +279,7 @@ function leaf(root:T.Group,id:number,s:number,opal:T.MeshLambertMaterial,latch:T
   g.build(panel,'paint')
   glass.build(panel,opal,false,true)
   const hook=at(panel,[s*.173,1.166,.061])
-  hook.name='Hinged brass pull'
+  hook.name='경첩 놋쇠 손잡이'
   const pull=new Draw()
   pull.ring([0,-.087,0],[0,0,1],.087,.013,gilt,30,7)
   pull.egg([0,-.172,.004],[.032,.043,.017],gilt,12,7)
@@ -294,7 +294,7 @@ export function porchLeaves(w:World,id:number,root:T.Group){
   const c=stains[id]
   const surround=new Draw()
   casing(surround,c)
-  surround.build(root,'paint').name='Pocket covers and arched reveal'
+  surround.build(root,'paint').name='주머니 덮개와 아치형 벽감'
   const latch=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,emissive:brass,emissiveIntensity:0})
   const opal=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,emissive:c.gem,
     emissiveMap:shellLight??=lightThroughShell(),emissiveIntensity:.027})

@@ -127,7 +127,7 @@ export function signalFlower(parent:T.Group,x:number,z:number,tone:number){
 // when she cups both hands. Keep this light in actor space as she turns.
 export function lanternMoth(parent:T.Group,head:number){
   const insect=at(parent)
-  insect.name='Lantern moth'
+  insect.name='등잔나방'
   const fan=mothling(insect,'lantern')
   return (t:number,work:number,song:number,calm:boolean)=>{
     const f=calm?.24:1
@@ -146,7 +146,7 @@ function courier(parent:T.Group,errand=false){
   const root=at(parent),body=new Draw(),brow=new Draw(),toes=new Draw(),shell=at(root)
   const ermine=0xffecd0,berry=0xd94436
   const fur=errand?0xb54d37:0x236169,mantle=errand?0xd7733b:lagoon
-  root.name=errand?'Mugi · tea windling':'Pell · letter windling'
+  root.name=errand?'무기 · 차 바람':'펠 · 편지 바람'
   root.scale.setScalar(errand?.88:1)
   body.egg([0,.047,-.06],[.21,.223,.367],(u,v)=>tint(v<.42?cream:mantle,.85+.21*v),27,14)
   body.egg([0,.045,.116],[.194,.183,.179],ermine,26,15)

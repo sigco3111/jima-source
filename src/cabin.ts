@@ -688,7 +688,7 @@ function roof(room:T.Group,ribs:Draw){
     ribs.beam([-2.655,2.419,z],[2.655,2.419,z],.138,.161,0xaa6942,top,.23,.098)
   }
   finish(wood,room,'wood','Sculpted eaves')
-  finish(tiles,room,'paint','Sea-glazed scales')
+  finish(tiles,room,'paint','바다 유약 비늘')
   finish(ribs,room,'wood','Ceiling ribs')
   finish(band,room,'paint','Polished eave ends',false)
 }
@@ -839,8 +839,8 @@ function cradle(room:T.Group,fittings:T.Group){
     bands.ring([X,y+.046,Z],top,.032,.012,sap,10,5)
     bell.position.set(X,y-.061,Z)
   }
-  finish(hull,room,'wood','Mantle forks')
-  finish(bands,room,'paint','Lines of new growth',false)
+  finish(hull,room,'wood','갑각 갈래')
+  finish(bands,room,'paint','새로 자란 선',false)
 }
 
 // Train trailing growth over the curved lips, keeping each rooted tuft
@@ -853,8 +853,8 @@ function trainGarden(room:T.Group){
   const branch=V()
   for(const part of room.children){
     if(!(part instanceof T.Mesh))continue
-    const foliage=part.name==='Garden of the carapace'
-    if(!foliage&&(part.name!=='Living carapace'||part.material.name!=='wood'))continue
+    const foliage=part.name==='갑각의 정원'
+    if(!foliage&&(part.name!=='살아 있는 갑각'||part.material.name!=='wood'))continue
     const g=part.geometry as T.BufferGeometry
     const p=g.attributes.position,color=g.attributes.color
     for(let j=0;j<p.count;j++){

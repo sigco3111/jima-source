@@ -122,7 +122,7 @@ export function crossingPrint(actions:Controls):Screen|undefined{
       // A trusted tap on the film or the game's P shortcut resumes playback.
       if(error.name==='NotAllowedError'){
         actions.hold(true)
-        message.textContent='Tap to play or press P'
+        message.textContent='눌러서 시작하거나 P를 누르세요'
       }
       else failed=true
     })
@@ -171,13 +171,13 @@ export function crossingPrint(actions:Controls):Screen|undefined{
 export function filmOverlay(rewatch:boolean,onSkip:()=>void,resume:()=>void,...content:HTMLElement[]){
   const stage=document.createElement('section')
   stage.id='crossing'
-  stage.setAttribute('aria-label','The Crossing')
+  stage.setAttribute('aria-label','건너기')
   const style=document.createElement('style')
   style.textContent=filmStyle
   const skip=document.createElement('button')
   skip.type='button'
   skip.className='skip'
-  skip.setAttribute('aria-label',rewatch?'Return to game':'Skip film')
+  skip.setAttribute('aria-label',rewatch?'게임으로 돌아가기':'영상 건너뛰기')
   skip.setAttribute('aria-keyshortcuts','K Escape')
   skip.innerHTML=`<svg aria-hidden="true" viewBox="0 0 32 32" fill="currentColor">
     <path d="M6 8.5Q6 7.1 7.2 8l8.8 6.9V8.5Q16 7.1 17.2 8l9.2 7.1q1 .9 0 1.8L17.2 24q-1.2.9-1.2-.5v-6.4L7.2 24Q6 24.9 6 23.5Z"/>

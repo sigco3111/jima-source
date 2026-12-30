@@ -16,7 +16,7 @@ export function glassPath(w:World,bounds:Pick<Boundaries,'outside'|'block'>,hasL
     tell:(text:string)=>void,reduced:()=>boolean=()=>false){
   const {x,z}=glassDoor,y=w.ground(x,z)
   const root=at(w.root,[x,y,z]),eye=w.camera.position
-  root.name='Glass Archive'
+  root.name='유리 기록관'
   const hall=archive(root,marks),table=voyageTable(root)
   // Every wall, including the blind rear edges, has a continuous swept barrier.
   for(let i=1;i<edges.length;i++){

@@ -70,7 +70,7 @@ export function residentRequest(id:number,greeting:string,choices:readonly strin
   if(id===2||id>3)return
   if(id===1){
     if(statement&&/^yui (?:also )?(?:kept watch|stood watch|was on watch)(?: too| as well)?$/.test(line))
-      return pick('yui kept watch too')
+      return pick('유이도 함께 지켜봤다')
     // Isao's first line can be the same with either state of the chart.
     // His two authored answers differ in how much they give away.
     if(/^who(?:(?:s| is) (?:still )?(?:overdue|missing|late)| are you (?:waiting|watching) for)$/.test(line))

@@ -4,8 +4,8 @@ import {
 } from './luma-keepsake-kit.ts'
 
 export const north:Stories={
-  'Paper rooms':['Wake the paper heron','flutter',
-    'The first sheet from a new vat is always a bird. A wing that tears means another night of soaking.',(d,piece)=>{
+  '종이방':['종이 왜가리 깨우기','flutter',
+    '새 통에서 처음 뜬 종이는 늘 새가 된다. 날개가 찢어지면 하룻밤 더 담가야 한다.',(d,piece)=>{
     for(let i=0;i<4;i++)turn(d,0,0,i*.067,()=>box(d,0,.021+.039*i,0,.661,.04,.489,i%2?red:ivory))
     for(const s of [-1,1])line(d,[[s*.073,.154,0],[s*.073,.312,0]],.012,copper)
     d.egg([0,.342,0],[.141,.096,.181],ivory,6,4)
@@ -17,8 +17,8 @@ export const north:Stories={
       p.sheet(4,4,(u,v)=>[s*.457*v,.046*cos(u*TAU*2),.353*(u-.5)*(1-v*.96)-.155*v],(u,v)=>tint(v===1?red:ivory,.84+.15*cos(u*TAU*2)))
     },(m,u,h,q)=>{m.rotation.z=s*(.163+h*(.418+.647*sin(3*q)))})
   }],
-  'Bindery':['Set the book press','seed',
-    'There’s a curl of blue thread in every spine. It marks the books we’ll mend for free, however many times.',(d,piece)=>{
+  'Bindery':['제본 압착기 조이기','seed',
+    '책등마다 파란 실이 한 올 들어 있다. 몇 번이든 무료로 고쳐 줄 책이라는 표시다.',(d,piece)=>{
     frame(d,.731,.778)
     for(let i=0;i<2;i++){
       const y=.115+i*.129
@@ -36,8 +36,8 @@ export const north:Stories={
     piece([0,.37,0],p=>box(p,0,.039,0,.618,.072,.471,cedar),
       (m,u,h)=>{m.position.y=.115*(1-h)})
   }],
-  'Dry store':['Offer the bruised plum','pet',
-    'Only the bruised ones go to the cart beetle. He checks the good basket too, just in case we missed one.',(d,piece)=>{
+  '건조 창고':['멍든 자두 건네기','pet',
+    '멍든 것만 수레벌레한테 간다. 혹시 놓친 게 있나 좋은 바구니도 살펴보고.',(d,piece)=>{
     box(d,-.112,.044,-.035,.625,.088,.45,plum)
     for(let i=0;i<5;i++){
       const a=i*TAU/5
@@ -61,8 +61,8 @@ export const north:Stories={
       m.rotation.x=.101*h*sin(q*5)
     })
   }],
-  'Lantern school':['Light the practice star','chime',
-    'My first star had six points. The teacher kept the crooked one and hung it over her own desk.',(d,piece)=>{
+  '등잔 학교':['연습별 밝히기','chime',
+    '내 첫 별은 꼭짓점이 여섯 개였어. 선생님은 삐뚤어진 그 별을 간직하고 책상 위에 걸어 두셨어.',(d,piece)=>{
     frame(d,.719,.878,-.045)
     line(d,[[0,.837,-.045],[0,.682,-.045]],.019,red)
     d.ring([0,.449,-.045],face,.326,.018,gold,18,4)
@@ -72,8 +72,8 @@ export const north:Stories={
       lance(p,[0,0,0],[-.23,-.152,0],.06,[.03,-.04,0],face,copper,red)
     },(m,u,h,q)=>{m.rotation.z=q;m.scale.setScalar(.63+.37*h)},true)
   }],
-  'Cistern loft':['Tip the measure','splash',
-    'One bucket for every roof on the lane. The last splash lands in the pot of mint by the stairs.',(d,piece)=>{
+  '물탱크 다락':['되 기울이기','splash',
+    '골목 지붕마다 양동이 하나. 마지막 물이 계단 옆 민트 화분에 떨어진다.',(d,piece)=>{
     bowl(d,-.19,0,0,.237,.13,lagoon,mint)
     disc(d,.125,0,0,.16,.081,plum)
     for(const s of [-1,1])line(d,[[.125,.065,0],[.124,.42,.19*s]],.029,cedar)
@@ -85,8 +85,8 @@ export const north:Stories={
     piece([-.074,.266,0],p=>line(p,[[-.01,0,0],[-.042,-.026,0],[-.078,-.158,0]],.036,mint,6),
       (m,u,h)=>{m.scale.setScalar(.01+.99*smooth(.64,.99,h))},true)
   }],
-  'North dial':['Trace the north star','chime',
-    'Follow the wide road north of the gardens. The dial’s line runs all the way to the glass on the ridge.',(d,piece)=>{
+  '북쪽 눈금판':['북극성 따라 그리기','chime',
+    '정원 북쪽 넓은 길을 따라가. 눈금판의 선이 능선 위 유리까지 이어진다.',(d,piece)=>{
     disc(d,0,0,0,.265,.056,plum)
     disc(d,0,.046,0,.212,.078,copper)
     d.ring([0,.473,0],face,.364,.032,gold,24,5)
@@ -99,8 +99,8 @@ export const north:Stories={
       p.ring([0,0,0],face,.164,.011,mint,14,4)
     },(m,u,h)=>{m.rotation.z=PI*(h-1)},true)
   }],
-  'Glass orchard':['Catch the glass bloom','chime',
-    'Wind took the last plum flowers one spring. We hung glass ones so the bees would remember the way.',(d,piece)=>{
+  '유리 과수원':['유리 꽃 받기','chime',
+    '어느 봄 바람이 마지막 자두꽃을 다 가져갔어. 벌들이 길을 기억하도록 유리꽃을 매달았지.',(d,piece)=>{
     lathe(d,0,0,0,[[.11,0],[.21,.126],[.188,.203],[.093,.274],[.108,.31],[0,.31]],blue,12)
     d.ring([0,.299,0],up,.109,.015,gold,12,4)
     for(let i=-1;i<=1;i++){
@@ -113,8 +113,8 @@ export const north:Stories={
       },(m,u,h,q)=>{m.scale.setScalar(.59+.47*h);m.rotation.z=q*(i||2);m.rotation.y=sin(q*2+i)*h*.84},true)
     }
   }],
-  'Ropewalk':['Haul the basket','seed',
-    'The baker sends hot rolls upstairs by rope. On the way down we send him a jar of plum butter.',(d,piece)=>{
+  'Ropewalk':['바구니 끌어올리기','seed',
+    '제빵사가 뜨거운 빵을 줄로 위층에 보낸다. 내려보낼 땐 자두 버터 한 병을 곁들인다.',(d,piece)=>{
     frame(d,.775,.817,-.164)
     line(d,[[-.202,.866,0],[.202,.866,0]],.014,ivory)
     for(const s of [-1,1]){
@@ -135,8 +135,8 @@ export const north:Stories={
       },(m,u,h)=>{m.position.y=.224*(s===1?h:1-h)})
     }
   }],
-  'Spindles':['Wind the silk','flutter',
-    'The pale thread marks each arm’s length. I never knew my father was so tall until I tried to wind his skein.',(d,piece)=>{
+  'Spindles':['비단 감기','flutter',
+    '옅은 실이 팔 길이마다 표시를 한다. 아버지 실타래를 감아 보고서야 그분이 그렇게 컸다는 걸 알았다.',(d,piece)=>{
     disc(d,0,0,0,.273,.069,plum)
     disc(d,0,.043,0,.04,.69,copper)
     bead(d,0,.734,0,.058,red)
@@ -148,8 +148,8 @@ export const north:Stories={
       bead(p,.181,.538,0,.043,lagoon)
     },(m,u,h,q)=>{m.rotation.y=-3*q;m.position.y=.059*h})
   }],
-  'Menders':['Stitch the torn sail','seed',
-    'Find the red patch on the south balcony. I stitched that sail on my lap the winter my foot was in a splint.',(d,piece)=>{
+  'Menders':['찢어진 돛 꿰매기','seed',
+    '남쪽 발코니의 붉은 헝겊을 찾아. 발에 부목을 하고 지낸 그 겨울에 무릎 위에서 그 돛을 꿰맸어.',(d,piece)=>{
     frame(d,.789,.786,-.015)
     box(d,0,.398,0,.736,.581,.035,ivory)
     line(d,[[-.169,.476,.026],[-.022,.352,.026],[.061,.422,.026],[.174,.327,.026]],.017,plum)
@@ -163,8 +163,8 @@ export const north:Stories={
       p.ring([.106,.133,0],face,.028,.009,gold,8,4)
     },(m,u,h,q)=>{m.position.set(-.221*cos(q),.081*sin(6*q),.024*cos(6*q))})
   }],
-  'Blue kite':['Let out the blue kite','flutter',
-    'I can’t see my brother’s door from here. When his kite clears the roofs I know he’s home.',(d,piece)=>{
+  '파란 연':['파란 연 날리기','flutter',
+    '여기선 형네 문이 안 보여. 형 연이 지붕 위로 뜨면 집에 온 걸 알아.',(d,piece)=>{
     disc(d,0,0,0,.227,.058,plum)
     disc(d,0,.051,0,.162,.114,red)
     d.ring([0,.099,0],up,.163,.029,ivory,14,4)

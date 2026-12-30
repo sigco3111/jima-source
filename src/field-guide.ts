@@ -20,22 +20,22 @@ export function fieldGuide(hooks:Hooks){
   const root=host.attachShadow({mode:'open'})
   root.innerHTML=`<style>${fieldStyle}</style>
     <div class="hud" hidden>
-      <div class="tools" role="group" aria-label="Field equipment">
-        <button data-tool="book" title="Field journal (B)" aria-label="Open field journal" aria-keyshortcuts="B">${bookArt}<kbd>B</kbd></button>
-        <button data-tool="bag" title="Field satchel (I)" aria-label="Open satchel" aria-keyshortcuts="I">${bagArt}<kbd>I</kbd></button>
+      <div class="tools" role="group" aria-label="현장 장비">
+        <button data-tool="book" title="현장 일지 (B)" aria-label="현장 일지 열기" aria-keyshortcuts="B">${bookArt}<kbd>B</kbd></button>
+        <button data-tool="bag" title="현장 가방 (I)" aria-label="가방 열기" aria-keyshortcuts="I">${bagArt}<kbd>I</kbd></button>
       </div>
       <div class="toast" hidden>${starArt}<span role="status" aria-atomic="true"></span></div>
     </div>
     <dialog aria-labelledby="journal-title">
       <header>
-        <h2 id="journal-title" tabindex="-1" autofocus>${bookArt}<span>Field journal</span></h2>
-        <div role="group" aria-label="Journal pages" class="tabs">
+        <h2 id="journal-title" tabindex="-1" autofocus>${bookArt}<span>현장 일지</span></h2>
+        <div role="group" aria-label="일지 페이지" class="tabs">
           <button data-page="chart" aria-pressed="true">${mapArt}Island chart</button>
           <button data-page="animals" aria-pressed="false">${pawArt}Creatures</button>
         </div>
-        <button class="close" title="Close (Esc)" aria-label="Close journal">${lineArt('M6 6L18 18M6 18L18 6')}</button>
+        <button class="close" title="닫기 (Esc)" aria-label="일지 닫기">${lineArt('M6 6L18 18M6 18L18 6')}</button>
       </header>
-      <section class="island" aria-label="Island chart">
+      <section class="island" aria-label="섬 도표">
         <div class="spread">
           <div class="chart"></div>
           <div class="key">
@@ -50,11 +50,11 @@ export function fieldGuide(hooks:Hooks){
             <div class="bearing">${keyArt.you}<span></span></div>
             <p></p><div class="way"></div>
           </div>
-          <h4>Destinations</h4>
-          <div class="stations" role="group" aria-label="Choose a destination"></div>
+          <h4>목적지</h4>
+          <div class="stations" role="group" aria-label="목적지 고르기"></div>
         </div>
       </section>
-      <section class="creatures" aria-label="Creature notes" hidden>
+      <section class="creatures" aria-label="생물 기록" hidden>
         <div class="plates"></div>
         <button class="locate">${mapArt}Show on chart${lineArt('M3 12H20M13 5L20 12L13 19')}</button>
       </section>
@@ -93,9 +93,9 @@ export function fieldGuide(hooks:Hooks){
     selected=id
     const goal=list.find(p=>p.id===id)!
     const {distance,compass,angle,turn}=bearing(here,goal)
-    get('.rubric span').textContent=id==='trail'?'On the trail':'Chosen marker'
+    get('.rubric span').textContent=id==='trail'?'길 위':'고른 표지'
     get('h3').textContent=goal.label
-    get('.bearing span').textContent=distance?distance+' m '+compass+' · '+turn:'You’re here'
+    get('.bearing span').textContent=distance?distance+' m '+compass+' · '+turn:'여기가 당신 자리'
     get('.bearing svg').style.transform='rotate('+(angle+here.yaw)+'rad)'
     get('.bearing svg').style.display=distance?'':'none'
     get('.note p').textContent=goal.note
@@ -140,7 +140,7 @@ export function fieldGuide(hooks:Hooks){
       row.dataset.stop=v.id
       const {distance,compass}=bearing(here,v)
       row.innerHTML=icons[v.id]+'<span></span><small></small>'
-      row.querySelector('span')!.textContent=v.id==='trail'?'Current trail':v.label
+      row.querySelector('span')!.textContent=v.id==='trail'?'지금 걷는 길':v.label
       row.querySelector('small')!.textContent=distance?distance+' m '+compass:'Here'
       rows.append(row)
     }

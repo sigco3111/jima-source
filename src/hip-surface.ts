@@ -46,7 +46,7 @@ export function hipSurface(mesh:SkinnedMesh,fit:Fit){
       for(let j=4*i;j<4*i+4;j++){
         const b=bones[ids.array[j]]
         if(b===left||b===right)limb+=w.array[j]
-        if(b===pelvis||b.name==='Spine'||b.name==='Rib cage'||b===left||b===right)torso+=w.array[j]
+        if(b===pelvis||b.name==='Spine'||b.name==='갈비 우리'||b===left||b===right)torso+=w.array[j]
         if(b===pelvis||b===left||b===right)hip+=w.array[j]
       }
       if(torso<=.04)continue

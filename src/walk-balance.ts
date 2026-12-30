@@ -2,7 +2,7 @@ import {strideCredit} from './stride-take.ts'
 
 export const walkBalanceCredit={
   ...strideCredit,
-  changes:'JIMA fitted pelvis, shoulder and head motion from 264 level walking strides, aligned to heel strike and mirrored for alternating steps.'
+  changes:'JIMA는 평지 걷기 264걸음에서 골반·어깨·머리 움직임을 맞추고, 뒤꿈치 접지에 정렬해 좌우 교대 걸음으로 대칭화했다.'
 } as const
 
 // One stride starts at right heel strike. Odd harmonics change sign with

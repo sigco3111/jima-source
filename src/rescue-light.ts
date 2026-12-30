@@ -187,7 +187,7 @@ export function rescueLight(small:boolean){
   bank.colorSpace=T.SRGBColorSpace
   const boat=rescueCutter()
   const visitor=seatedPhotographer(),target=new T.Vector3()
-  visitor.body.name='Rescued photographer'
+  visitor.body.name='구조된 사진사'
   visitor.body.position.copy(aftSeat)
   visitor.body.rotation.y=.132
   boat.root.add(visitor.body)

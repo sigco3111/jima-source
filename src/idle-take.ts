@@ -1,11 +1,11 @@
 /** Neutral_ID from the original XSens BVH. See THIRD_PARTY.md. */
 export const idleCredit = {
   title: 'The 100STYLE Dataset – Neutral_ID',
-  author: 'Ian Mason, Sebastian Starke and Taku Komura',
+  author: '이안 메이슨, 세바스찬 스타르케, 타쿠 코무라',
   source: 'https://zenodo.org/records/8127870',
   project: 'https://www.ianxmason.com/100style/',
   license: 'https://creativecommons.org/licenses/by/4.0/',
-  changes: 'JIMA measured pelvis and torso motion, centered and smoothed the cues, fitted an eight-second loop and adapted its sway to each stance.'
+  changes: 'JIMA는 골반과 몸통 움직임을 계측해 신호를 중심화하고 다듬어, 8초 루프를 맞추고 자세마다 흔들림을 조정했다.'
 } as const
 
 // One row per quarter second. Periodic cubic B-spline coefficients, not

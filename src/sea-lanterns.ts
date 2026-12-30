@@ -239,8 +239,8 @@ export function seaLanterns(w:World,blocked:(x:number,z:number,r:number)=>boolea
   const mote=attr(dust,'mote'),light=attr(dust,'light')
   const flies=new T.Mesh(wings,new T.ShaderMaterial({...lacquer,uniforms:{uHour:skyPhase},side:T.DoubleSide}))
   const sparks=new T.Mesh(dust,new T.ShaderMaterial({...glimmer,transparent:true,depthWrite:false}))
-  flies.name='Sea lanterns · glasswings'
-  sparks.name='Sea lanterns · pollen'
+  flies.name='바다 등 · 유리날개'
+  sparks.name='바다 등 · 꽃가루'
   sparks.renderOrder=3
   flies.visible=sparks.visible=false
   w.root.add(flies,sparks)

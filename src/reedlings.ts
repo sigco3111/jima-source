@@ -236,7 +236,7 @@ function mantle(root:T.Group,young:boolean){
     lance(d,body(a,-.19,1.02),body(a+s*.11,-.818+.07*cos(i*3),1.078),.078,
       [.023*s,0,.02*cos(a)],[s,0,cos(a)],0xf9ecba,i%2?0xe1cba1:0xfff7d5,4)
   }
-  taper(d).build(root).name='Rain vanes'
+  taper(d).build(root).name='비 날개'
 }
 
 const nozzle=V(0,.463,.866)
@@ -307,7 +307,7 @@ function crown(head:T.Group,young:boolean){
   geometry.morphTargetsRelative=true
   geometry.morphAttributes.position=[new T.BufferAttribute(flex,3)]
   const cap=new T.Mesh(geometry,material())
-  cap.name='Honey bill'
+  cap.name='꿀 부리'
   cap.castShadow=cap.receiveShadow=true
   head.add(cap)
   const expression=face(head,headPos)
@@ -432,7 +432,7 @@ function dewlap(head:T.Group,clock:{value:number}){
         #include <colorspace_fragment>
       }`
   }))
-  pouch.name='Tide pouch'
+  pouch.name='조수 주머니'
   seam.add(pouch)
   return (t:number,k:number,step:number)=>{
     level.value=k
@@ -707,11 +707,11 @@ function reedling(w:World,root:T.Group,b:Boundaries,clock:{value:number},young:b
 
 export function makeReedlings(w:World,bounds:Boundaries):{tick:Update,water:()=>void,ripe:()=>boolean}{
   const root=at(w.root),clock={value:0},seed=random(3920),bank=new Draw()
-  root.name='The rain nursery'
+  root.name='비 보육원'
   beds(w,bounds,bank)
   wornTrack(root,bank,w.ground)
   const well=cistern(w,bounds,bank)
-  taper(bank).build(root).name='Tilled earth and the catch leaf'
+  taper(bank).build(root).name='일군 흙과 받는 잎'
   const drop=new Draw()
   drop.egg([0,0,0],[.029,.057,.029],0xa0ffec,8,5)
   const drip=drop.build(root,'sun',false,false)
@@ -729,7 +729,7 @@ export function makeReedlings(w:World,bounds:Boundaries):{tick:Update,water:()=>
     if(nearby)w.sound('burble',splashAt(2.12))
   }
   const jug=at(root,shift(well,0,.63,0))
-  jug.name='Catch leaf'
+  jug.name='받는 잎'
   w.addAction({anchor:jug,radius:.47,reach:2.85,enabled,use:water})
   const plants:Seed[]=[],blooms:((dt:number)=>void)[]=[]
   const seeds=new T.InstancedMesh(new T.SphereGeometry(.018,6,4),new T.MeshBasicMaterial({color:0xffdf6c}),19)
@@ -766,7 +766,7 @@ export function makeReedlings(w:World,bounds:Boundaries):{tick:Update,water:()=>
       const point=batch[i].p.clone().lerp(batch[i+1].p,.5)
       point.y+=.458
       const anchor=at(root,point)
-      anchor.name='Coral reed'
+      anchor.name='산호 갈대'
       w.addAction({anchor,radius:.321,reach:2.628,enabled,use:()=>harvest(point)})
     }
   }

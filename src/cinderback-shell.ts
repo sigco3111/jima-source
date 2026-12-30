@@ -29,7 +29,7 @@ export function shell(root:Group,heat:Draw){
   const outline=d.indices.length
   garden(d)
   const shell=d.build(root,'stone')
-  shell.name='Cinderback · fired scales'
+  shell.name='신더백 · 구운 비늘'
   function pose(breath:number,near:boolean){
     // Inhale against the stationary oven lining. A 4 mm rise at the
     // highest course keeps every paw grounded and the drawer seated.

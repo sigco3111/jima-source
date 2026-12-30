@@ -276,7 +276,7 @@ export function silkPigment(){
   for(const [x,y,r] of [[363,460,2],[374,453,3],[428,394,4],[355,414,5],[372,398,2],[481,507,4]])star(x,y,r)
   fringe(1)
   atlas=new T.CanvasTexture(paper)
-  atlas.name='Sickle and nacre · scales on both vanes'
+  atlas.name='낫과 진주층 · 양쪽 날개에 비늘'
   atlas.colorSpace=T.SRGBColorSpace
   atlas.flipY=false
   atlas.anisotropy=4

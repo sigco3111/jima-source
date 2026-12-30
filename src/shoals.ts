@@ -205,7 +205,7 @@ function batch(w: World, kite: boolean, count: number) {
   material.name = 'paint'
   const pose = new Mesh(geometry, material)
   const mesh = new InstancedMesh(geometry, material, count)
-  mesh.name = kite ? 'Tide kites' : 'Sun pennants'
+  mesh.name = kite ? '조수 연' : '햇살 깃발'
   mesh.instanceMatrix.setUsage(DynamicDrawUsage)
   mesh.frustumCulled = false // visibility is checked per shoal
   mesh.setMorphAt(0, pose)

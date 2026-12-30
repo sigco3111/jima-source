@@ -55,17 +55,17 @@ export function readPage(raw:unknown):Page|null{
 }
 export function place({berth:{walker:{x,z},pilot},village}:Page,survey=false){
   const sea=(village as {turtle?:{stage?:string}}|undefined)?.turtle
-  if(sea?.stage)return 'Tide turtle'
-  if(pilot?.active)return 'Pearl helm'
+  if(sea?.stage)return '조수 거북이'
+  if(pilot?.active)return '진주 투구'
   // The old eastern survey overlaps the far edge of Haven. Only that
   // expedition has an inland road beyond the village.
   if(survey&&x>111){
-    if(Math.hypot(x-220,z+128)<19)return 'Glass Archive'
-    if(z< -82)return 'North pass'
-    if(x>279)return 'Salt shore'
-    if(x>=163&&z<=13)return 'Eastern hills'
-    if(z>13&&x>208)return 'Reed beds'
-    return z> -23?'Sunplum orchard':'Haven road'
+    if(Math.hypot(x-220,z+128)<19)return '유리 기록관'
+    if(z< -82)return '북쪽 고개'
+    if(x>279)return '소금 해안'
+    if(x>=163&&z<=13)return '동쪽 언덕'
+    if(z>13&&x>208)return '갈대밭'
+    return z> -23?'해살자두 과수원':'헤이븐 길'
   }
   return photoPlace(x,z,false)
 }

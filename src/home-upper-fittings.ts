@@ -123,9 +123,9 @@ function observatory(f:Fittings):Motion{
   dial.egg([0,.351,.051],[.048,.048,.037],flax,10,6)
   dial.egg([0,-.351,0],[.063,.063,.063],glass,12,6)
   const orbit=dial.build(at(f.group,pivot))
-  orbit.name='Night watch · orbits'
+  orbit.name='밤 관측 · 궤도'
   f.contact(0,0,0,.501,.402)
-  return {point:[0,.569,.149],cue:'chime',label:'Turn the sky',time:4.47,pose(t){
+  return {point:[0,.569,.149],cue:'chime',label:'하늘 돌리기',time:4.47,pose(t){
     orbit.rotation.z=.514+TAU*smooth(0,1,t)
   }}
 }
@@ -191,9 +191,9 @@ function propagator(f:Fittings):Motion{
   canopy.stroke([[0,.841,0],[0,.886,0]],[.094,.064,.039,.041],gold,10,5)
   canopy.egg([0,.894,0],[.035,.022,.035],pale,8,5)
   const bell=canopy.build(f.group)
-  bell.name='Bell jar · lifting frame'
+  bell.name='유리 돔 · 들어 올리는 틀'
   f.contact(0,0,0,.491,.406)
-  return {point:[0,.574,.248],label:'Lift the bell jar',cue:'seed',time:3.97,pose(t){
+  return {point:[0,.574,.248],label:'유리 돔 들어 올리기',cue:'seed',time:3.97,pose(t){
     bell.position.y=.448*(smooth(0,.319,t)-smooth(.641,1,t))
   }}
 }
@@ -229,7 +229,7 @@ function kite(f:Fittings):Motion{
   silk.stroke([[0,.465,.024],[0,-.46,.024]],.014,gold,6,1)
   silk.egg([0,0,.041],[.041,.064,.024],edge,10,5)
   const flying=silk.build(at(f.group,pivot))
-  flying.name='Sailcloth kite'
+  flying.name='돛천 연'
   // The sewing caddy uses a planed keel and two curved gunwales.
   for(const s of [-1,1]){
     const edgeOf=(u:number,v:number)=>V(.535+(u-.5)*.571,.006+v*(.154+.05*cos(u*TAU)),
@@ -243,7 +243,7 @@ function kite(f:Fittings):Motion{
     d.egg([x,.239,.203],[.015,.006,.015],ink,6,4)
   }
   f.contact(.53,0,.212,.338,.184)
-  return {point:[-.14,.767,-.04],label:'Test the kite',cue:'flutter',time:3.87,pose(t){
+  return {point:[-.14,.767,-.04],label:'연 시험하기',cue:'flutter',time:3.87,pose(t){
     flying.rotation.z=.126+.159*sin(TAU*t*2)*sin(PI*t)**2
     flying.rotation.y=.007+.203*sin(TAU*t*3)*sin(PI*t)**2
   }}

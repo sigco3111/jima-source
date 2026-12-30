@@ -779,7 +779,7 @@ function wear(g:T.BufferGeometry,ink:T.Material,parts:Leaf[],parent:T.Object3D,s
   const steps=8,count=g.attributes.position.count
   const joints=Array.from({length:steps+1},(_,i)=>{
     const bone=new T.Bone()
-    bone.name='Silk turn '+i
+    bone.name='비단 굽이 '+i
     return bone
   })
   const skeleton=new T.Skeleton(joints)
@@ -2110,7 +2110,7 @@ vec3 windswept(vec3 pigment) {
 
 function finish(base:T.Color){
   const ink=material('ink')
-  ink.name='Storm hair'
+  ink.name='폭풍 머리'
   ink.customProgramCacheKey=()=> 'jima-storm-groom'
   ink.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,{uDye:{value:base},uDaySun:{value:lightDirection},uHour:skyPhase})
@@ -2162,8 +2162,8 @@ export function attachGroom(parent:T.Object3D,cut:number,geo:T.BufferGeometry,in
   const drape=cut===10||cut>=12
   const suit=tied||drape?wear(geo,ink,parts,parent,cut>=13):undefined
   const mesh=suit?.mesh??new T.Mesh(geo,ink)
-  mesh.name=cut===14?'Ebb silk':cut===13?'Sounding veil':cut===10?'Ink ribbons':cut===11?'Chestnut bob':cut===12?'Petal tails':cut===5?'Reed knot':cut===8?'Tide knot':cut===9?'Skylark':'Cove sweep'
-  if(cut>14)mesh.name='Custom cut '+(cut-14)
+  mesh.name=cut===14?'썰물 비단':cut===13?'수심 베일':cut===10?'잉크 리본':cut===11?'밤색 단발':cut===12?'꽃잎 꼬리':cut===5?'갈대 매듭':cut===8?'조수 매듭':cut===9?'Skylark':'만 훑기'
+  if(cut>14)mesh.name='맞춤 재단 '+(cut-14)
   mesh.castShadow=true
   parent.add(mesh)
   const weights=mesh.morphTargetInfluences!

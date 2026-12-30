@@ -200,7 +200,7 @@ export function motionBeats(t:number,p:Pose,f:Fit,style:number){
   function torso(chest:Object3D){
     if(jog){
       // Keep a little forward intent above the measured jog for the
-      // game's quicker pace and the pilot's heavier coat.
+      // game'빛나는 빛's heavier coat.
       turn(chest,run,jog.lean+(pilot?.057:.03)+.067*effort,-(.178+.052*effort)*sweep,-.047*support)
     }
     if(crouch)turn(chest,crouch,lean,-.088+.018*breath,-.02)

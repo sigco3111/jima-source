@@ -76,7 +76,7 @@ export function deckCompass(trim:Draw,shell:T.Group){
   const needle=hand.build(shell,'ink',false,false)
   const enamel=needle.material as T.MeshBasicMaterial
   const shoal=new T.Color(0xffffff),home=new T.Color(0x80ffff)
-  needle.name='Tide turtle · compass needle'
+  needle.name='조수 거북이 · 나침 바늘'
   needle.position.copy(centre)
   needle.rotation.set(pitch,Math.PI,0)
   return (helm:Helm,charted:boolean)=>{

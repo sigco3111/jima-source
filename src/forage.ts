@@ -30,7 +30,7 @@ export function harvest(w:World,bounds:Pick<Boundaries,'block'>,bag:Satchel,
     const crop=fruit.build(group)
     crop.name=title
     const anchor=at(group,[0,level*.76,0])
-    anchor.name=(kind==='glass'?'Collect sea glass':kind==='reed'?'Gather salt reed':'Pick a sunplum')
+    anchor.name=(kind==='glass'?'바다 유리 줍기':kind==='reed'?'소금 갈대 모으기':'해살자두 따기')
     const point=anchor.getWorldPosition(V()),eye=w.camera.position
     if(kind!=='reed')bounds.block(x,z,id==='shell'?.41:.288)
 

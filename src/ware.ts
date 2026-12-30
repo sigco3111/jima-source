@@ -9,7 +9,7 @@ const {abs,cos,sin,exp,min,max,round}=Math
  * the existing parametric rows, leaving the chart and soft props alone.
  */
 export function firedWare(room:T.Group){
-  const table=room.getObjectByName('The tide garden')
+  const table=room.getObjectByName('조수 정원')
   if(!(table instanceof T.Mesh)||!(table.material instanceof T.MeshLambertMaterial))return
   const g=table.geometry,p=g.getAttribute('position'),uv=g.getAttribute('uv'),c=g.getAttribute('color')
   const page=new Float32Array(2*p.count)

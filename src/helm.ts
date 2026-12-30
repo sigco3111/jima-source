@@ -61,11 +61,11 @@ function nacre(){
 
 export function makeHelm(w:World,room:T.Group,bounds:Boundaries,gait:Gait):Update{
   const base=at(room,[0,0,station])
-  base.name='The tide pearl'
+  base.name='조수 진주'
   const cup=mountRelic(base,Tide)
   bounds.furnish(0,station,.421)
   const anchor=at(base,[0,1.019,0])
-  anchor.name='Guide the guardian'
+  anchor.name='수호자를 이끌기'
   const pearl=new T.Mesh(new T.SphereGeometry(.157,44,32),nacre())
   anchor.add(pearl)
   const u=pearl.material.uniforms

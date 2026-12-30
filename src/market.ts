@@ -18,9 +18,9 @@ const {sin,cos,PI,abs,exp}=Math
 const cedar=0xc66939,ink=0x6e3330,honey=0xf9ae51,cream=0xffedbd
 const up=V(0,1,0)
 const stalls=[
-  {...marketSites[0],name:'Weigh the salt bulbs',dye:0xbf482e,build:weigh},
-  {...marketSites[1],name:'Spin the cradle fibre',dye:0x355288,build:spin},
-  {...marketSites[2],name:'Light the firefruit',dye:0x24766f,build:light}
+  {...marketSites[0],name:'소금 구근 달기',dye:0xbf482e,build:weigh},
+  {...marketSites[1],name:'요람 섬유 잣기',dye:0x355288,build:spin},
+  {...marketSites[2],name:'불열매 밝히기',dye:0x24766f,build:light}
 ]
 // Haven draws in the local frame. Residents walk in world coordinates.
 export const market:{x:number,z:number,yaw:number,work?:()=>void}[]=stalls.map(({x,z,angle})=>({
@@ -351,7 +351,7 @@ function marketEdge(w:World,soil?:(x:number,z:number)=>number){
 export function makeMarket(w:World,b:Boundaries,calm=()=>false):Update{
   const fabric=linen()
   const island=w.root.parent
-  const soil=island?.getObjectByName('Cape and shallows')?
+  const soil=island?.getObjectByName('곶과 얕은물')?
     landSurface({...w,root:island as T.Group}).height:undefined
   const edge=marketEdge(w,soil)
   edge.name='Haven · worn market paving'

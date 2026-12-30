@@ -50,7 +50,7 @@ export function neckLight(mesh:T.SkinnedMesh,first:number,neck:number){
   // rates. Average their deformed normals across the narrow transition
   // while the support is extended, keeping the silhouette and ink edge.
   type Fan={k:number,amount:number,ring:number[],x:number,y:number,z:number}
-  const pads=bones.map(joint=>joint.name.startsWith('Shoulder pad ')?{joint,fans:[] as Fan[]}:null)
+  const pads=bones.map(joint=>joint.name.startsWith('어깨 패드 ')?{joint,fans:[] as Fan[]}:null)
   const rings:number[][]=[]
   for(let i=0;i<count;i++){
     const v=vertices[i]

@@ -2,7 +2,7 @@
 // noun phrase per subject, never a transcript, reply or inferred quest fact.
 // Every value is still visitor speech, not part of the resident's biography.
 const slots=[
-  ['name', /^(?:my name(?: is|['’]s)|call me|i go by) (.+)$/i, 'Call me ', /\b(?:my name|call me|i go by)\b/i],
+  ['name', /^(?:my name(?: is|['’]s)|call me|i go by) (.+)$/i, '불러 줘, ', /\b(?:my name|call me|i go by)\b/i],
   ['from', /^(?:i(?: come| am|['’]m) from|my hometown is|i grew up in) (.+)$/i, "I'm from ", /\b(?:hometown|grew up|where did i grow up|where (?:am i|i(?:['’]m| am| come)?|(?:do|did) i come) from|where i live|my home)\b/i],
   ['dislike', /^i (?:dislike|hate|can['’]t stand|do not like|don['’]t like|no longer like) (.+)$/i, 'I dislike ', /\b(?:dislike|hate|avoid|don['’]t like|not like)\b/i],
   ['like', /^i (?:really |also )?(?:love|like|enjoy|adore|prefer) (.+)$/i, 'I like ', /\b(?:do i like|i like|do i love|i love|do i enjoy|i enjoy|my tastes|my interests|my hobbies|prefer)\b/i],

@@ -16,7 +16,7 @@ function link(mesh:SkinnedMesh,f:Fit,style:number,arm:boolean,s:number){
   const joint=(name:string)=>mesh.skeleton.getBoneByName(name+' '+s) as Joint
   const a=joint(arm?'Shoulder':'Hip'),b=joint(arm?'Elbow':'Knee')
   const c=joint(arm?'Wrist':style===5?'Foot':'Boot')
-  const roll=arm?joint('Elbow plane'):a
+  const roll=arm?joint('팔꿈치 평면'):a
   const upper=a.rest.y-b.rest.y,lower=b.rest.y-c.rest.y
   const span=arm?.036:.051
   const reach=style===5?1:arm?1.27:style<8?1.5:1.12

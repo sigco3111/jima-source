@@ -27,12 +27,12 @@ const shortest=(a:number)=>atan2(sin(a),cos(a))
 const street=6
 const teaX=183,teaZ=-38.5,teaYaw=-.35
 const relay=[
-  ['The kitchen has six bags of sunplum seed. How many lamps can you light for the seed feast?',
-    'Six bags! We’ll open the whole street for you. Ask Pell to sing the lamps awake.'],
-  ['A neighbour’s new baby needs a name thread for the commons. Has Teo any blue left?',
-    'There’s a spool tied to the bell. Send Pell home. Her song will tell the parents it’s ready.'],
-  ['The last tea leaves have gone to sea. Would you send some cups to the west bank?',
-    'Look at the bottom of Pell’s bag. Two little seeds. Plant them in rain and the cups will grow.']
+  ['부엌에 해살자두 씨앗이 여섯 봉지 있어. 씨앗 잔치에 등잔을 몇 개나 밝힐 수 있을까?',
+    '여섯 봉지! 그럼 온 거리를 열어 줄게. 펠한테 등잔을 노래로 깨워 달라고 해.'],
+  ['이웃집 새 아기한테 공동 마당에 걸 이름 실이 필요해. 테오한테 아직 파란 실이 남아 있을까?',
+    '종에 실패가 하나 매여 있어. 펠을 집으로 보내. 펠의 노래가 부모님께 다 됐다고 알려 줄 거야.'],
+  ['마지막 찻잎이 바다로 갔어. 서쪽 둑으로 잔 몇 개 보내 줄래?',
+    '펠 가방 밑을 봐. 작은 씨앗 두 개가 있어. 비에 심으면 잔이 자랄 거야.']
 ]
 type Save={mail:Mail,shifts:number[],tea:number}
 type Voices=Pick<ReturnType<typeof makeVoices>,'active'|'show'>
@@ -58,7 +58,7 @@ export function cityLife(w:World,bounds:Boundaries,voices:Voices,calm:()=>boolea
                          defer?:(build:()=>void)=>void){
   const view=residentView(w.camera)
   const stage=at(w.root)
-  stage.name='Luma · kite post and hall shifts'
+  stage.name='루마 · 연 자리와 회관 교대'
   const costumes=at(stage)
   const tea=teaStation(costumes,cupLook,(rig,look)=>lumaFace(rig,look,cast))
   tea.root.position.set(teaX,street,teaZ)
@@ -67,7 +67,7 @@ export function cityLife(w:World,bounds:Boundaries,voices:Voices,calm:()=>boolea
   for(const {x,z,r} of tea.blockers)
     bounds.block(teaX+x*cos(teaYaw)+z*sin(teaYaw),teaZ-x*sin(teaYaw)+z*cos(teaYaw),r)
   const table=at(tea.root,[0,1.23,.18])
-  table.name='Visit Mio'
+  table.name='미오에게 가기'
   const loft=at(stage)
   const display=kitePost(loft)
   const post=letter()
@@ -89,13 +89,13 @@ export function cityLife(w:World,bounds:Boundaries,voices:Voices,calm:()=>boolea
       if(voices.active)return
       event('Mio','visit')
       const serving=tea.busy()
-      say('Mio','The first cup is for the tree. The second is for its keeper. I’m still deciding who gets the third.',
-        [serving?'About the tea…':'A toast to Luma!','Who carries the letters?','Enjoy your tea.'],i=>{
+      say('Mio','첫 번째 잔은 나무 몫이야. 두 번째는 그지기 몫이고. 세 번째를 누구 줄지는 아직 정하는 중이야.',
+        [serving?'차 얘기라면…':'루마에게 건배!','편지는 누가 나르지?','차 맛있게 드세요.'],i=>{
           if(i===0){
-            if(serving)say('Mio','The reed leaf folds into a cup as it dries. You can drink the last little bit through the stem.', ['Thank you.'])
+            if(serving)say('Mio','갈대 잎은 마르면서 저절로 잔이 돼. 줄기로 마지막 한 모금을 빨아 마실 수 있어.', ['고마워요.'])
             else tea.interact()
           }
-          if(i===1)say('Mio','Go east along this street. Nagi keeps two tall flowers by the great knot. Look for a blue bird among the petals.', ['I’ll find them.'])
+          if(i===1)say('Mio','이 길을 따라 동쪽으로 가. 큰 매듭 옆에 나기가 키 큰 꽃 두 송이를 두고 있어. 꽃잎 사이에서 파란 새를 찾아봐.', ['찾아볼게요.'])
         })
     }})
   function dispatch(side:number){
@@ -105,15 +105,15 @@ export function cityLife(w:World,bounds:Boundaries,voices:Voices,calm:()=>boolea
   }
   roosts.forEach((x,i)=>{
     const anchor=at(loft,[x,7.485,mailZ+.26])
-    anchor.name=i?'Read the reply':'Send a letter'
+    anchor.name=i?'답장 읽기':'편지 보내기'
     bounds.block(x,mailZ,.65)
     w.addAction({anchor,radius:.58,reach:3.45,
       enabled:()=>!voices.active&&landed(post)===i&&close(x,mailZ,3.9),
       focus:active=>{if(active)focus=i;else if(focus===i)focus=-1},
       use:()=>{
         if(voices.active||landed(post)!==i)return
-        say(i?'East roost':'West roost',relay[post.turns%relay.length][i],
-          [i?'Fly home, Pell.':'Fly east, Pell.','Leave the letter.'],choice=>{if(choice===0)dispatch(i)})
+        say(i?'동쪽 횃대':'서쪽 횃대',relay[post.turns%relay.length][i],
+          [i?'집으로 날아가, 펠.':'동쪽으로 날아가, 펠.','편지를 두고 간다.'],choice=>{if(choice===0)dispatch(i)})
       }
     })
   })
@@ -125,7 +125,7 @@ export function cityLife(w:World,bounds:Boundaries,voices:Voices,calm:()=>boolea
     root.visible=false
     const disc={x:state.x,z:state.z,r:.34*look.height}
     const anchor=at(root)
-    anchor.name='Talk to '+name
+    anchor.name='말 걸기: '+name
     const signal=name!=='Nagi'
     const x=s.x+2.7,z=s.z<-34.5?-39.71:-29.63
     if(signal)bounds.block(x,z,.39)
@@ -159,12 +159,12 @@ export function cityLife(w:World,bounds:Boundaries,voices:Voices,calm:()=>boolea
       use(){
         if(voices.active)return
         event(name,'conversation')
-        const greeting=post.stage===4&&name==='Nagi'?'Listen. That last note is hers. She learned it from the whistling cups at the tea stall.':
+        const greeting=post.stage===4&&name==='Nagi'?'들어 봐. 마지막 음은 걔 거야. 찻집에서 휘파람 부는 잔한테 배웠대.':
           skyPhase.value>.66?s.evening:s.day
-        say(name,greeting,[s.prompt,'Good to meet you.'],choice=>{
+        say(name,greeting,[s.prompt,'만나서 반가워요.'],choice=>{
           if(!choice){
-            const words=name==='Nagi'&&post.stage===2?'Pell has landed on the east flower. The letter is under her feet. Read it and send her back.':s.tip
-            say(name,words,['Thank you.'],()=>{a.reply=1.75})
+            const words=name==='Nagi'&&post.stage===2?'펠이 동쪽 꽃에 내려앉았다. 편지가 발밑에 있다. 읽고 펠을 돌려보내자.':s.tip
+            say(name,words,['고마워요.'],()=>{a.reply=1.75})
           }else a.reply=1.75
         })
       }

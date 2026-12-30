@@ -275,9 +275,9 @@ function supper(h:Court){
   }
   turned(lid,V(0,0,.408),12,[[.093,.162,clay],[.085,.178,honey],[.047,.19,straw],
     [.051,.213,deep],[.085,.251,tide],[.078,.277,deep],[.034,.293,honey],[0,.308,shell]])
-  const cover=mount(h.root,lid,'paint','Hinged stew lid')
+  const cover=mount(h.root,lid,'paint','경첩 달린 뚝배기 뚜껑')
   cover.position.copy(hinge)
-  const lever=h.action('stew','Lift the stew lid',shift(rim,0,.096),'burble',8.5,.481,2.622)
+  const lever=h.action('stew','뚝배기 뚜껑 열기',shift(rim,0,.096),'burble',8.5,.481,2.622)
   const steam=new Draw()
   for(let i=0;i<4;i++){
     const p=polar(broth,2.4*i,.117+.029*i)
@@ -288,7 +288,7 @@ function supper(h:Court){
   mist.blending=T.AdditiveBlending
   mist.transparent=mist.forceSinglePass=true
   mist.depthWrite=false
-  const vapour=mount(h.detail,steam,mist,'Steam over the soup',false,false)
+  const vapour=mount(h.detail,steam,mist,'국 위의 김',false,false)
   h.motion.push((t,calm)=>{
     const age=t-lever.start
     const open=smooth(0,calm?.83:.461,age)*smooth(8.5,7.66,age)
@@ -438,7 +438,7 @@ function dinnerBell(h:Court){
       oval(brass,start,tip,.017,V(sin(a),0,cos(a)),.002,j?tide:straw,j?deep:shell,3)
     }
   }
-  const bell=mount(h.root,brass,'paint','Supper bell')
+  const bell=mount(h.root,brass,'paint','저녁 종')
   bell.position.copy(hinge)
   const knot=new Draw()
   line(knot,[V(),V(0,-.831,0)],.016,straw,5)
@@ -452,10 +452,10 @@ function dinnerBell(h:Court){
     knot.stroke([V(0,-1.016,0),polar(V(),a,.032,-1.084),polar(V(),a+.19,.059,-1.193-.026*cos(3*a))],
       [.013,.025,.032],(_,v)=>v===1?honey:i%2?rose:clay,4,3)
   }
-  const clapper=mount(h.root,knot,'paint','Braided dinner pull')
+  const clapper=mount(h.root,knot,'paint','땋은 저녁 손잡이')
   clapper.position.copy(hinge)
   h.block(top.x,top.z,.236)
-  const call=h.action('supper','Ring for supper',shift(hinge,0,-.692),'chime',8.2,.318,2.48)
+  const call=h.action('supper','저녁 종 울리기',shift(hinge,0,-.692),'chime',8.2,.318,2.48)
   const anchor=V(0,2.984,2.328)
   for(const s of [-1,1]){
     const end=shift(anchor,s*3.656)
@@ -473,8 +473,8 @@ function dinnerBell(h:Court){
     cloth.sheet(6,4,pennant,(u,v)=>tint(v>.914?straw:colour,.871+.173*sin(u*PI)))
     shine.sheet(2,5,(u,v)=>shift(pennant(.5+.233*(2*u-1)*sin(PI*v),.146+.489*v),0,0,.011),honey)
   }
-  const flags=mount(h.root,cloth,'paint','Gathering flags',false)
-  const kites=mount(h.root,shine,'sun','Stitched lights',false,false)
+  const flags=mount(h.root,cloth,'paint','모으는 깃발',false)
+  const kites=mount(h.root,shine,'sun','꿰맨 등불',false,false)
   flags.position.copy(anchor)
   kites.position.copy(anchor)
   h.motion.push((t,calm)=>{

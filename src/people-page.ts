@@ -34,25 +34,25 @@ const harbour=`<svg viewBox="0 0 340 150" aria-hidden="true" fill="none" stroke-
 
 export function peoplePage(page:HTMLElement,onMap:(place:Place)=>void){
   page.innerHTML=`
-    <div class="empty-book" hidden>${harbour}<h3>People I’ve met</h3>
+    <div class="empty-book" hidden>${harbour}<h3>만난 사람들</h3>
       <p>When someone tells me their name, I’ll sketch their face here and mark the way to their door.</p>
     </div>
     <article class="person">
-      <div class="byline"><span>People I’ve met</span>${starArt}<small></small></div>
+      <div class="byline"><span>만난 사람들</span>${starArt}<small></small></div>
       <div class="profile" aria-live="polite" aria-atomic="true">
         <div class="print"><div class="portrait" role="img"></div></div>
         <div class="who"><h3></h3><div class="trade"></div></div>
         <p class="sketch"></p>
       </div>
       <div class="address">
-        <h4>At home</h4>
+        <h4>집에 둠</h4>
         <p class="home"></p>
-        <div class="kin" hidden><span>Lives with</span><div></div></div>
+        <div class="kin" hidden><span>함께 사는 사람</span><div></div></div>
         <button class="locate">${pin}<span></span>${link}</button>
       </div>
     </article>
     <aside class="roll">
-      <h4 id="roll-title">Names<small></small></h4>
+      <h4 id="roll-title">이름<small></small></h4>
       <div class="names" role="group" aria-labelledby="roll-title"></div>
     </aside>`
   const get=<T extends HTMLElement=HTMLElement>(selector:string)=>page.querySelector<T>(selector)!
@@ -65,7 +65,7 @@ export function peoplePage(page:HTMLElement,onMap:(place:Place)=>void){
     const card=cards.find(c=>c.id===id)
     if(!card)return
     get('.byline small').textContent='No. '+String(cards.indexOf(card)+1).padStart(2,'0')
-    image.setAttribute('aria-label','Portrait of '+card.name)
+    image.setAttribute('aria-label','초상: '+card.name)
     if(!image.style.backgroundImage)image.style.backgroundImage='url("'+portraits+'")'
     image.style.backgroundPosition=(id%8)*100/7+'% '+Math.floor(id/8)*25+'%'
     get('.who h3').textContent=card.name

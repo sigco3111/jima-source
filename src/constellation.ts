@@ -38,7 +38,7 @@ function strokes(parent:T.Group){
   const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial({
     vertexColors:true,transparent:true,depthWrite:false,side:T.DoubleSide,forceSinglePass:true
   }))
-  mesh.name='The last note · silk'
+  mesh.name='마지막 음 · 비단'
   mesh.renderOrder=5
   parent.add(mesh)
   let n=0,index=0
@@ -126,7 +126,7 @@ function lights(parent:T.Group){
         #include <colorspace_fragment>
       }`
   }))
-  mesh.name='The last note · pearl pollen'
+  mesh.name='마지막 음 · 진주 꽃가루'
   mesh.renderOrder=6
   parent.add(mesh)
   let n=0
@@ -150,7 +150,7 @@ function lights(parent:T.Group){
 
 export function makeConstellation(w:World,reduced:()=>boolean=()=>false){
   const root=new T.Group()
-  root.name='The last note'
+  root.name='마지막 음'
   root.visible=false
   w.root.add(root)
   const silk=strokes(root), light=lights(root)

@@ -163,7 +163,7 @@ class Pillow {
     this.mesh=new T.Mesh(g,fabric)
     this.mesh.name=p.name+' cushion'
     this.mesh.receiveShadow=true
-    this.anchor.name='Press the '+p.name.toLowerCase()+' cushion'
+    this.anchor.name='누르세요: '+p.name.toLowerCase()+' cushion'
     parent.add(this.mesh,this.anchor)
     const origin=new T.Vector3(),ray=new T.Vector3(),inverse=new T.Matrix4()
     w.addAction({

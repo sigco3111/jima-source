@@ -211,7 +211,7 @@ export function weigh(root:T.Group,paint:Draw,wood:Draw):Tool{
   paint.stroke(Array.from({length:13},(_,k)=>dial((k/12-.5)*1.42,.215)),.009,ochre,6,12)
   for(let i=-4;i<=4;i++)paint.stroke([dial(i*.148,i%2?.17:.149),dial(i*.148,.207)],.005,i?ink:rose,4,1)
   const lever=at(root,pin),beam=new Draw()
-  lever.name='Shell balance'
+  lever.name='조개 저울'
   beam.beam([-.362,0,0],[.362,0,0],.047,.044,ochre)
   beam.beam([-.315,0,.024],[.315,0,.024],.008,.009,brass,face)
   beam.stroke([[0,0,0],[0,.201,0]],[.018,.004],rose,6,1)
@@ -243,10 +243,10 @@ export function weigh(root:T.Group,paint:Draw,wood:Draw):Tool{
       d.ring(offset(c,0,.096),up,.061,.008,brass,12,4)
       d.ring(offset(c,0,.162),face,.032,.012,ochre,12,4)
     }
-    mount(pan,d,'paint',s>0?'Salt bulb':'Counterweight',false)
+    mount(pan,d,'paint',s>0?'소금 구근':'Counterweight',false)
     return {pan,pendulum:pivot(s<0?5.23:5.64,1.26,.177)}
   })
-  mount(lever,beam,'paint','Balance arm',false)
+  mount(lever,beam,'paint','저울대',false)
   const spring=pivot(7.1,1.91,.348)
   return {
     feet:[...feet,{at:base,rx:.199}],target:offset(pin,0,-.143),cue:'chime',
@@ -402,7 +402,7 @@ export function spin(root:T.Group,paint:Draw,wood:Draw):Tool{
     wood.beam([foot.x-.21,top+.038,foot.z],[foot.x+.21,top+.038,foot.z],.344,.096,bronze)
   }
   const wheel=at(root,axle),rim=new Draw(),large=.359,small=.091
-  wheel.name='Cradle spinning wheel'
+  wheel.name='요람 물레'
   rim.ring(V(),face,large,.035,bronze,36,7)
   rim.ring([0,0,.023],face,large-.012,.011,brass,36,4)
   rim.ring([0,0,.019],face,large+.021,.009,teal,36,4)
@@ -425,12 +425,12 @@ export function spin(root:T.Group,paint:Draw,wood:Draw):Tool{
   rim.egg([0,0,.086],[.019,.019,.014],teal,12,6)
   rim.stroke([[large,0,0],[large,0,.149]],[.017,.023,.032,.027],rose,8,4)
   rim.egg([large,0,.153],[.028,.028,.017],brass,8,4)
-  mount(wheel,rim,'paint','Spinning wheel')
+  mount(wheel,rim,'paint','물레')
 
   const bobbin=at(root,driven),thread=new Draw()
   winding(thread,V(0,-.058,0),.084,.198,0xe35743)
   thread.ring([0,-.021,0],up,small,.01,bronze,18,4)
-  const reel=mount(bobbin,thread,'paint','Wound fibre',false)
+  const reel=mount(bobbin,thread,'paint','감은 섬유',false)
   reel.rotation.x=PI*.5
 
   const delta=driven.clone().sub(axle)
@@ -530,7 +530,7 @@ function flower(root:T.Group,p:T.Vector3,glow:Draw){
     return {a,start,end:bracts.count,axis:V(cos(a),0,-sin(a)),hinge}
   })
   glow.egg(offset(p,0,.038),[.054,.071,.054],(_,v)=>col(ochre).lerp(col(flax),v),14,8)
-  const mesh=mount(root,bracts,'paint','Firefruit petals',false),g=mesh.geometry
+  const mesh=mount(root,bracts,'paint','불열매 꽃잎',false),g=mesh.geometry
   const pos=g.getAttribute('position') as T.BufferAttribute,rest=pos.array.slice()
   const point=V(),rotation=new T.Quaternion()
   pos.setUsage(T.DynamicDrawUsage)
@@ -559,9 +559,9 @@ export function light(root:T.Group,paint:Draw,wood:Draw):Tool{
   husk(paint,body,fruit,.195,rose)
   const bloom=flower(root,offset(fruit,0,.257),body)
   const bud=material('sun'),lamps=material('sun')
-  mount(root,body,bud,'Lantern heart',false,false)
+  mount(root,body,bud,'등잔 심장',false,false)
   const canopy=at(root,[0,2.221,-.197])
-  canopy.name='Firefruit line'
+  canopy.name='불열매 줄'
   wood.beam([-.991,2.221,-.197],[.991,2.221,-.197],.054,.064,bronze)
   const shell=new Draw()
   for(const s of [-1,1]){
@@ -587,7 +587,7 @@ export function light(root:T.Group,paint:Draw,wood:Draw):Tool{
       husk(shell,lit,c,r,j===1?0xe75724:j===0?0xfbba47:0x57bbe0)
     }
   }
-  mount(canopy,shell,'paint','Hanging fruit',false)
+  mount(canopy,shell,'paint','매달린 열매',false)
   lit.build(canopy,lamps,false,false)
   const spring=pivot(4.46,1.32,.195)
   let level=0,afterglow=0,remaining=0

@@ -101,7 +101,7 @@ export function bootContact(w:World,body:T.Group,figure:Figure,_id:number,look:L
   const field=look.outfit>=6&&look.outfit<=9
   const feet=field?[tread(figure,-1),tread(figure,1)]:[]
   const shadow=field?patches(body):undefined
-  const land=w.root.getObjectByName('Cape and shallows')?landSurface(w).height:ground
+  const land=w.root.getObjectByName('곶과 얕은물')?landSurface(w).height:ground
   const q=new T.Quaternion(),angles=new T.Euler(0,0,0,'YXZ')
   const n=new T.Vector3(),v=new T.Vector3()
   const k=figure.fit.scale

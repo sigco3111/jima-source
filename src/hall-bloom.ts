@@ -74,7 +74,7 @@ function petalFall(h:Court){
     phase:seed(),rate:.053+.037*seed(),x:seed()*2.87-.11,size:.72+seed()*.85
   }))
   const cloud=new T.InstancedMesh(d.geometry(),material('paint'),sprays.length)
-  cloud.name='Falling apricot petals'
+  cloud.name='지는 살구꽃잎'
   cloud.boundingSphere=new T.Sphere(V(1.3,4.6,2.42),5.77)
   cloud.instanceMatrix.setUsage(T.DynamicDrawUsage)
   detail.add(cloud)
@@ -191,7 +191,7 @@ export function floweringBough(h:Court){
   const print=new T.MeshLambertMaterial({
     name:'tuft',map:blossomPrint(),side:T.DoubleSide,vertexColors:true,alphaTest:.43,alphaToCoverage:true
   })
-  mount(h.root,fan,print,'Apricot sprays')
+  mount(h.root,fan,print,'살구 가지')
   h.motion.push((_t,_calm,dusk)=>print.emissive.setRGB(.114,.024,.018).multiplyScalar(1-dusk))
   petalFall(h)
 }

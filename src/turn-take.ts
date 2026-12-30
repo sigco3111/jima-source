@@ -3,11 +3,11 @@ import type {PersonPose} from './people.ts'
 
 /** 01F_LL, step out of a frontal stance. See THIRD_PARTY.md. */
 export const turnCredit={
-  title:'A standardized dataset of full-body audio-visual stimuli of Central European women and men',
-  author:'Vít Třebický, Jitka Třebická Fialová, David Stella, R. Thora Bjornsdottir, Natálie Folbergerová, Agáta Kolingerová and Jan Havlíček',
+  title:'중부 유럽 남녀의 전신 시청각 자극 표준 데이터셋',
+  author:'비트 트르제비츠키, 이트카 트르제비츠카 피알로바, 다비드 스텔라, R. 토라 비에른스도티르, 나타리에 폴베르게로바, 아가타 콜린게로바, 얀 하블리체크',
   source:'https://doi.org/10.5281/zenodo.22195794',
   license:'https://creativecommons.org/licenses/by/4.0/',
-  changes:'JIMA measured a quarter turn from video, fitted head and shoulder offsets by pelvic progress, mirrored and softened the result for residents.'
+  changes:'JIMA는 영상에서 사분의 일 회전을 계측해 골반 진행에 따라 머리와 어깨 오프셋을 맞추고, 대칭화해 부드럽게 다듬어 주민에게 적용했다.'
 } as const
 
 // Interior controls of a degree-six Bézier. Absolute head yaw, absolute

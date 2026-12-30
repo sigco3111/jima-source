@@ -216,7 +216,7 @@ void main(){
 }`
 
 function makeDome(w:World,small:boolean){
-  const clear=w.root.getObjectByName('The silk aurora')
+  const clear=w.root.getObjectByName('비단 오로라')
   const sky=clear instanceof T.Mesh&&clear.material instanceof T.ShaderMaterial?clear.material.uniforms:undefined
   const painted=!!(sky?.uSky&&sky.uBrush)
   const uniforms={
@@ -224,11 +224,11 @@ function makeDome(w:World,small:boolean){
     uSky:{value:sky?.uSky?.value},uBrush:{value:sky?.uBrush?.value}
   }
   const material=new T.ShaderMaterial({
-    name:'The second crossing',uniforms,side:T.BackSide,depthWrite:false,transparent:true,
+    name:'두 번째 건너기',uniforms,side:T.BackSide,depthWrite:false,transparent:true,
     defines:{PAINTED:painted,LIGHT:small},vertexShader:vertex,fragmentShader:fragment
   })
   const dome=new T.Mesh(clear instanceof T.Mesh?clear.geometry:new T.SphereGeometry(1,24,16),material)
-  dome.name='Storm above the return pool'
+  dome.name='돌아오는 웅덩이 위의 폭풍'
   dome.frustumCulled=false
   // The opaque sky and world have already established their depth.
   // Draw at the far plane, before sea spray and translucent foreground.

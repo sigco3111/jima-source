@@ -132,9 +132,9 @@ function notes(c:Sheet,f:Frame,state:State){
   for(const {p,x,y,r} of pins)if(p.kind==='goal'&&p.label!=='Haven'&&p.label!=='Luma')label(p.label,x,y,p.kind,r)
   printed('Haven',compact?50:73,-73,'town')
   printed('Luma',compact?275:258,23,'town')
-  printed('Shell Beach',11,43)
+  printed('조개 해변',11,43)
   if(!compact){
-    printed('Glass Archive',210,-160)
+    printed('유리 기록관',210,-160)
     for(const {p,x,y,r} of pins)if(p.kind!=='goal')label(p.label,x,y,p.kind,r)
     printed('Reed Marsh',249,102)
     printed('Orchard',155,47)

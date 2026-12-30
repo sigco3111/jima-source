@@ -9,11 +9,11 @@ import type {Action,Update,World} from './world.ts'
 import {exposureSite} from './moon-site.ts'
 export {exposureSite,exposureVisitor} from './moon-site.ts'
 const {x,z,yaw}=exposureSite, right=Math.cos(yaw),back=Math.sin(yaw)
-export const exposureClue='Dozens of footprints follow the wolf inland to a lantern. None lead back to sea. Two stars are circled. The third ring is worn thin.'
+export const exposureClue='수십 개의 발자국이 늑대를 따라 내륙의 등잔까지 이어진다. 바다로 돌아가는 발자국은 없다. 별 두 개에 동그라미가 쳐져 있다. 세 번째 고리는 닳아 얇다.'
 const prompts={
-  day:'The boat lies empty. Ask the wolf between the lilies for moonlight, then try this plate again.',
-  night:'Silver tracks on the glass. Ask the wolf between the lilies for dawn, then try this plate again.',
-  between:'The light is changing. Wait for clear sun or a full moon.'
+  day:'배는 비어 있다. 백합 사이의 늑대에게 달빛을 청한 뒤 이 원판을 다시 써 보자.',
+  night:'유리에 은빛 자국이 남았다. 백합 사이의 늑대에게 새벽을 청한 뒤 이 원판을 다시 써 보자.',
+  between:'빛이 바뀌고 있다. 맑은 햇살이나 보름달을 기다리자.'
 }
 export const plateLight=(h:number)=>h<=.35?'day':h>=.82?'night':'between'
 export const developmentSeconds=1.85
@@ -22,7 +22,7 @@ const frameY=1.365
 
 function instrument(w:World,bounds:Pick<Boundaries,'block'>){
   const root=at(w.root,[x,w.ground(x,z),z],yaw)
-  root.name='Two exposures'
+  root.name='노출 두 장'
   const d=new Draw(),brass=0xe49943,old=0x8f4f25,gilt=0xffd786,rose=0xac4929,ink=0x312332
   const bolt=(a:number,b:number,c:number,r=.013)=>{
     d.egg([a,b,c],[r,r,r*.56],gilt,8,4)
@@ -109,11 +109,11 @@ function instrument(w:World,bounds:Pick<Boundaries,'block'>){
   d.stroke([[.35,1.56,.147],[.477,1.52,.151],[.485,1.315,.223],[.427,1.18,.277]],.009,ink,5,14)
   line(d,[[.427,1.18,.277],[.427,1.133,.277]],.023,gilt,8)
   d.egg([.427,1.073,.277],[.045,.076,.045],0xc93129,12,7)
-  mount(root,d,'paint','Teak and copper field camera')
+  mount(root,d,'paint','티크와 구리 들사진기')
   const anchor=at(root,[0,frameY,.296])
   const mat=new T.MeshBasicMaterial({color:0x224153})
   const plate=new T.Mesh(new T.PlaneGeometry(.648,.3645),mat)
-  plate.name='Glass negative'
+  plate.name='유리 원판'
   anchor.add(plate)
   return {root,anchor,plate}
 }
@@ -342,8 +342,8 @@ export function doubleExposure(w:World,bounds:Pick<Boundaries,'block'>,tell:(s:s
   }}
   function update(){
     const sky=light()
-    anchor.name=action.label=day&&night?'Read the photograph':sky==='between'?'Check the light':
-      (sky==='day'?day:night)?'Inspect the plate':sky==='day'?'Capture sunlight':'Capture moonlight'
+    anchor.name=action.label=day&&night?'사진 읽기':sky==='between'?'빛 확인하기':
+      (sky==='day'?day:night)?'원판 살펴보기':sky==='day'?'햇살 담기':'달빛 담기'
     if(reduce()||now<exposed)exposed=-Infinity
     const elapsed=now-exposed
     development.value=day!==night&&elapsed<developmentSeconds?elapsed/developmentSeconds:0
@@ -382,7 +382,7 @@ export function doubleExposure(w:World,bounds:Pick<Boundaries,'block'>,tell:(s:s
     if(plate.visible)update()
   }
   plate.visible=root.visible=false
-  anchor.name=action.label='Inspect the plate'
+  anchor.name=action.label='원판 살펴보기'
   w.addAction(action)
   return {tick,record,restore,get exposed(){return day||night},get solved(){return day&&night}}
 }

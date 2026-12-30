@@ -7,7 +7,7 @@ export const stretchCredit = {
   original:'https://www.youtube.com/watch?v=0I6q9NqK9tM',
   source:'https://commons.wikimedia.org/wiki/File:Shoulder_press_-_exercise_demonstration_video.webm',
   license:'https://creativecommons.org/licenses/by/3.0/',
-  changes:'Measured one arm and smoothed its timing. Mirrored and adapted for a two-handed stretch.'
+  changes:'한쪽 팔을 계측해 타이밍을 다듬었다. 대칭화해 두 손 뻗기에 맞췄다.'
 } as const
 
 // Wrist height and width, elbow width, shoulder lift. Thousandths of

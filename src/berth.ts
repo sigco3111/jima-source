@@ -26,7 +26,7 @@ export interface Walker {
 // Capture and decode use the same field list. Never copy keys from storage
 // onto a live instance, including the callbacks owned by the renderer.
 type Reader<T> = (input:unknown, strict:boolean)=>T
-function invalid():never { throw new Error('Invalid island save') }
+function invalid():never { throw new Error('섬 저장 파일이 올바르지 않습니다') }
 function fields<S extends Record<string,Reader<unknown>>>(shape:S) {
   const keys=Object.keys(shape)
   return (input:unknown,strict:boolean)=>{

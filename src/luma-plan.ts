@@ -11,67 +11,67 @@ const lot=(name:string,x:number,z:number,w:number,d:number,face:1|-1,levels:numb
 // The wide door at either end leads out into a different street. The
 // outdoor work court east of the kitchen belongs to the kiln keepers.
 export const lumaHalls=[
-  lot('Sunplum Kitchen',199,-48,12,14,1,2,0,3,true),
-  lot('Knot House',241,-21,12,14,-1,3,1,1,true),
-  lot('Lantern Hall',261,-48,11,14,1,2,2,2,true),
-  lot('Shell Garden',179,-21,11,14,-1,2,3,0,true)
+  lot('해살자두 부엌',199,-48,12,14,1,2,0,3,true),
+  lot('매듭의 집',241,-21,12,14,-1,3,1,1,true),
+  lot('등잔 회관',261,-48,11,14,1,2,2,2,true),
+  lot('조개 정원',179,-21,11,14,-1,2,3,0,true)
 ]
 export const lumaPlan:LumaLot[]=[
   ...lumaHalls,
   // Trades facing the main street. Upper workshops look out beyond
   // their neighbours, leaving pockets of daylight around the doors.
-  lot('Post house',173,-47,6.6,10,1,3,1,1),
-  lot('Tea steps',181.5,-47,8,11,1,2,2,0),
-  lot('Acorn mill',174,-55,8,4.5,-1,2,3,4),
+  lot('우체집',173,-47,6.6,10,1,3,1,1),
+  lot('차 계단',181.5,-47,8,11,1,2,2,0),
+  lot('도토리 방앗간',174,-55,8,4.5,-1,2,3,4),
   lot('Oarwright',182,-55.4,6.5,5,-1,1,0,3),
-  lot('Storm office',235,-48.5,7.2,13,1,4,3,1),
+  lot('폭풍 사무소',235,-48.5,7.2,13,1,4,3,1),
   lot('Braiders',244,-46.5,7.7,10,1,2,0,5),
-  lot('Shell cutters',244,-55,7,4.5,-1,2,1,2),
-  lot('Watch loft',270.5,-49,5.3,14,1,4,1,0),
-  lot('Kiln records',194.9,-22.5,6.5,11,-1,3,2,4),
-  lot('Pot house',203,-23,7.5,9,-1,2,0,2),
+  lot('조개 단추공',244,-55,7,4.5,-1,2,1,2),
+  lot('관측 다락',270.5,-49,5.3,14,1,4,1,0),
+  lot('가마 기록',194.9,-22.5,6.5,11,-1,3,2,4),
+  lot('도기 집',203,-23,7.5,9,-1,2,0,2),
   lot('Coopers',199,-14.5,13,5,1,2,2,0),
-  lot('Dye rooms',258,-22,8.2,11,-1,2,0,5),
-  lot('Pearl exchange',268,-22.5,10,10,-1,3,3,4),
-  lot('Tide baths',263,-14,16,4.7,1,1,2,1),
+  lot('염색방',258,-22,8.2,11,-1,2,0,5),
+  lot('진주 거래소',268,-22.5,10,10,-1,3,3,4),
+  lot('조수 목욕탕',263,-14,16,4.7,1,1,2,1),
   // The tall sides of the two garden courts frame the axis without
   // filling the light well above either planting bed.
-  lot('Dew library',212,-16,7,7,-1,4,1,1),
-  lot('Salt clock',227.5,-17,6.4,9,-1,3,2,0),
-  lot('West cistern',212,-56,6.5,3.5,1,2,2,3),
-  lot('Cloud reader',226.5,-52,6,11,1,4,3,2),
+  lot('이슬 도서관',212,-16,7,7,-1,4,1,1),
+  lot('소금 시계',227.5,-17,6.4,9,-1,3,2,0),
+  lot('서쪽 물탱크',212,-56,6.5,3.5,1,2,2,3),
+  lot('구름 읽기',226.5,-52,6,11,1,4,3,2),
   // Northern rooftops. A deep market lane runs along their fronts.
-  lot('Paper rooms',172,-71,7.5,12,1,2,0,4),
+  lot('종이방',172,-71,7.5,12,1,2,0,4),
   lot('Bindery',181,-69,7,10,1,3,1,0),
-  lot('Dry store',182,-76.5,7.5,4,-1,1,2,2),
-  lot('Lantern school',196,-71,8,14,1,3,2,0),
-  lot('Cistern loft',205,-69,7,11,1,2,3,3),
-  lot('North dial',213,-71,7,13,1,5,1,1),
-  lot('Glass orchard',228,-70,8,12,1,3,3,3),
+  lot('건조 창고',182,-76.5,7.5,4,-1,1,2,2),
+  lot('등잔 학교',196,-71,8,14,1,3,2,0),
+  lot('물탱크 다락',205,-69,7,11,1,2,3,3),
+  lot('북쪽 눈금판',213,-71,7,13,1,5,1,1),
+  lot('유리 과수원',228,-70,8,12,1,3,3,3),
   lot('Ropewalk',238,-72,9,13,1,2,2,4),
   lot('Spindles',246,-68,5,9,1,3,0,2),
   lot('Menders',258,-70,8,12,1,2,0,5),
-  lot('Blue kite',269,-70,10,11,1,3,1,1),
+  lot('파란 연',269,-70,10,11,1,3,1,1),
   // South balconies catch the wind before it reaches the city.
-  lot('Water gate',173,1,8,13,-1,4,3,3),
-  lot('Meal house',182,0,7,10,-1,2,0,0),
+  lot('물문',173,1,8,13,-1,4,3,3),
+  lot('밥집',182,0,7,10,-1,2,0,0),
   lot('Candlers',197,1,9,12,-1,2,2,5),
-  lot('Oil press',207,0,7.5,10,-1,1,3,4),
-  lot('East loft',214,1,5,12,-1,3,1,2),
-  lot('Cloud watch',227,1,7,13,-1,4,1,4),
-  lot('Shell washers',235,2,7,11,-1,2,0,1),
+  lot('기름 압착기',207,0,7.5,10,-1,1,3,4),
+  lot('동쪽 다락',214,1,5,12,-1,3,1,2),
+  lot('구름 관측',227,1,7,13,-1,4,1,4),
+  lot('조개 씻는 곳',235,2,7,11,-1,2,0,1),
   lot('Dyers',244,0,8,10,-1,3,0,5),
   lot('Charthouse',259,1,9,12,-1,2,2,2),
-  lot('Rain bell',269,0,8,11,-1,3,3,0)
+  lot('비 종',269,0,8,11,-1,3,3,0)
 ]
 
 export const lumaHomes=lumaPlan.slice(lumaHalls.length)
 // The block behind each of these workshops shares the service alley.
 // Never put an apparent exit into a slit between two joined roofs.
-const joined=new Set(['Post house','Tea steps','Acorn mill','Oarwright','Braiders','Shell cutters',
-  'Kiln records','Pot house','Coopers','Dye rooms','Pearl exchange','Tide baths','Bindery','Dry store'])
+const joined=new Set(['우체집','차 계단','도토리 방앗간','Oarwright','Braiders','조개 단추공',
+  '가마 기록','도기 집','Coopers','염색방','진주 거래소','조수 목욕탕','Bindery','건조 창고'])
 export const through=(a:LumaLot)=>!joined.has(a.name)
-const quiet=new Set(['Paper rooms','Cistern loft','Blue kite','East loft','Cloud watch','Charthouse'])
+const quiet=new Set(['종이방','물탱크 다락','파란 연','동쪽 다락','구름 관측','Charthouse'])
 export function opening(a:LumaLot,front:boolean){
   if(a.open)return 3
   if(!front)return through(a)?2:0

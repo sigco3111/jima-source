@@ -283,7 +283,7 @@ class ArmPath {
       const l=shoulder.rest.y-elbow.rest.y,r=elbow.rest.y-wrist.rest.y
       // Keep shoulder sockets and both segment lengths on the live rig.
       // Correct low cuffs near a wide hip in pelvis space. Reserve the
-      // last centimetres for the weaver's knuckles and the fleece's
+      // last centimetres for the weaver'의 손가락 관절과 양털's
       // gathered hem, measured against the posed skin on the level walk.
       const origin=s*(shoulder.position.x-hip.position.x)
       const room=f.leg+f.scale*(f.name==='Isao'?.099:.111)

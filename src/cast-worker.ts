@@ -27,7 +27,7 @@ self.onmessage=({data}:MessageEvent<number|{rider:Look,folk?:boolean}>)=>{
   const head=Object.fromEntries((face?.root.children??[]).map(part=>[part.name,pack((part as Mesh).geometry,transfer)]))
   if(folk&&look.hair>=5&&look.hair<=12&&look.hair!==7){
     const cut=estuaryHair(root,look.hair,new Color(look.hairColor),look.face,look,undefined,'world','bake')
-    head['Haven hair']=pack(cut.mesh.geometry,transfer)
+    head['헤이븐 머리']=pack(cut.mesh.geometry,transfer)
   }
   const packet:Packet={id,pieces:{body:{...body,geometry:pack(body.geometry,transfer)},head}}
   self.postMessage(packet,{transfer:[...transfer]})

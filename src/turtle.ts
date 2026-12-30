@@ -184,7 +184,7 @@ function longNeck(root:T.Group,skin:T.Material,head:T.Group){
 
 function turtleHead(root:T.Group,skin:T.Material){
   const head=at(root),neck=longNeck(root,skin,head)
-  head.name='Tide turtle · head'
+  head.name='조수 거북이 · 머리'
   const face=new Draw(),horn=new Draw()
   // The lower mandible tucks behind the cutting edge of the beak.
   const surface=(a:number,b:number)=>{
@@ -248,7 +248,7 @@ function turtleHead(root:T.Group,skin:T.Material){
   }
   horn.build(head)
   const snout=at(head,lip(0))
-  snout.name='Tide turtle · beak'
+  snout.name='조수 거북이 · 부리'
   return {neck,blinks,snout}
 }
 
@@ -297,7 +297,7 @@ function paddle(root:T.Group,skin:T.Material,side:number,rear:boolean){
 
 export function tideTurtle(){
   const root=new T.Group()
-  root.name='Tide turtle'
+  root.name='조수 거북이'
   const shell=turtleShell()
   root.add(shell)
   const skin=parchment(false)
