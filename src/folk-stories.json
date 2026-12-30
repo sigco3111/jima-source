@@ -1,0 +1,977 @@
+[
+  {
+    "name": "Kinu",
+    "first": {
+      "greeting": "Wait there, love. I know the sound of every foot in Haven. I’ve never heard yours.",
+      "heard": "They say the sea left someone on our beach. Come a step closer, love. Let me hear how you walk.",
+      "reply": "I’ll tread lightly.",
+      "leave": "I’ll go the other way."
+    },
+    "greeting": "Wipe your feet twice, love. The second time is how I know if the mat works.",
+    "question": "Who did you make it for?",
+    "answer": "My grandson Sora used to miss the mat in the dark. That pale stripe is exactly one wet footprint wide.",
+    "interest": "I weave reed mats. My grandson Sora inspired the pale stripe along our doorstep.",
+    "invite": "Come sit by me, love. What would you like to know?",
+    "returning": {
+      "greeting": "I know that step now, love. Can you hear the mat change its tune from one end to the other?",
+      "question": "You wove it that way?",
+      "answer": "I left the reeds a little loose at one end. Now I hear Sora come in even when he takes off his shoes.",
+      "close": "I’ll try the other end."
+    },
+    "home": {
+      "greeting": "Oh, love, you can walk properly. I know every footstep in this house.",
+      "question": "Even in your sleep?",
+      "answer": "Especially then. Yohei goes heel first, Haru hardly makes a sound, and Sora misses the last step every time.",
+      "close": "I’ll mind that last step."
+    },
+    "close": "One footprint. Clever."
+  },
+  {
+    "name": "Yohei",
+    "first": {
+      "greeting": "Six, seven… Wait. I know every face at the wharf but yours. Are you here alone?",
+      "heard": "I heard someone washed up. Six, seven… Oh, I’ve lost count. Were you alone?",
+      "reply": "I washed up. I woke up alone.",
+      "tellsArrival": true,
+      "leave": "I’ll let you count."
+    },
+    "greeting": "Now I’ve lost count. Was I on the sixth knot or the seventh?",
+    "question": "How do you keep count?",
+    "answer": "Haru dyes every tenth loop red for me. I can have a fine long chat and only ever lose nine knots.",
+    "interest": "I mend nets at the wharf. My wife Haru marks every tenth loop red. Sora is our son.",
+    "invite": "There's my red knot. Ask away.",
+    "returning": {
+      "greeting": "You’ll like this. I caught a boat in my net. Paper hull, a little map for a sail.",
+      "question": "Where was it going?",
+      "answer": "The map stops at the bookbinder's stairs. I'd say it got about six houses too far.",
+      "close": "Quite a voyage for paper."
+    },
+    "home": {
+      "greeting": "My fingers go on tying knots long after I’ve put the net away.",
+      "question": "How do you get to sleep?",
+      "answer": "Haru gives me a loose end of yarn. In the morning she winds it all back up again.",
+      "close": "A whole night’s work."
+    },
+    "close": "Red for ten. I’ll remember."
+  },
+  {
+    "name": "Haru",
+    "first": {
+      "greeting": "Sora? Oh! I thought you were my son. Please, stay where I can see you.",
+      "heard": "Sora? Oh, are you the one they say washed up? Please, stay in the light a moment.",
+      "reply": "Of course. I’m sorry.",
+      "leave": "I’ll give you some room."
+    },
+    "greeting": "If you see a patch of blue on my chin, I'd appreciate a little discretion.",
+    "question": "How did it get there?",
+    "answer": "I caught a falling skein with my chin. Sora stood there with both hands free, laughing too hard to help.",
+    "interest": "I dye yarn by the reed beds. My husband Yohei needs red loops and our son Sora carries the skeins.",
+    "invite": "While the blue takes, what can I tell you?",
+    "returning": {
+      "greeting": "There you are. I’ve been wanting a second opinion on the colour of wet river stones.",
+      "question": "Can you dye yarn that grey?",
+      "answer": "I try. I got the grey exactly right once, then the stone dried and I had to start again.",
+      "close": "I’ll look when it rains."
+    },
+    "home": {
+      "greeting": "I can always tell when Yohei’s had a good night’s sleep.",
+      "question": "How?",
+      "answer": "Hardly a knot in the yarn I leave him. Sometimes I find a perfect little net, just big enough for a plum.",
+      "close": "I hope he sleeps well."
+    },
+    "close": "I didn’t see a thing."
+  },
+  {
+    "name": "Sora",
+    "first": {
+      "greeting": "A stranger! I’ve carried yarn to every door in Haven. Wait till they hear who I met on my rounds!",
+      "heard": "I heard someone washed up! I’ve been dying to meet you. I’m Sora. I’ve still got yarn to deliver.",
+      "reply": "Don’t let me slow you down.",
+      "leave": "I’ll leave you to your rounds."
+    },
+    "greeting": "Mind the corner of that bundle. Last week I swept six buns off a stall in one turn.",
+    "question": "Did you catch any?",
+    "answer": "One. With my elbow. Grandma Kinu says I should take the long way round, past the empty baskets.",
+    "interest": "I carry yarn from Mum's dye vats to the market. Grandma Kinu keeps trying to improve my route.",
+    "invite": "Ask away. I can take the long way round.",
+    "returning": {
+      "greeting": "I took Grandma's long way round with the yarn. Not a single bun on the ground.",
+      "question": "So the new route works?",
+      "answer": "Perfectly. Except it takes me past the bakery twice and I only get paid once.",
+      "close": "Take a bun for the road."
+    },
+    "home": {
+      "greeting": "Grandma heard me come in. I took my shoes off halfway up the stairs and she still knew.",
+      "question": "How did she know?",
+      "answer": "The last step, I bet. I keep thinking there’s one more.",
+      "close": "I’ve missed a step myself."
+    },
+    "close": "One’s better than none."
+  },
+  {
+    "name": "Masa",
+    "first": {
+      "greeting": "New here, are you? I know every family on this island. Whose orchard did you grow up in?",
+      "heard": "A stranger washed up, they say. Hm. I’d sooner hear from you. Where did you grow up?",
+      "reply": "I grew up across the water.",
+      "leave": "I’ll let you get back to work."
+    },
+    "greeting": "Go on, smell my sleeve. The little green ones smell ripe a week before they are.",
+    "question": "How can you tell they're ready?",
+    "answer": "I lift the fruit in my palm and turn it a little. If the twig comes along, I leave it till tomorrow.",
+    "interest": "I grow citrus. My wife Ume cooks the peel and our daughter Yori keeps bees among the trees.",
+    "invite": "What would you like to know about this place?",
+    "returning": {
+      "greeting": "I still find myself saving the low oranges for my daughter Yori.",
+      "question": "Does she pick them herself?",
+      "answer": "She does. I used to lift her to reach them. Now she reaches the ones above my head and hands them down to me.",
+      "close": "Now it’s your turn to catch."
+    },
+    "home": {
+      "greeting": "I used to leave an orange by Yori’s bed every night.",
+      "question": "Why did you stop?",
+      "answer": "She brought me one first. Now whoever gets home last has a little supper waiting.",
+      "close": "I hope you get the last one."
+    },
+    "close": "I’ll leave the stubborn ones."
+  },
+  {
+    "name": "Ume",
+    "first": {
+      "greeting": "Well! A whole new mouth to feed. I know how everyone here likes their marmalade. You get to choose.",
+      "heard": "I heard the tide left us a guest. I’ve got three kinds of marmalade. Which shall we open?",
+      "reply": "What would wake me up?",
+      "leave": "Another time, perhaps."
+    },
+    "greeting": "I've got a spoon in each apron string and I'm still looking for a spoon.",
+    "question": "What are you tasting?",
+    "answer": "Marmalade from the shady end of the orchard. A little sharper. Makes a sleepy breakfast sit up straight.",
+    "interest": "I make marmalade for the market. My husband Masa grows the fruit. I like the sharper peel.",
+    "invite": "Go on, ask. I can stir and talk.",
+    "returning": {
+      "greeting": "Oh, it's you. Settle an argument for me. Does a proper marmalade need big strips of peel?",
+      "question": "Which side are you on?",
+      "answer": "Big enough to curl round your toast. Masa likes his so fine he has to hold the jar up to the light.",
+      "close": "I’m with you on the peel."
+    },
+    "home": {
+      "greeting": "There’s a lovely little sound the jars make as they cool.",
+      "question": "What does it sound like?",
+      "answer": "Pop. And then a minute later, pop. One night Masa sat up till dawn waiting for a jar with no lid.",
+      "close": "Poor Masa. Good night."
+    },
+    "close": "That’ll wake me up."
+  },
+  {
+    "name": "Yori",
+    "first": {
+      "greeting": "Wait a moment. My bees know the scent of everyone here. I wonder what they’ll make of you.",
+      "heard": "Are you the one they say washed ashore? Easy now. Even the bees are curious.",
+      "reply": "I’ll move slowly.",
+      "leave": "I’ll give the bees room."
+    },
+    "greeting": "Oh, good. Against that bright jacket I can see them coming home from the orchard.",
+    "question": "See what?",
+    "answer": "Bees coming home with orange knees. That's my father's grove in bloom, even if I can't see over the wall.",
+    "interest": "I tend bees near my parents' orchard. I can tell where they've been by the pollen on their legs.",
+    "invite": "What caught your eye out here?",
+    "returning": {
+      "greeting": "My father woke me before dawn to tell me the bees were missing.",
+      "question": "Where were they?",
+      "answer": "Asleep in the hive. I stood in the orchard in my nightdress and explained the idea of sleep to him.",
+      "close": "I hope he let you sleep."
+    },
+    "home": {
+      "greeting": "I thought I’d brought a bee to bed with me.",
+      "question": "Was it hiding in your sleeve?",
+      "answer": "I turned both sleeves inside out before I realised Dad was humming in the next room.",
+      "close": "I’d have checked my cuffs too."
+    },
+    "close": "I’ll look for orange knees."
+  },
+  {
+    "name": "Sena",
+    "first": {
+      "greeting": "I know every face on this island but yours. Have you seen fish we don’t get in the bay?",
+      "heard": "I heard someone washed up! Did you see any fish on the way in? I’ve run out of shapes to carve.",
+      "reply": "Tell me about yours first.",
+      "leave": "I’ll let you get on."
+    },
+    "greeting": "I cut a hundred little fish from shell and set them along a hull. One of them swims the wrong way.",
+    "question": "Was that on purpose?",
+    "answer": "The first time? No. Then a little girl spent all morning looking for it on the next boat. So now there's always one.",
+    "interest": "I set shell into the hulls my partner Ryo builds. One tiny fish always faces the other way.",
+    "invite": "Curious about something? Let's hear it.",
+    "returning": {
+      "greeting": "Ryo once asked how I'd lay out a school of fish if I had the whole bottom of a boat to myself.",
+      "question": "Who'd see them down there?",
+      "answer": "Anyone swimming underneath. I like the idea of a picture you have to hold your breath to see.",
+      "close": "I’d hold my breath for that."
+    },
+    "home": {
+      "greeting": "There’s a fleck of shell on my pillow again.",
+      "question": "How does it get there?",
+      "answer": "It rides home in my hair. Ryo says I’ve got a little patch of stars all to myself.",
+      "close": "Save a star for tomorrow."
+    },
+    "close": "I’ll look for the odd one."
+  },
+  {
+    "name": "Ryo",
+    "first": {
+      "greeting": "This is odd. I’ve never had to introduce myself. Ryo. I build boats. Glad you found your feet.",
+      "heard": "Word is you washed ashore. I’m Ryo, the hull carpenter. I’m glad to see you on your feet.",
+      "reply": "I’d love to hear more.",
+      "leave": "Take care, Ryo."
+    },
+    "greeting": "If you're here to admire the fish, that's Sena's work. I did the part that keeps your socks dry.",
+    "question": "How do you check a new hull?",
+    "answer": "I sit inside with a scrap of dry paper and run it along the seams. The smallest leak draws a lovely little star.",
+    "interest": "I'm a hull carpenter at the wharf. My partner Sena inlays each boat with little fish cut from shell.",
+    "invite": "I've a minute before the next plank. What is it?",
+    "returning": {
+      "greeting": "I let Sena name the first boat we built together. She called it Dry Feet.",
+      "question": "Was it a good boat?",
+      "answer": "A lovely boat. Every time it rained I had to bail twice as fast as anyone else, just to live up to the name.",
+      "close": "Quite a name to live up to."
+    },
+    "home": {
+      "greeting": "I made our first bed the way I’d make a boat.",
+      "question": "How well did you sleep?",
+      "answer": "Beautifully, till Sena rolled over. I spent the next day fitting four good square legs.",
+      "close": "Four legs for me, too."
+    },
+    "close": "Here’s to dry paper."
+  },
+  {
+    "name": "Fumi",
+    "first": {
+      "greeting": "In seventy-three years I’ve learnt the name of every wind that touches this island. Yours escapes me.",
+      "heard": "A stranger on the beach, they said. I’ve been trying to remember which way the wind blew.",
+      "reply": "Tell me about the wind.",
+      "leave": "I’ll leave you to the wind."
+    },
+    "greeting": "From up here I can watch the laundry in three different winds.",
+    "question": "Which wind do you believe?",
+    "answer": "The one down by the water, if my grandson Jiro is taking a boat out. The one up here if I'm hanging sheets.",
+    "interest": "I read the weather from the terrace. I keep an eye on the water when my grandson Jiro goes out.",
+    "invite": "What have you been wondering, dear?",
+    "returning": {
+      "greeting": "I can tell when Taku's boat is nearly home without seeing a speck of sail.",
+      "question": "Can you hear his boat?",
+      "answer": "I hear his wife Chika setting the table before he comes round the point. I've yet to catch her out.",
+      "close": "I’ll take her word for it."
+    },
+    "home": {
+      "greeting": "I like an hour with the lamp out before I sleep. You hear the wind change.",
+      "question": "What do you listen for?",
+      "answer": "A little whistle around the window. Jiro offered to fix it. I made him promise to leave that one alone.",
+      "close": "Keep that whistle."
+    },
+    "close": "I’ll watch the washing too."
+  },
+  {
+    "name": "Taku",
+    "first": {
+      "greeting": "I know every landing on this coast. If you came by sea, how did you get past me?",
+      "heard": "They say you washed up here. I know these currents, and I can’t make it fit. What do you remember?",
+      "reply": "I washed ashore. That’s all.",
+      "tellsArrival": true,
+      "leave": "We can talk another time."
+    },
+    "greeting": "That bank of mist will make a stranger of your own front door.",
+    "question": "How do you find your way?",
+    "answer": "I look for the gap between two headlands. A roof can change colour in the haze. A gap stays a gap.",
+    "interest": "I pilot boats along the coast. My wife Chika tends the lamps ashore and our son Jiro cuts glass.",
+    "invite": "Where shall we start, land or sea?",
+    "returning": {
+      "greeting": "I used to bring my boy a pebble from every beach we stopped at.",
+      "question": "Does he still keep them?",
+      "answer": "In a jar by his bed. Every time I tell a story about a trip, Jiro hunts out the right pebble.",
+      "close": "That’s a lovely way to travel."
+    },
+    "home": {
+      "greeting": "First night ashore I always wake up reaching for the tiller.",
+      "question": "What do you find instead?",
+      "answer": "Usually a cup of cold tea. Chika’s taken to leaving it on the other side.",
+      "close": "I hope it stays upright."
+    },
+    "close": "I’ll look for the gap."
+  },
+  {
+    "name": "Chika",
+    "first": {
+      "greeting": "I haven’t seen a jacket like that before. Are there others out there? I’d better keep the lamps burning.",
+      "heard": "I heard someone washed ashore. I’ve kept the lamps burning. Were there others with you?",
+      "reply": "I lost sight of them.",
+      "leave": "I won’t keep you."
+    },
+    "greeting": "My boy cut a new pane for the square. There's one little bubble right in the middle.",
+    "question": "Does it spoil the light?",
+    "answer": "It puts a bright dot on my sleeve when I reach up to trim the wick. I asked Jiro to leave it there.",
+    "interest": "I care for the lamps in the square. My son Jiro cuts the panes. My husband Taku works at sea.",
+    "invite": "Anything you'd like a closer look at?",
+    "returning": {
+      "greeting": "My husband can pick our window out from half the bay away.",
+      "question": "How does he know it's yours?",
+      "answer": "Most lamps sit in the middle of a window. Ours sits far to the left. Taku likes to see me reading on the right.",
+      "close": "I’ll know your window too."
+    },
+    "home": {
+      "greeting": "One lamp takes me twice as long to put out as all the others.",
+      "question": "Which one?",
+      "answer": "Ours. If Taku’s still at sea I keep finding another little job that needs the light.",
+      "close": "I hope he’s home soon."
+    },
+    "close": "I’ll look for the little dot."
+  },
+  {
+    "name": "Jiro",
+    "first": {
+      "greeting": "You’re real! I saw you in a pane of glass and thought I’d put two people together by mistake.",
+      "heard": "I heard about a stranger on the beach. There you are, twice over! Once in each pane.",
+      "reply": "You work with glass?",
+      "leave": "I’ll step out of the light."
+    },
+    "greeting": "My mother found the one bubble I missed in a whole cart of glass.",
+    "question": "Was she cross?",
+    "answer": "She wants another one just like it. Have you ever tried to put a bubble in exactly the wrong place twice?",
+    "interest": "I cut glass. My mother Chika likes a flaw in one window. My grandmother Fumi watches the wind.",
+    "invite": "Ask away. Even the fiddly bits.",
+    "returning": {
+      "greeting": "Mother keeps moving my good panes aside for the ones with bubbles in them.",
+      "question": "What becomes of a bubbly pane?",
+      "answer": "I cut them into rounds for her. She hangs them in the kitchen and cooks with little spots of light on her hands.",
+      "close": "I’d like to see her kitchen."
+    },
+    "home": {
+      "greeting": "Grandma can tell which way the wind’s blowing with her eyes shut.",
+      "question": "Did she teach you?",
+      "answer": "She tried. All I could hear was a loose pane I’d been meaning to mend. Turns out that was the whole lesson.",
+      "close": "I’ll listen next time."
+    },
+    "close": "Good luck with that bubble."
+  },
+  {
+    "name": "Asa",
+    "first": {
+      "greeting": "I’ve never had to ask this before. Are you carrying seeds from somewhere else? Keep them wrapped, please.",
+      "heard": "If you’re the one who washed up, would you check your cuffs for seeds? Keep any you find wrapped.",
+      "reply": "I’ll take care.",
+      "leave": "I’ll stay outside for now."
+    },
+    "greeting": "I keep a shelf for seeds with perfectly dreadful names. It's our most popular shelf.",
+    "question": "What's the worst name?",
+    "answer": "Uncle's Left Ear. A perfectly respectable little bean. My daughter Mei insists the resemblance is quite good.",
+    "interest": "I tend the seed library. My daughter Mei grows the seedlings and my husband Jin measures the fields.",
+    "invite": "What would you ask a keeper of seeds?",
+    "returning": {
+      "greeting": "I found a bean packet in my own handwriting that just says 'Ask Mei'.",
+      "question": "Did you ask her?",
+      "answer": "Of course. She took one look at the beans and said, 'Oh, you'd better ask Mum.'",
+      "close": "I’d better ask the bean."
+    },
+    "home": {
+      "greeting": "When Mei was little, she kept a seed under her pillow.",
+      "question": "Did she plant it?",
+      "answer": "In spring. She wanted it to know a whole winter’s worth of stories before it went into the dark.",
+      "close": "What a well-read little seed."
+    },
+    "close": "That name will stick."
+  },
+  {
+    "name": "Jin",
+    "first": {
+      "greeting": "I’ve walked every boundary on this island. If you live here, show me the house I missed.",
+      "heard": "They tell me you washed up. Before I believe that, show me where you live.",
+      "reply": "I’m from beyond the island.",
+      "leave": "I’ll be on my way."
+    },
+    "greeting": "You're looking at the man who measured the same row of beans four times.",
+    "question": "Did the row get longer?",
+    "answer": "My daughter Mei moved the end stake each time. There was a little nest there and I kept stepping too close.",
+    "interest": "I survey the fields. My wife Asa keeps seeds. Our daughter Mei spots things my measuring line misses.",
+    "invite": "What are you trying to work out?",
+    "returning": {
+      "greeting": "We left a little bend in the bean row where Mei found a nest.",
+      "question": "Did the birds come back?",
+      "answer": "Three of them. They sit on the measuring line now. I allow a finger's width for the sag.",
+      "close": "A finger’s width. Got it."
+    },
+    "home": {
+      "greeting": "I can tell you the length of every room in this house in little bare feet.",
+      "question": "Whose feet?",
+      "answer": "Mei’s. When she was small she’d follow me round, calling out her measurements just as I wrote mine down.",
+      "close": "Tiny feet, tiny measures."
+    },
+    "close": "I’d have moved it too."
+  },
+  {
+    "name": "Mei",
+    "first": {
+      "greeting": "I thought I knew everyone! Where you grew up, what came up first after the rain?",
+      "heard": "Is it true you washed up here? Oh, I’ve so much to ask! What sprouts first after rain where you live?",
+      "reply": "What comes up here?",
+      "leave": "Let’s talk another time."
+    },
+    "greeting": "If you crouch down here, you can see which seedlings have a head start.",
+    "question": "Which ones are winning?",
+    "answer": "The ones in the chipped pots. Dad measured the crack in each pot before he'd admit I was right.",
+    "interest": "I raise seedlings. My father Jin measures everything. Mum calls her odd little bean Uncle's Left Ear.",
+    "invite": "Mind the little pots. What did you want to ask?",
+    "returning": {
+      "greeting": "Ever tried carrying a tray of seedlings up a flight of stairs in the wind?",
+      "question": "Any tricks?",
+      "answer": "Put the tall ones at the back, walk slowly and let Dad go first. He's a very good windbreak.",
+      "close": "I’ll follow his lead."
+    },
+    "home": {
+      "greeting": "Mum still asks if I’ve told the beans a good story before bed.",
+      "question": "Do you?",
+      "answer": "Sometimes. I always stop just before the best bit. Gives them a reason to come up in the morning.",
+      "close": "I’d get up for that."
+    },
+    "close": "I’m backing the cracked pots."
+  },
+  {
+    "name": "Shun",
+    "first": {
+      "greeting": "Sorry, I was staring at your hands. I’ve fitted everyone in Haven for a cup. Somehow I missed you.",
+      "heard": "I heard the tide brought a guest. Let me see your hands. I’ll find a cup that fits.",
+      "reply": "You can have a look.",
+      "leave": "I’ll let you get back to it."
+    },
+    "greeting": "Any idea how big your thumb is? I make cup handles and I like to know these things.",
+    "question": "How big is yours?",
+    "answer": "Much too big. All my first cups had handles you could hang a coat on. Ami still hangs hers on one.",
+    "interest": "I shape cups and tiles. My partner Ami paints them. My earliest handles were comically large.",
+    "invite": "Go on. I've got clay on my hands, but I'm listening.",
+    "returning": {
+      "greeting": "Ami painted a tiny swallow inside the last cup I made.",
+      "question": "Where did she put it?",
+      "answer": "Right at the bottom. I keep forgetting it's there until the last sip.",
+      "close": "I’ll look after the last sip."
+    },
+    "home": {
+      "greeting": "Ami saved the first cup I ever made. It’s the one I like for a last drink of water.",
+      "question": "What’s special about it?",
+      "answer": "The handle’s big enough for both hands. Very handy when you’re half asleep.",
+      "close": "Sleep well, Shun."
+    },
+    "close": "At least it gets some use."
+  },
+  {
+    "name": "Ami",
+    "first": {
+      "greeting": "Hello! I was trying to remember which roof you live under. How lovely to meet someone who can surprise me.",
+      "heard": "Someone washed ashore, they said. I’ve been trying to think which roof would suit you.",
+      "reply": "You know all the roofs?",
+      "leave": "I’ll give you some peace."
+    },
+    "greeting": "One roof takes me most of a season to paint. You can see the whole thing in a puddle.",
+    "question": "Why look in a puddle?",
+    "answer": "I paint the underside of the eaves too. On a wet day my little white swallows fly under your feet.",
+    "interest": "I paint tiles and eaves with swallows. My partner Shun makes the clay forms.",
+    "invite": "What did you notice first?",
+    "returning": {
+      "greeting": "I went to sketch the swallows under the eaves and found Shun already there with a ladder.",
+      "question": "Was he helping you paint?",
+      "answer": "He was trying to see how they fix a nest to a wall. He's a potter. He wants to know what clay they use.",
+      "close": "I hope they shared the recipe."
+    },
+    "home": {
+      "greeting": "Just before I fall asleep I think up the most beautiful patterns for tiles.",
+      "question": "Do you sketch them?",
+      "answer": "I tried once in the dark. In the morning Shun said it was a lovely drawing of a cabbage.",
+      "close": "I’d keep the cabbage."
+    },
+    "close": "I’ll look down when it rains."
+  },
+  {
+    "name": "Gen",
+    "first": {
+      "greeting": "Well now, a new face at my age! You look worn to the bone. Rest a spell.",
+      "heard": "They say you washed ashore. I’m Gen. There’s a spot beside me where the wind can’t reach.",
+      "reply": "I could use a moment.",
+      "leave": "I’ll rest a little way on."
+    },
+    "greeting": "I used to call the stroke for eight rowers. These days it's one girl with a rolling pin.",
+    "question": "Does she keep the beat?",
+    "answer": "Ena gets faster when she's hungry. By the last tray of pastries we'd be overtaking gulls.",
+    "interest": "I'm Ena's grandpa, a retired coxswain. I sing an old rowing song while Ena rolls the pastry.",
+    "invite": "Speak up a bit for me. What's on your mind?",
+    "returning": {
+      "greeting": "My old crew used to come in so quietly you could hear the oars drip.",
+      "question": "How did you manage that?",
+      "answer": "We'd pick a gull asleep on a post and see how close we could get. Eight grown men trying to sneak up on a bird.",
+      "close": "I’m rooting for the gull."
+    },
+    "home": {
+      "greeting": "Ena used to ask for my rowing song at bedtime. Terrible choice for a lullaby.",
+      "question": "Too lively?",
+      "answer": "By the third verse she’d have both pillows out and be halfway across the bay.",
+      "close": "I can see why she loved it."
+    },
+    "close": "Feed her before you start."
+  },
+  {
+    "name": "Maki",
+    "first": {
+      "greeting": "Well, I’m one loaf short for the first time in years. I haven’t baked for you yet, have I?",
+      "heard": "As soon as I heard someone washed up, I counted the loaves again. You haven’t eaten here yet, have you?",
+      "reply": "It’s my first time here.",
+      "leave": "I’ll come by another time."
+    },
+    "greeting": "Listen when the loaves come out. All those little clicks are the crusts cooling.",
+    "question": "Do they all sound different?",
+    "answer": "The round ones crackle for ages. Once, Dad fell asleep by the oven and woke up sure it was raining.",
+    "interest": "I bake bread. My husband Kota minds the mill. Our daughter Ena is learning pastry beside me.",
+    "invite": "We've got till the next batch. What would you like to ask?",
+    "returning": {
+      "greeting": "I tried baking one of Ena's pastries in the shape of a little rowing boat.",
+      "question": "Did it keep its shape?",
+      "answer": "It came out so puffed up we couldn't see the seats. Dad reckoned there was room for a fine crew underneath.",
+      "close": "I hope the crew came hungry."
+    },
+    "home": {
+      "greeting": "The bread gets a longer sleep than I do.",
+      "question": "Who wakes you up?",
+      "answer": "Kota makes tea before the mill starts. He’s very quiet until the spoon goes in.",
+      "close": "I’ll keep my spoon quiet."
+    },
+    "close": "I’ll listen for the rain."
+  },
+  {
+    "name": "Kota",
+    "first": {
+      "greeting": "I was afraid I’d forgotten a neighbour. What a relief! You really are new. I’m Kota, from the mill.",
+      "heard": "I heard a stranger washed up. I’m Kota, from the mill. Good to see you standing steady.",
+      "reply": "Good to meet you, Kota.",
+      "leave": "See you around, Kota."
+    },
+    "greeting": "There's a low hum in my teeth after a long day at the mill.",
+    "question": "Can you tell when it's running?",
+    "answer": "From our kitchen, yes. The spoon in Maki's sugar bowl taps the rim once for every turn of the wheel.",
+    "interest": "I keep the mill running. At home my wife Maki bakes and our daughter Ena practises folding pastry.",
+    "invite": "What can I help you figure out?",
+    "returning": {
+      "greeting": "You'll laugh. I spent half a morning hunting down a squeak in the mill.",
+      "question": "Did you find it?",
+      "answer": "In the heel of my left boot. I walked home with a perfectly good mill squeaking in my shoe.",
+      "close": "I’ll check my shoes first."
+    },
+    "home": {
+      "greeting": "I’ve learnt to stir tea without touching the sides of the cup.",
+      "question": "Why go to all that trouble?",
+      "answer": "One little clink and Maki’s up baking. I like to give her another five minutes.",
+      "close": "Five minutes well earned."
+    },
+    "close": "I’ll listen at breakfast."
+  },
+  {
+    "name": "Ena",
+    "first": {
+      "greeting": "You’ve got to tell me what you eat for breakfast where you live. I know everyone else’s by heart.",
+      "heard": "Word is someone washed ashore. I hope you’re hungry! I’m practising my pastry.",
+      "reply": "I could go for a pastry.",
+      "leave": "I’ll come back after breakfast."
+    },
+    "greeting": "Grandpa's got me rolling pastry to a rowing song. I nearly went over the edge of the table.",
+    "question": "How fast does he sing?",
+    "answer": "Fast enough to get us out of the harbour. I'm trying to persuade him that the dough would prefer a nice calm lake.",
+    "interest": "I'm learning pastry from Mum. Grandpa Gen sings the old rowing songs while I work.",
+    "invite": "Your turn. What would you ask me?",
+    "returning": {
+      "greeting": "I've put pleats round the edges of my pies the way Grandpa folds a napkin.",
+      "question": "Did he teach you?",
+      "answer": "I watched him at supper. Three quick tucks and the napkin stood up on the table.",
+      "close": "I’ll try that at supper."
+    },
+    "home": {
+      "greeting": "Grandpa thinks I’ve forgotten the last verse of his rowing song.",
+      "question": "How does it end?",
+      "answer": "With everyone home and the boat tucked up for the night. He used to tuck me in on the very last word.",
+      "close": "That’s a good place to end."
+    },
+    "close": "Try asking for a quieter song."
+  },
+  {
+    "name": "Riku",
+    "first": {
+      "greeting": "The trees in the orchard have some heavy limbs. You look new here. Take care walking under them.",
+      "heard": "A stranger on the beach, they said. Mind the heavy branches if you go walking in the orchard.",
+      "reply": "What worries you most?",
+      "leave": "I’ll watch where I walk."
+    },
+    "greeting": "That branch looks heavy from here. I like to walk all the way round before I cut.",
+    "question": "What are you looking for?",
+    "answer": "Old supports, new shoots, my sister in the fork with a notebook. Sumire gets terribly quiet when she's counting buds.",
+    "interest": "I look after damaged trees. Sumire is my sister and Iori is our younger brother.",
+    "invite": "Go ahead. I can hear you from here.",
+    "returning": {
+      "greeting": "I took my little brother up into the branches for a change of view.",
+      "question": "Did he like it up there?",
+      "answer": "Iori looked straight down. From up there he could see exactly where the rainwater runs between the beds.",
+      "close": "Quite a view from up there."
+    },
+    "home": {
+      "greeting": "Every now and then I wake up sure I’ve left something up a tree.",
+      "question": "Have you?",
+      "answer": "My hat, twice. The second time a bird had moved in. I bought another hat.",
+      "close": "A lucky bird."
+    },
+    "close": "I’ll check the branches."
+  },
+  {
+    "name": "Sumire",
+    "first": {
+      "greeting": "Don’t come any closer. That’s what my brothers said to say if I ever met a stranger. We were only playing.",
+      "heard": "They said a stranger washed up. I thought my brothers were teasing me. Please, could you stay there?",
+      "reply": "I’ll stay here.",
+      "leave": "I’ll give you space."
+    },
+    "greeting": "I can tell which tree my brother's been working on just by looking at his hair.",
+    "question": "What's in his hair?",
+    "answer": "Blossoms. Riku brushes off the big ones. The tiny pink ones by his ears can stay there all through supper.",
+    "interest": "I keep a record of the blossom trees. Riku works in their branches and Iori studies the ground.",
+    "invite": "I'll put my pencil down. What's on your mind?",
+    "returning": {
+      "greeting": "I’m glad it’s you. Look at this branch I’ve been drawing. See the gap in the blossom?",
+      "question": "What happened there?",
+      "answer": "Riku left that bit clear so I'd have somewhere to hold on when I climb up beside him.",
+      "close": "He saved you a place."
+    },
+    "home": {
+      "greeting": "I press the first blossom of the season before I go to sleep.",
+      "question": "Where do you keep them?",
+      "answer": "In an old book. I can tell which years were windy by how few petals made it home.",
+      "close": "I hope you get a still spring."
+    },
+    "close": "I’ll look out for the pink."
+  },
+  {
+    "name": "Iori",
+    "first": {
+      "greeting": "A stranger, on our island? That’s local soil on your shoes. Let me see the other heel.",
+      "heard": "Washed up, they say. Well, that’s orchard soil on your shoes. May I see the other heel?",
+      "reply": "Have a look.",
+      "leave": "I’ll wipe my feet."
+    },
+    "greeting": "You can learn a lot from the bit of earth that sticks to your heel.",
+    "question": "What does mine tell you?",
+    "answer": "You'd be surprised how many paths meet in a single boot print. My sister Sumire can even name the petals.",
+    "interest": "I study soil in the growing beds. My older brother Riku and sister Sumire both work with trees.",
+    "invite": "What have you spotted on your walk?",
+    "returning": {
+      "greeting": "I took a little earth home for my sister to smell. She knew the tree straight away.",
+      "question": "From the soil alone?",
+      "answer": "That's what I thought. Then I saw the pink petal on my cuff. Sumire had seen it too.",
+      "close": "One little petal. Of course."
+    },
+    "home": {
+      "greeting": "Riku and I have a little contest when we come home.",
+      "question": "Who’s winning?",
+      "answer": "Whoever leaves the least dirt on the stairs. Sumire says she’s winning because she makes us both sweep.",
+      "close": "I’ll keep my shoes outside."
+    },
+    "close": "Quite a walk in one print."
+  },
+  {
+    "name": "Yuna",
+    "first": {
+      "greeting": "Wait! If you came from over the water, I’ve been cutting my maps off too soon!",
+      "heard": "They say you washed up here. I’ve been staring at the blank part of my map ever since!",
+      "reply": "I’d love to see your work.",
+      "leave": "I’ll let you draw."
+    },
+    "greeting": "I painted the whole bridge twice before Eiji told me where the fold would go.",
+    "question": "Right through the bridge?",
+    "answer": "Right through the middle. Now when you close the book, the two banks come together. I think I'll keep it.",
+    "interest": "I paint maps. My partner Eiji binds them. I like putting a familiar landmark beside the fold.",
+    "invite": "Something you'd like to find?",
+    "returning": {
+      "greeting": "Here's something odd about drawing a map of home. I always make the bakery twice as wide as it is.",
+      "question": "Why the bakery?",
+      "answer": "I'm usually hungry by the time I get to that end of the street.",
+      "close": "I’d draw it wider too."
+    },
+    "home": {
+      "greeting": "Eiji asked me to draw a map with my eyes shut before bed.",
+      "question": "Could you do it?",
+      "answer": "I got every bend in the path right. Then I looked down and found I’d drawn our house in the sea.",
+      "close": "I’d try it with my eyes open."
+    },
+    "close": "Keep that fold."
+  },
+  {
+    "name": "Eiji",
+    "first": {
+      "greeting": "Who are you? Please, let me put the book down. My hands are shaking and the paper tears so easily.",
+      "heard": "They said someone washed up. I thought I’d be brave when I met you. Let me put this book down.",
+      "reply": "Of course. I can wait.",
+      "leave": "I can come back later."
+    },
+    "greeting": "Yuna wants her new map to lie flat in a strong breeze. I've been testing it with a fan.",
+    "question": "How's the test going?",
+    "answer": "The book stayed open. All my little paper boats sailed off the table and one got as far as the stairs.",
+    "interest": "I bind books for my partner Yuna's maps. My paper boats keep escaping the worktable.",
+    "invite": "Go ahead. The glue needs a minute.",
+    "returning": {
+      "greeting": "Sit with me a moment. One of my paper boats made it all the way to the wharf. Yohei found it in his net.",
+      "question": "How did he know it was yours?",
+      "answer": "I folded the sail from a scrap of Yuna's map. Our stairs were on it, right down to the crooked step.",
+      "close": "Even the crooked step!"
+    },
+    "home": {
+      "greeting": "Yuna drew our house out in the bay. I’ve been thinking about it all evening.",
+      "question": "Would you live there?",
+      "answer": "Oh, gladly. I’d fold us a little fleet of paper boats to bring the shopping home.",
+      "close": "I’d like to see them sail."
+    },
+    "close": "I hope they stayed afloat."
+  },
+  {
+    "name": "Tomo",
+    "first": {
+      "greeting": "I know every voice in Haven. I thought I did, anyway. Would you mind saying hello?",
+      "heard": "I heard the tide left a stranger here. I know every voice in Haven. Would you say hello?",
+      "reply": "Hello. I’m new to Haven.",
+      "leave": "Just a quick hello."
+    },
+    "greeting": "I spent half my working life listening for one note above the noise of the wharf.",
+    "question": "Can you still hear it?",
+    "answer": "Oh yes. Last night my daughter set a bowl on the table and I was halfway to the ferry before I caught myself.",
+    "interest": "I tune the ferry's bronze call by ear. My daughter Rei makes bowls and my son Ken casts bronze.",
+    "invite": "I hear you. What did you want to know?",
+    "returning": {
+      "greeting": "My son Ken and I used to stand at opposite ends of the wharf at daybreak.",
+      "question": "What for?",
+      "answer": "I wanted to know how far a new casting carried. He'd lift his hat when he heard it. Once, the wind did it for him.",
+      "close": "A very helpful wind."
+    },
+    "home": {
+      "greeting": "My ears keep ringing long after the ferry’s gone quiet.",
+      "question": "Does that keep you awake?",
+      "answer": "Only if the note’s a little off. Then I lie here wondering if Ken heard it too.",
+      "close": "I hope you both sleep well."
+    },
+    "close": "I’d have run too."
+  },
+  {
+    "name": "Rei",
+    "first": {
+      "greeting": "Oh! I nearly dropped the bowl. I don’t know you. How can I possibly not know you?",
+      "heard": "I heard someone washed up, but seeing you… Oh, I nearly dropped my bowl.",
+      "reply": "Sorry I startled you.",
+      "leave": "I’ll go. Take care."
+    },
+    "greeting": "My father's banned one blue bowl from the breakfast table.",
+    "question": "What's wrong with the bowl?",
+    "answer": "Tap it with a spoon and it sounds just like the ferry. Dad says a person ought to finish his tea before he has to run.",
+    "interest": "I'm a potter. Dad is Tomo and my brother Ken works in bronze. My blue bowl sounds like the ferry.",
+    "invite": "Ask me something while the clay rests.",
+    "returning": {
+      "greeting": "I can hold a bowl steady when you come by now. Look at this little saucer I made for Dad.",
+      "question": "So it's quiet at breakfast?",
+      "answer": "Almost. Ken keeps tapping the rim with a spoon to see if he can get a tune out of it.",
+      "close": "I hope he finds a quiet spoon."
+    },
+    "home": {
+      "greeting": "Dad asked me to put a scrap of felt under my blue bowl at night.",
+      "question": "What was waking him?",
+      "answer": "My brother, sneaking in to tap it with a spoon and compare it with the sound of his bronze.",
+      "close": "I’d hide the spoons."
+    },
+    "close": "Let him finish his tea."
+  },
+  {
+    "name": "Ken",
+    "first": {
+      "greeting": "A new face! Dad bets he can tell anyone in Haven by their voice. He’d lose his shirt today.",
+      "heard": "I heard you washed ashore. Dad thinks he knows every voice on the island. Wait till he hears yours!",
+      "reply": "He must have a good ear.",
+      "leave": "I’ll let him keep his shirt."
+    },
+    "greeting": "Dad can pick one false note out of a whole square full of people talking.",
+    "question": "Did he teach you to listen?",
+    "answer": "He made me sit on the steps with my eyes shut and point to the sounds. I can still find the falls that way.",
+    "interest": "I cast the bronze voice of our ferry. Dad tunes it by ear. My sister Rei can get the same note out of clay.",
+    "invite": "What are you listening for?",
+    "returning": {
+      "greeting": "I tried making a little bronze version of my sister Rei's blue bowl.",
+      "question": "Did you get the sound right?",
+      "answer": "Close enough that Dad put his coat on for the ferry. He didn't get as far as the door this time.",
+      "close": "A little closer each time."
+    },
+    "home": {
+      "greeting": "Rei’s hidden the spoons again. Fair enough, I suppose.",
+      "question": "What did you do?",
+      "answer": "I tapped her blue bowl after everyone had gone to bed. Dad sat straight up and called out the ferry time.",
+      "close": "I see why she hid them."
+    },
+    "close": "I’ll try it by the falls."
+  },
+  {
+    "name": "Minato",
+    "first": {
+      "greeting": "I’ve never met a stranger before. I wonder what our turtle would make of you.",
+      "heard": "I heard someone washed ashore. Take your time finding your feet before going near our turtle.",
+      "reply": "How do I approach her?",
+      "leave": "I’ll give her some room."
+    },
+    "greeting": "When you head out with the turtle, give her a moment to get her flippers clear of the pier.",
+    "question": "When should I steer?",
+    "answer": "Wait till the planks are behind you. Then pick a spot on the water and look past her nose. She'll do the swimming.",
+    "interest": "I care for the tide turtle. My partner Hana keeps the tide records at the wharf.",
+    "invite": "Anything you'd like to ask before you head out?",
+    "returning": {
+      "greeting": "I know when the turtle's about to dive. She takes one big breath and her whole back lifts.",
+      "question": "What should I do?",
+      "answer": "Give her room. There's a little splash when she comes up. That's the part I like best.",
+      "close": "I’ll give her plenty of room."
+    },
+    "home": {
+      "greeting": "The turtle gets to sleep before I do. I’m a little jealous.",
+      "question": "How can you tell she’s asleep?",
+      "answer": "She tucks her chin against the side of the wharf. Then one flipper keeps paddling for a little while.",
+      "close": "I hope she sleeps well."
+    },
+    "close": "Clear of the pier. Got it."
+  },
+  {
+    "name": "Hana",
+    "first": {
+      "greeting": "You’re a new face. I keep a record of every tide. Where did you first open your eyes here?",
+      "heard": "They say the sea left you here. My tide book’s open, but I need your account. Where did you wake?",
+      "reply": "I washed up beside a pool.",
+      "tellsArrival": true,
+      "leave": "I’ll leave you to the tides."
+    },
+    "greeting": "Minato says the turtle knows the tides better than I do. I'm keeping score.",
+    "question": "Who's ahead?",
+    "answer": "She's been right six mornings running. In my defence, she sleeps in the water. I have to come down here and look.",
+    "interest": "I record the tides. My partner Minato and I compare my notes with the turtle's habits.",
+    "invite": "Ask away. I'll tell you if I'm guessing.",
+    "returning": {
+      "greeting": "The tide crept up and soaked the bottom of my notebook this morning.",
+      "question": "Were your numbers wrong?",
+      "answer": "The numbers were perfect. I forgot to move the book.",
+      "close": "I hope the pages dry flat."
+    },
+    "home": {
+      "greeting": "I used to wake Minato up to ask what time the tide turned.",
+      "question": "Did he know?",
+      "answer": "He’d tell me in his sleep. I only stopped when he told me it was a quarter past breakfast.",
+      "close": "Time for a little more sleep."
+    },
+    "close": "She does have an advantage."
+  },
+  {
+    "name": "Yuki",
+    "first": {
+      "greeting": "There’s a first. I can fill a teapot for anyone in Haven with my eyes shut, and here I am guessing.",
+      "heard": "I heard someone washed up. I’ve been trying to decide what tea to make. Is there a flavour you like?",
+      "reply": "Something with citrus?",
+      "leave": "I won’t trouble you."
+    },
+    "greeting": "Goro brought me a basket of peel last night. The whole kitchen smells of the orchard.",
+    "question": "Does peel go in the tea?",
+    "answer": "A thin curl in the pot, just as the leaves open. Goro always knows when I sneak in a second one.",
+    "interest": "I blend tea in the heights. Goro, my partner, brings citrus peel from the orchard.",
+    "invite": "What shall we talk about over tea?",
+    "returning": {
+      "greeting": "Goro still thinks I can't tell when he's been at the biscuit tin.",
+      "question": "Does he leave crumbs?",
+      "answer": "He turns the lid so the painted bird faces me. He always does that when he sets a cup down for me too.",
+      "close": "I’ll watch for the little bird."
+    },
+    "home": {
+      "greeting": "Goro always asks for a little tea before bed, even when he can barely keep his eyes open.",
+      "question": "Does he finish it?",
+      "answer": "Rarely. I think what he likes is the few minutes we spend waiting for it to cool.",
+      "close": "Take your time with that cup."
+    },
+    "close": "I’d try the second curl."
+  },
+  {
+    "name": "Goro",
+    "first": {
+      "greeting": "I’m Goro. Have an orange while I think of what to say. I’ve never met a stranger before.",
+      "heard": "I’m Goro. I heard about someone on the beach and put an orange aside. Here, take it.",
+      "reply": "Thank you, Goro.",
+      "leave": "Thank you. I’ll be off."
+    },
+    "greeting": "I can peel an orange in one strip. I used to think that would impress Yuki.",
+    "question": "Did it?",
+    "answer": "She took the peel, cut it into thirty little pieces and put the kettle on. Best tea I've ever had.",
+    "interest": "I keep the orchard. My partner Yuki blends tea and likes the peel cut very fine.",
+    "invite": "Ask me while I peel this one.",
+    "returning": {
+      "greeting": "I started putting a chair under the orange tree for Yuki. She kept coming back with a second one.",
+      "question": "For you?",
+      "answer": "Yes. Then she'd sit there with her tea getting cold, waiting for me to finish just one more row.",
+      "close": "A good place for two chairs."
+    },
+    "home": {
+      "greeting": "I asked Yuki for a bigger teapot once.",
+      "question": "Was one cup too little?",
+      "answer": "One cup was plenty. I just wanted us to sit together a little longer.",
+      "close": "One more cup sounds lovely."
+    },
+    "close": "I’d call that a success."
+  },
+  {
+    "name": "Kaede",
+    "first": {
+      "greeting": "A stranger. I’d like a little space, please. Close enough to talk, far enough that I can think.",
+      "heard": "Are you the one they say washed up? Stop there, please. Let me see if you’re limping.",
+      "reply": "Is here all right?",
+      "leave": "I’ll come back another time."
+    },
+    "greeting": "You're welcome to stay a minute. I'm trying to remember where I left a bunch of mint.",
+    "question": "Can you smell it?",
+    "answer": "Everywhere. I tucked a sprig behind my ear to keep both hands free. That was a poor decision.",
+    "interest": "I live alone and work in the orchard. I hang herbs to dry in small bundles.",
+    "invite": "It's quiet here. What would you like to ask?",
+    "returning": {
+      "greeting": "You can come a little closer this time. I’m trying a different knot on each bundle of herbs.",
+      "question": "Why use knots?",
+      "answer": "I can tell mint from thyme in the dark. Useful when I wake up wanting tea and don't fancy getting a light.",
+      "close": "I’ll remember that trick."
+    },
+    "home": {
+      "greeting": "When the house is quiet I can hear the herbs drying.",
+      "question": "What do they sound like?",
+      "answer": "A little rustle, like somebody turning a page. Every so often a seed drops and rolls all the way across the floor.",
+      "close": "I’ll listen for the seeds."
+    },
+    "close": "Try behind the other ear."
+  },
+  {
+    "name": "Akio",
+    "first": {
+      "greeting": "A new face! I watch the horizon every day. I must have missed something when I put my telescope down.",
+      "heard": "They say you washed ashore. Imagine missing that! I hardly ever look away from my telescope.",
+      "reply": "What distracted you?",
+      "leave": "I’ll give you a clear view."
+    },
+    "greeting": "I make telescopes, but the thing I spent all morning watching was three feet away.",
+    "question": "What caught your eye?",
+    "answer": "A tiny moth on the rim. Each time I turned the lens, it walked the other way to keep its feet at the top.",
+    "interest": "I build telescopes and live alone. I spend quiet mornings on the terrace watching small things up close.",
+    "invite": "Near or far, what are you curious about?",
+    "returning": {
+      "greeting": "I turned my smallest telescope towards the village once, just to see how sharp the glass was.",
+      "question": "What could you see?",
+      "answer": "Three white swallows under a roof. It took me a good while to realise Ami had painted all three.",
+      "close": "A good eye, and a good brush."
+    },
+    "home": {
+      "greeting": "I put the telescope away an hour before I go to bed.",
+      "question": "Why so early?",
+      "answer": "If I see one more star, I’ll want to see the one beside it. Last time I did that I was still there at breakfast.",
+      "close": "Sleep before the next star."
+    },
+    "close": "A very steady moth."
+  }
+]

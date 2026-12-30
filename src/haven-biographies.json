@@ -1,0 +1,362 @@
+{
+  "Nao": {
+    "past": "I grew up on Jima counting Momo's steps through the floorboards until I fell asleep.",
+    "likes": "I like the little sigh Momo makes when I rub the sand out of a shell joint.",
+    "dislikes": "It makes me cross when someone tugs at a tired creature to hurry it along.",
+    "today": "I need to pad the corner of my workbench before the next bumpy ride.",
+    "dream": "I'd love a travelling sickroom on Momo where even the biggest shell can rest.",
+    "attitude": "concerned",
+    "stranger": "Startled by a stranger in a familiar-looking life jacket, she checks for injuries before asking where they came from."
+  },
+  "Isao": {
+    "past": "My grandfather let me keep watch for ten whole minutes once, and I filled a page with gulls.",
+    "likes": "I'm fond of cold tea and a clear view of both headlands.",
+    "dislikes": "I can't bear a guess written in ink.",
+    "today": "I'd better put a dry cover on my watch book before the spray gets it.",
+    "dream": "I want the next keeper to be able to read every page my family kept.",
+    "attitude": "skeptical",
+    "stranger": "Nobody alive has seen an arrival like this, so he separates what the stranger remembers from what others have guessed."
+  },
+  "Rin": {
+    "past": "I learned to swim under the glasshouse, where there's a great tangle of roots now.",
+    "likes": "I love humming to the reedlings and waiting to hear which one squeaks first.",
+    "dislikes": "That little crunch when I step on a shoot makes my stomach turn.",
+    "today": "I want to find out why just one row of cups keeps tipping sideways.",
+    "dream": "I'd like a garden small enough for Gran to tend from her chair.",
+    "attitude": "excited",
+    "stranger": "A face she can't place delights her. She hopes the stranger will tell her what grows where they live."
+  },
+  "Kei": {
+    "past": "I learned to sew by patching the knees of my own trousers on a moving deck.",
+    "likes": "I love a stiff breeze and a dare I can manage on one heel.",
+    "dislikes": "A seam that whistles all the way home drives me half mad.",
+    "today": "I owe Isao a pennant that won't fray in this wind.",
+    "dream": "I'd like to cut a sail that even a lone sailor can reef in a squall.",
+    "attitude": "welcoming",
+    "stranger": "He knows the relief of dry ground after his own sailing trips and offers easy company without pressing for a story."
+  },
+  "Kinu": {
+    "past": "I learned my first weave by pulling apart the corner of a perfectly good mat.",
+    "likes": "I like knowing who's home by the sound of their feet.",
+    "dislikes": "I can't stand a curled edge that catches a tired toe.",
+    "today": "I want to try a wider pale stripe where Sora always misses his footing.",
+    "dream": "I'd like to teach Sora a pattern he can still weave when his eyes get as old as mine.",
+    "attitude": "cautious",
+    "stranger": "She listens to the unfamiliar tread and takes her time deciding how much to say about her household."
+  },
+  "Yohei": {
+    "past": "I used to count every knot twice till Haru put a bit of red in my yarn.",
+    "likes": "I like a good long yarn of either sort, preferably over tea.",
+    "dislikes": "I hate finding a loose loop where a little flipper might catch.",
+    "today": "I've got a ragged patch to mend before the nets go out again.",
+    "dream": "I'd like to make a net small fry can slip clean through.",
+    "attitude": "cautious",
+    "stranger": "He checks whether the stranger has company and whether anyone needs help before he settles into a chat."
+  },
+  "Haru": {
+    "past": "I once dyed a whole skein to match a wet stone and lost my lovely grey the moment it dried.",
+    "likes": "I love the blue that lingers on my hands after a day's work.",
+    "dislikes": "I dread the smell of a dye pot left too long over the fire.",
+    "today": "I'm trying two shades side by side on Yohei's spare yarn.",
+    "dream": "I'd like to keep a cloth sample of every colour the bay turns in a year.",
+    "attitude": "scared",
+    "stranger": "She was expecting her son Sora. An unfamiliar face frightens her, though talk of fabrics steadies her."
+  },
+  "Sora": {
+    "past": "I once took a corner so fast my bundle swept six buns off a stall.",
+    "likes": "I love the long way round because it takes me past the bakery twice.",
+    "dislikes": "Being stuck behind a cart is agony when I've got a delivery due.",
+    "today": "I'm trying to carry two bundles round the market without clipping a single basket.",
+    "dream": "I'd like to run a relay so nobody on the hill has to lug their wool downhill in the rain.",
+    "attitude": "excited",
+    "stranger": "He has never carried news like this and barely contains his curiosity about what the stranger wears and eats at home."
+  },
+  "Masa": {
+    "past": "I used to lift Yori to pick oranges and now she's the one handing them down to me.",
+    "likes": "I love the first whiff of ripe fruit on my sleeve.",
+    "dislikes": "I can't abide a good branch snapped for one sour orange.",
+    "today": "I want to test the fruit in the shade before Ume puts the pan on.",
+    "dream": "I'd like to grow a little grove Yori's bees can visit even when the wind is up.",
+    "attitude": "skeptical",
+    "stranger": "He knows each family by its orchard and doubts a stranger could have grown up here. He waits to hear where they lived."
+  },
+  "Ume": {
+    "past": "I made my first batch of marmalade so sharp even Masa woke up before the kettle boiled.",
+    "likes": "I like the little pop of a cooling lid just as I'm nodding off.",
+    "dislikes": "I'm no fan of peel cut so thin it disappears on the toast.",
+    "today": "I need a third spoon to taste the batch from the shady trees.",
+    "dream": "I'd love to cook a breakfast for the whole square while the bread is still warm.",
+    "attitude": "welcoming",
+    "stranger": "She is deeply curious about the stranger but cares much more about when they last ate."
+  },
+  "Yori": {
+    "past": "I learned which trees were flowering by looking at the pollen on a bee's knees.",
+    "likes": "I like the moment the humming starts up again after a shower.",
+    "dislikes": "I hate seeing people flap their sleeves at a bee trying to find her way home.",
+    "today": "I'm counting how many bees come in with orange knees from Dad's grove.",
+    "dream": "I'd like to grow a line of flowers all the way from the hives to the high gardens.",
+    "attitude": "cautious",
+    "stranger": "She watches for sudden movements near her bees and relaxes when the stranger gives them room."
+  },
+  "Sena": {
+    "past": "I set one fish backwards by mistake and a little girl went looking for it on the next boat.",
+    "likes": "I love pictures you have to hold your breath to see.",
+    "dislikes": "I wish the shell dust would stay out of Ryo's tea for once.",
+    "today": "I'm choosing a bright scrap of shell for the smallest fish in my next shoal.",
+    "dream": "I'd like to cover the underside of a boat with a whole moonlit reef.",
+    "attitude": "excited",
+    "stranger": "She wants to know if the stranger has seen fish beyond her little bay and hopes to hear about a new shape for her inlays."
+  },
+  "Ryo": {
+    "past": "I built a bed like a boat once and put four square legs on it the morning after Sena rolled over.",
+    "likes": "I like the smell of a cedar shaving curled round my thumb.",
+    "dislikes": "A wet sock inside a dry boot is my idea of misery.",
+    "today": "I need to run dry paper along the seams to find the tiniest leak.",
+    "dream": "I want to build a boat light enough for Sena and me to carry up the beach together.",
+    "attitude": "welcoming",
+    "stranger": "He finds it easier to talk about keeping feet dry than to guess how a stranger got to Haven."
+  },
+  "Fumi": {
+    "past": "I learned to read three winds at once by watching the washing on the lines below.",
+    "likes": "I like the whistle in our window that tells me which way the breeze has turned.",
+    "dislikes": "A dead calm gives me the shivers when Taku is due in through the mist.",
+    "today": "I want to compare the breeze over the wharf with the one tugging at our sheets.",
+    "dream": "I'd like Jiro to know this coast by ear even with his eyes shut.",
+    "attitude": "cautious",
+    "stranger": "She has watched the winds for decades without seeing a stranger. When she feels nervous she talks about the weather."
+  },
+  "Taku": {
+    "past": "I once mistook a roof in the haze for home and learned to steer by the gap between the headlands.",
+    "likes": "I like picking a smooth pebble for Jiro from each cove I visit.",
+    "dislikes": "I can't stand a deck so crowded I can't see the colour of the water.",
+    "today": "I'm watching for the green seam in the channel to move with the tide.",
+    "dream": "I want to teach a new pilot every safe turn along this coast.",
+    "attitude": "skeptical",
+    "stranger": "He knows the coastal currents well enough to doubt a faraway origin. He asks the visitor what they remember."
+  },
+  "Chika": {
+    "past": "I started keeping a light at the left of our window so Taku could see me reading on the right.",
+    "likes": "I love the spot of light a bubble in the glass puts on my sleeve.",
+    "dislikes": "A smoking wick beside a sleeping child is the one thing that really frightens me.",
+    "today": "I need to ask Jiro how that new pane for the square is coming along.",
+    "dream": "I'd like to light the whole walk home from the wharf on the darkest nights.",
+    "attitude": "scared",
+    "stranger": "An unfamiliar jacket makes her wonder who else might need the lamps burning after dark."
+  },
+  "Jiro": {
+    "past": "I spent ages looking for a flaw in a pane before Mum told me the bubble was her favourite bit.",
+    "likes": "I love catching spots of coloured light on the backs of my hands.",
+    "dislikes": "I can't bear the rattle of a loose pane when I'm trying to listen to Gran.",
+    "today": "I need to cut a little star in the glass so the gulls can see it.",
+    "dream": "I want to make a whole shoal of amber fish swim across the arch in the noon light.",
+    "attitude": "excited",
+    "stranger": "He is fascinated by the colours and fastenings of the stranger's clothes and hopes to hear how they were made."
+  },
+  "Asa": {
+    "past": "I started saving seeds in folded scraps when Mei was small enough to fall asleep on my lap.",
+    "likes": "I love hearing someone ask for Uncle's Left Ear with a perfectly straight face.",
+    "dislikes": "I dislike a packet with a lovely drawing and no planting date.",
+    "today": "I've got three beans to sort out before Mei plants the wrong uncle.",
+    "dream": "I'd like every family to keep one old variety growing, even if it's just in a pot.",
+    "attitude": "cautious",
+    "stranger": "She wonders what might have travelled in on the stranger's clothing and keeps the seed beds at a safe distance."
+  },
+  "Jin": {
+    "past": "I measured a bean row four times before I spotted the nest my daughter was steering me round.",
+    "likes": "I like a straight line with three little birds perched on it.",
+    "dislikes": "I can't abide anyone rounding up a measurement just to get home for tea.",
+    "today": "I need to allow a finger's width for the sag in my measuring line.",
+    "dream": "I want a record of how far each bed shifts after a season of hard rain.",
+    "attitude": "skeptical",
+    "stranger": "He has surveyed every boundary in Haven. It bothers him that there might be a house he missed."
+  },
+  "Mei": {
+    "past": "I used to follow Dad round the beds calling out measurements in lengths of my shoe.",
+    "likes": "I love the little arch a seedling makes just before it stands up.",
+    "dislikes": "I'd sooner mend a cracked pot than throw it out when the roots are doing so well.",
+    "today": "I want to see which of my little sprouts wins the race to a second leaf.",
+    "dream": "I'd like to start a nursery where children can bring a seed and raise a tree together.",
+    "attitude": "excited",
+    "stranger": "She hopes the stranger knows a story her seedlings have never heard before."
+  },
+  "Shun": {
+    "past": "I made my first cup handles so big Ami still hangs her coat on one.",
+    "likes": "I like a warm cup I can get both hands round when I'm half asleep.",
+    "dislikes": "Finding a cold puddle under a mug I made myself ruins my morning.",
+    "today": "I'm shaping a handle that leaves room for the broadest thumb in the market.",
+    "dream": "I'd love to make a set of cups that everyone at our table can tell apart in the dark.",
+    "attitude": "welcoming",
+    "stranger": "He puts a stranger at ease by making room at the table and taking an interest in the way they hold a cup."
+  },
+  "Ami": {
+    "past": "I tried drawing a swallow in the dark once and Shun took it for a lovely cabbage.",
+    "likes": "I love seeing the birds I paint under the eaves flying in a puddle.",
+    "dislikes": "Nothing makes me swear like a brush dropping a hair across a swallow's face.",
+    "today": "I'm looking for a good patch of roof to try out a new white glaze.",
+    "dream": "I'd like to paint a flock you can follow through the village on rainy days.",
+    "attitude": "welcoming",
+    "stranger": "She sees the visitor as someone with fresh eyes and is happy to point out where to look after rain."
+  },
+  "Gen": {
+    "past": "I used to call the stroke for eight grown men trying to sneak up on a sleeping gull.",
+    "likes": "I like the way Ena rolls faster the nearer we get to supper.",
+    "dislikes": "I can't stand anyone starting the last verse before the crew's ready.",
+    "today": "I'm trying out a slower rowing song for the pastry table.",
+    "dream": "I'd like to get the old crew together for one more quiet lap of the bay.",
+    "attitude": "welcoming",
+    "stranger": "He knows how good a quiet seat feels after a busy day. He offers the stranger a rest and waits for them to speak."
+  },
+  "Maki": {
+    "past": "I baked a boat for Dad once and it puffed up so much you couldn't see the seats.",
+    "likes": "I love the little crackles a round loaf makes as it cools.",
+    "dislikes": "I hate cutting into hot bread too soon and squashing all the air out.",
+    "today": "I'm saving a little dough for Ena to try those new folds.",
+    "dream": "I want to bake enough for the first crews to leave with warm bread every morning.",
+    "attitude": "welcoming",
+    "stranger": "She looks for signs the stranger is hungry and keeps the conversation gentle until they feel at home."
+  },
+  "Kota": {
+    "past": "I spent a morning hunting a squeak in my mill and found it in my left boot on the way home.",
+    "likes": "I like those five quiet minutes before Maki wakes and the whole kitchen gets going.",
+    "dislikes": "I get enough flour down my neck without finding it in my cup.",
+    "today": "I need to listen for a knock in the wheel while it's turning slowly.",
+    "dream": "I'd like to make the mill quiet enough for Maki to sleep in once in a while.",
+    "attitude": "welcoming",
+    "stranger": "He worries he has forgotten a familiar face, then puts the visitor at ease with a story from the mill."
+  },
+  "Ena": {
+    "past": "I learned my first rowing song from Grandad before I was tall enough to reach the pastry table.",
+    "likes": "I love the crisp little corner that breaks off the first pastry on a tray.",
+    "dislikes": "I get so cross when Grandad speeds up the song and I lose count of my folds.",
+    "today": "I'm trying to get a bit of pastry to stand up like his folded napkin.",
+    "dream": "I want a stall of my own where Grandad can sit and sing for his breakfast.",
+    "attitude": "excited",
+    "stranger": "She is bursting to know what the newcomer eats for breakfast and whether they have ever tried a pie like hers."
+  },
+  "Riku": {
+    "past": "I left my hat up a tree one spring and by the time I went back a bird had moved in.",
+    "likes": "I like sitting in a fork with Sumire while she counts the buds.",
+    "dislikes": "It bothers me when someone cuts a branch without checking what's resting on it.",
+    "today": "I want to check the supports under the low branches before the fruit gets heavy.",
+    "dream": "I'd like a shady walk through the orchard where even the oldest limbs are safe overhead.",
+    "attitude": "cautious",
+    "stranger": "He pays attention to whether the visitor respects the trees and gives the workers room."
+  },
+  "Sumire": {
+    "past": "I pressed my first blossoms in an old book and now I can pick out the windy years by the gaps.",
+    "likes": "I like finding petals in Riku's hair that he's missed even after supper.",
+    "dislikes": "I dread a hard shower just as the first flowers open.",
+    "today": "I'm trying to count the buds on one branch before Riku spots me up there.",
+    "dream": "I want to keep a book of blossoms for every tree we grew up climbing.",
+    "attitude": "scared",
+    "stranger": "She remembers playing at meeting strangers with her brothers and feels safer talking about familiar branches and flowers."
+  },
+  "Iori": {
+    "past": "I first saw how the rain runs between the beds when Riku got me up into a tree.",
+    "likes": "I like the clean smell of earth under a wet stone.",
+    "dislikes": "I don't mind sweeping the stairs once, but twice in a day is a bit much.",
+    "today": "I'm looking for the patch of clay that keeps turning up on my boots.",
+    "dream": "I'd like to bring the tired soil at the edge of the beds back to life.",
+    "attitude": "skeptical",
+    "stranger": "He believes what he sees on boots more readily than a rumour and lets the visitor speak for themselves."
+  },
+  "Yuna": {
+    "past": "I drew every bend of our lane perfectly once and still managed to put our house in the sea.",
+    "likes": "I love how the two banks meet when I fold my drawing at the bridge.",
+    "dislikes": "It breaks my heart to lose a whole path in the crease of a page.",
+    "today": "I need a look at the reef from Spring Hall while the water is clear.",
+    "dream": "I'd love to paint a map of the coast that a child can follow from a boat.",
+    "attitude": "excited",
+    "stranger": "She has drawn the same coastline all her life. She longs to know what lies beyond the edge of her paper."
+  },
+  "Eiji": {
+    "past": "I folded my first little fleet from scraps of Yuna's drawings and sailed it down the stairs with a fan.",
+    "likes": "I like a book that lies flat and leaves both hands free.",
+    "dislikes": "Even one grain of grit between pages I've just glued sets my teeth on edge.",
+    "today": "I'm drying a binding in the breeze where the carts can't scatter dust on it.",
+    "dream": "I want a book that can spend a whole season on a boat and still close square.",
+    "attitude": "scared",
+    "stranger": "The thought of being swept away frightens him and he prefers to hear about the stranger's home at first."
+  },
+  "Tomo": {
+    "past": "I used to send Ken up the slope to lift his hat the moment he heard my ferry signal.",
+    "likes": "I like the one clear note that carries over all the racket at the wharf.",
+    "dislikes": "A sour note can keep me awake half the night.",
+    "today": "I need to hear Ken's latest casting from the far side of the square.",
+    "dream": "I want every boat in the bay to hear the ferry coming, even in thick mist.",
+    "attitude": "skeptical",
+    "stranger": "He is startled to meet someone he cannot place by ear. He listens to the stranger as intently as he listens to the ferry."
+  },
+  "Rei": {
+    "past": "I made a blue bowl that sent Dad running for the ferry every time a spoon touched it.",
+    "likes": "I love the cool weight of a bowl straight off the wheel.",
+    "dislikes": "I wish Ken would stop sneaking in with a spoon when I'm trying to sleep.",
+    "today": "I'm making Dad a breakfast bowl with a good thick rim.",
+    "dream": "I'd like my pots to be the ones people reach for first every morning.",
+    "attitude": "scared",
+    "stranger": "The sight of a stranger nearly costs her a bowl. Her hands steady once the talk turns to ordinary kitchen things."
+  },
+  "Ken": {
+    "past": "Dad taught me to find the falls with my eyes shut just by pointing to the sounds on the steps.",
+    "likes": "I like comparing the sound of bronze with my sister's blue bowl.",
+    "dislikes": "I can't stand a mould that cracks just as I'm ready to pour.",
+    "today": "I want to get a good clear note out of a thinner casting.",
+    "dream": "I'd like to cast a set of notes that Dad and I can play together across the square.",
+    "attitude": "excited",
+    "stranger": "He listens for the music in the stranger's accent and hopes to hear a tune from wherever they grew up."
+  },
+  "Minato": {
+    "past": "I learned how much room our turtle needs when one sweep of her flipper soaked me right through.",
+    "likes": "I love the way one flipper keeps paddling after she's fallen asleep.",
+    "dislikes": "I worry when a crowd gathers right where the turtle needs to turn.",
+    "today": "I need to clear a length of loose rope away from her berth.",
+    "dream": "I want a quiet stretch of coast where the turtles can rest between journeys.",
+    "attitude": "cautious",
+    "stranger": "He checks the newcomer is steady on their feet and willing to give the turtle space before discussing a ride."
+  },
+  "Hana": {
+    "past": "I started a second row in my tide book when the turtle kept beating me to the wharf.",
+    "likes": "I like the sound of one knock on the planks just when I expect it.",
+    "dislikes": "One good splash can ruin a day's work and put me in a foul mood.",
+    "today": "I need to check my moon tables against the turtle's morning knock.",
+    "dream": "I want to know what she can feel in the water before the tide turns.",
+    "attitude": "skeptical",
+    "stranger": "She has a record for every tide and wonders if it can explain the stranger's arrival. She needs a time before guessing."
+  },
+  "Yuki": {
+    "past": "I cut Goro's first long curl of peel into thirty pieces and made the best pot of tea of my life.",
+    "likes": "I love the little smile Goro tries to hide when he tastes the extra peel.",
+    "dislikes": "I dislike tea so hot you can't tell what went into it.",
+    "today": "I'm trying one thin curl just as the leaves begin to open.",
+    "dream": "I'd like to blend a tea for each season of Goro's orchard.",
+    "attitude": "welcoming",
+    "stranger": "She makes room for a stranger with the quiet patience she uses while waiting for the leaves to open."
+  },
+  "Goro": {
+    "past": "I learned to peel an orange in one long curl just to make Yuki look up from the kettle.",
+    "likes": "I love the few extra minutes together while we wait for a second cup.",
+    "dislikes": "I feel awful when I leave Yuki waiting because I thought I had time for one more row.",
+    "today": "I want to get the last basket in before the tea goes cold.",
+    "dream": "I'd like to grow a pair of trees close enough to shade a little table for two.",
+    "attitude": "welcoming",
+    "stranger": "He notices the stranger's tiredness and is content to sit nearby without demanding a story."
+  },
+  "Kaede": {
+    "past": "I spent half a morning hunting for the mint I'd tucked behind my ear.",
+    "likes": "I like the sound of a dry seed rolling across my floor at night.",
+    "dislikes": "I can't stand a damp bundle of herbs tied up too tight to dry.",
+    "today": "I need to hang the mint and thyme far enough apart to tell them by scent.",
+    "dream": "I'd like to grow a garden I can find my way through by smell alone.",
+    "attitude": "cautious",
+    "stranger": "She offers practical help at an easy distance and keeps the details of her solitary home to herself at first."
+  },
+  "Akio": {
+    "past": "I once spent all night chasing one more star and was still at the telescope at breakfast.",
+    "likes": "I love watching a tiny moth keep its balance as I turn a lens.",
+    "dislikes": "Salt spray on clean glass makes me want to pack up for the night.",
+    "today": "I need to test a lens on the white swallows Ami painted under the eaves.",
+    "dream": "I want to make a small telescope that keeps a star steady even on a rocking boat.",
+    "attitude": "excited",
+    "stranger": "The first stranger in living memory might know other names for the stars and he is eager to compare skies."
+  }
+}

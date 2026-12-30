@@ -1,0 +1,12 @@
+# Keep source portable. Explicit binary rules also protect artist exports.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp3 binary
+*.mp4 binary
+*.webm binary
+*.glb binary
+*.woff2 binary
+*.flac binary
+*.vtt binary

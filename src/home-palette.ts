@@ -1,0 +1,8 @@
+// Four cuts of the same tide tree. The high shoulders, glazing and crest
+// take their shape from a navigator, a beacon, a seed or a folded sail.
+export const houses=[
+ {name:'Soundings',oak:0x9c522f,dark:0x542a28,pale:0xe89b51,wall:0xffdfad,rail:0x267260,deep:0x153e3e,lining:0xd54b33,opal:0x73e0d1,shade:0x4c9ca6,sky:0x75cdda,clay:0xca7642},
+ {name:'Lamproom',oak:0x85432e,dark:0x402533,pale:0xcf8554,wall:0xe7d7bc,rail:0x354c7b,deep:0x172846,lining:0xd66c39,opal:0x95def6,shade:0x4c77a4,sky:0x74b2ef,clay:0xb87251},
+ {name:'Seedlight',oak:0xb97245,dark:0x563930,pale:0xf9b75f,wall:0xffe7b7,rail:0x439274,deep:0x17514a,lining:0xe67861,opal:0xc1ee8b,shade:0x559b89,sky:0x9ae4c2,clay:0xd99052},
+ {name:'Loft',oak:0x995734,dark:0x512c29,pale:0xdba965,wall:0xffdaad,rail:0xa24332,deep:0x53212b,lining:0x35807e,opal:0xffc476,shade:0x7d92ac,sky:0xaac9f4,clay:0xbe7c50},
+]
