@@ -270,7 +270,7 @@ function answer(parent:T.Group,value:string,lines:string[],index:number,w:number
 
 function conversation(parent:T.Group,s:Speech,ctx:CanvasRenderingContext2D,l:Layout){
   const {stack,width,height,scale,bottom}=l
-  const choices=s.choices.length?s.choices:['Continue']
+  const choices=s.choices.length?s.choices:['계속']
   const n=choices.length
   const skinny=height<747
   const compact=stack&&height<1070

@@ -360,7 +360,7 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
     freshKeys.clear()
     speaker.textContent=name
     answers.replaceChildren()
-    buttons=(choices.length?choices:['Continue']).map((label,i)=>{
+    buttons=(choices.length?choices:['계속']).map((label,i)=>{
       const button=document.createElement('button')
       button.type='button'
       button.setAttribute('aria-keyshortcuts',String(i+1))

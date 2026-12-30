@@ -20,10 +20,10 @@ function adjacent(steps:number[],v:number,d:number){
   return steps.find(x=>x>v)??steps[steps.length-1]
 }
 const reading=(p:CameraSettings)=>[
-  p.focusDistance?p.focusDistance+' m':p.autofocus?'Auto':'Locked',
+  p.focusDistance?p.focusDistance+' m':p.autofocus?'자동':'고정',
   'f/'+p.aperture,signed(p.exposure)+' EV',round(p.sharpness*100)+'%'
 ]
-const names=['Focus','Aperture','Exposure','Sharpness','Reset','Back']
+const names=['초점','조리개','노출','선명도','되돌리기','뒤로']
 const focus=0,aperture=1,exposure=2,sharpness=3,reset=4,backRow=5
 const marks=(p:CameraSettings)=>[p.focusDistance?distanceMark(p.focusDistance):-1,
   apertureMark(p.aperture),.5+p.exposure*.5,p.sharpness]
