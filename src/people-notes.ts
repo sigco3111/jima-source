@@ -2,6 +2,7 @@ import {firstNeighbor,havenNames} from './haven-cast.ts'
 import people from './haven-folk.json' with {type:'json'}
 import {entry,folkHomes} from './folk-plan.ts'
 import {homeSites} from './home-sites.ts'
+import {jobLabel} from './folk-jobs.ts'
 import {EXPANSE} from './map.ts'
 import type {Mark,Place} from './village-chart.ts'
 
@@ -87,7 +88,7 @@ export function peopleNotes(met:readonly number[]){
   return ids.map(id=>{
     const name=havenNames[id],folk=people[id-firstNeighbor]
     const place=folk?{
-      job:folk.job[0].toUpperCase()+folk.job.slice(1),home:address(folk.home),mark:'bank' as const
+      job:jobLabel(folk.job),home:address(folk.home),mark:'bank' as const
     }:local[name]
     const housemates=folk?ids.filter(i=>i!==id&&people[i-firstNeighbor]?.home===folk.home):[]
     return {id,name,...place,note:notes[name],housemates}

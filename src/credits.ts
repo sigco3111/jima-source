@@ -1,5 +1,6 @@
 import {islandNames} from './recipe.ts'
 import neighbors from './haven-folk.json' with {type:'json'}
+import {jobLabel} from './folk-jobs.ts'
 
 // The splash is removed after boot. Keep only its artwork, using the
 // vector shoreline in editions without the painted night sky.
@@ -16,8 +17,8 @@ const {mark,beach,horizon}=artwork()
 function roles(names:readonly string[],jobs:string[]){
   return '<dl>'+names.map((name,i)=>`<div><dt>${jobs[i]}</dt><dd>${name}</dd></div>`).join('')+'</dl>'
 }
-const cast=roles(islandNames,['Momo’s pilot','Watchkeeper','유리온실지기','Sailmaker'])
-const village=roles(neighbors.map(p=>p.name),neighbors.map(p=>p.job))
+const cast=roles(islandNames,['모모의 키잡이','등대지기','유리온실지기','돛장이'])
+const village=roles(neighbors.map(p=>p.name),neighbors.map(p=>jobLabel(p.job)))
 
 const credits=`
   <header>
@@ -30,7 +31,7 @@ const credits=`
   <h2>출연</h2>
   <p>사진사</p><em>당신이 연기한 사람</em>
   ${cast}
-  <p>Yui</p><em>유리 속의 이름</em>
+  <p>유이</p><em>유리 속의 이름</em>
   <h2>헤이븐 사람들</h2>
   ${village}
   <h2>섬의 동료들</h2>
@@ -123,7 +124,7 @@ export function filmCredits(root:ShadowRoot,label:HTMLElement){
   function state(run:boolean){
     playing=run
     if(!run)roll.style.transform=''
-    label.textContent=run?'Pause':position>=limit()-.5?'Replay':'Play'
+    label.textContent=run?'멈춤':position>=limit()-.5?'다시 보기':'재생'
   }
   function open(still:boolean){
     stage.hidden=false
