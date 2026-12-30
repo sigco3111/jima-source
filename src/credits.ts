@@ -22,7 +22,7 @@ const village=roles(neighbors.map(p=>p.name),neighbors.map(p=>jobLabel(p.job)))
 
 const credits=`
   <header>
-    <h1 aria-label="Jima">JIMA</h1>
+    <h1 aria-label="지마">JIMA</h1>
     <h2>만든 사람</h2>
     <strong>itchson</strong>
     <em>@itchson on X</em>

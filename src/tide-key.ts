@@ -63,7 +63,7 @@ export function keyTrail(tell:(text:string)=>void,chimed:()=>boolean=()=>false){
         '헤이븐 부두에서 거북이에 올라라. 금빛 벌레 쪽으로 똑바로 나가면 거북이가 도토리 열쇠를 찾아 잠수한다.':
         nightClue()+' 헤이븐 부두에서 거북이를 타고 똑바로 나가라. 금빛 벌레를 찾아라.'}
     if(phase==='seeking'||phase==='key'||phase==='unlocked')return {
-      x:sunfoldBear.x,z:sunfoldBear.z,label:'Latchback',
+      x:sunfoldBear.x,z:sunfoldBear.z,label:'래치백',
       note:phase==='key'?carry:phase==='unlocked'?'장이 열려 있다. 문이 닫혀 있으면 열고, 안으로 손을 넣어 옥잎을 꺼내라.':
         '해살골의 말리는 창고 옆 큰 나무 곰을 찾아라. 배에 있는 자물쇠를 살펴라.'}
   }

@@ -24,17 +24,17 @@ export function bearing(from:Reading,to:Spot){
 export function visits(read:Reading):Visit[]{
   return [
     {id:'trail',...read.goal},
-    {id:'bear',x:read.bear.x,z:read.bear.z,label:'Latchback',
+    {id:'bear',x:read.bear.x,z:read.bear.z,label:'래치백',
       note:'곰 옆면의 걸쇠를 찾아. 소금 갈대 두 개를 가져가면 땋은 머리를 누를 수 있어.'},
-    {id:'kiln',x:CINDERBACK.x,z:CINDERBACK.z,label:'Cinderback',
+    {id:'kiln',x:CINDERBACK.x,z:CINDERBACK.z,label:'신더백',
       note:'루마 큰길 북쪽의 가마 마당을 찾아. 놋쇠 쟁반이 길을 향해 있어.'},
     {id:'archive',...glassDoor,label:'유리 기록관',
       note:'루마 중심에서 북쪽 길로 높은 고개를 넘어 유리 눈금판까지 가.'},
-    {id:'tree',x:178,z:35.5,label:'Crownleaf',
+    {id:'tree',x:178,z:35.5,label:'왕관잎',
       note:'루마 남쪽 과수원 길로 가. 첫 잎을 깨우고 나선을 따라 줄기를 올라가.'},
     {id:'moth',x:EXPANSE+32.65,z:-46.45+1.613,label:'방추나방',
       note:'헤이븐 언덕 위에서 우물에서 북쪽으로 돌아. 섬유밭 사이 길이 베틀로 이어져.'},
-    {id:'momo',x:read.momo.x,z:read.momo.z,label:'Momo',
+    {id:'momo',x:read.momo.x,z:read.momo.z,label:'모모',
       note:'등껍질 위 붉은 깃발을 찾아. 선실 계단은 반대쪽에 있어.'}
   ]
 }

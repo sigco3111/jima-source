@@ -161,9 +161,9 @@ class Pillow {
     const fabric=new T.MeshLambertMaterial({vertexColors:true,map:embroidery(p)})
     fabric.name='paint'
     this.mesh=new T.Mesh(g,fabric)
-    this.mesh.name=p.name+' cushion'
+    this.mesh.name=p.name+' 방석'
     this.mesh.receiveShadow=true
-    this.anchor.name='누르세요: '+p.name.toLowerCase()+' cushion'
+    this.anchor.name='누르기: '+p.name+' 방석'
     parent.add(this.mesh,this.anchor)
     const origin=new T.Vector3(),ray=new T.Vector3(),inverse=new T.Matrix4()
     w.addAction({

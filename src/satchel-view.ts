@@ -81,12 +81,12 @@ export function satchelView(bag: Satchel, hooks: SatchelHooks) {
         <strong>${bag.count(item)}</strong>${icon('arrow')}
       </button>`).join('')}
     </div>
-    ${hooks.onCall && hooks.met?.() ? button('call',icon('bell') + 'Call Latchback') : ''}`
+    ${hooks.onCall && hooks.met?.() ? button('call',icon('bell') + '래치백 부르기') : ''}`
   }
 
   function arrow(item:Item, from:Store) {
     const available = bag.count(item, from)
-    const label = from === 'chest' ? 'Take ' + itemName[item] + ' 주머니에 넣기' : 'Store ' + itemName[item] + ' 궤 안에'
+    const label = from === 'chest' ? itemName[item] + ' 꺼내 주머니에 넣기' : itemName[item] + ' 상자에 넣기'
     return `<button class="transfer ${from}" data-key="${from}-${item}" aria-label="${label}" title="${label}"
       ${available ? '' : 'aria-disabled="true" tabindex="-1"'}>${icon('arrow')}</button>`
   }

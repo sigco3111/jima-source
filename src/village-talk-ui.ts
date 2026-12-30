@@ -89,7 +89,7 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
     transcribing=working
     mic.setAttribute('aria-pressed',String(active))
     mic.title=active?'멈추고 고치기':working?'받아쓰기 취소':'말하기 · 3초 조용하면 보내요. 다시 누르면 고칠 수 있어요.'
-    mic.setAttribute('aria-label',active?'멈추고 고치기':working?'받아쓰기 취소':'Speak a reply')
+    mic.setAttribute('aria-label',active?'멈추고 고치기':working?'받아쓰기 취소':'답을 말하기')
     ready()
   }
   micState(false,false)
@@ -176,7 +176,7 @@ export function villageTalkUI(send:(message:string)=>void,close:()=>void,onVoice
   function expand(expanded:boolean,moveFocus=true){
     form.hidden=!expanded
     fold.setAttribute('aria-expanded',String(expanded))
-    fold.title=expanded?'대화 접기':'Write a reply'
+    fold.title=expanded?'대화 접기':'답 쓰기'
     fold.setAttribute('aria-label',fold.title)
     frame.classList.toggle('folded',!expanded)
     if(!host.hidden)overflow()

@@ -29,7 +29,7 @@ export function latchback(w:World,bounds:Boundaries,options:Options){
   w.root.add(model)
   const shade=contact(model,w.ground)
   const anchor=at(pivot,[0,0,.51]),cue=V()
-  anchor.name='Latchback'
+  anchor.name='래치백'
   const disc={x,z,r:1.125}
   // Leave room to open the door without cutting through a stationary
   // visitor. The two offset arcs keep the sides and rear approachable.

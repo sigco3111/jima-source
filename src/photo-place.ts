@@ -14,7 +14,7 @@ const homes=['조개 작업실','Beacon','Glasshouse','돛 작업실']
 export function photoPlace(x:number,z:number,afloat:boolean):string{
   if(!Number.isFinite(x)||!Number.isFinite(z))return 'Jima'
   const near=(a:number,b:number,r:number)=>Math.hypot(x-a,z-b)<=r
-  if(afloat)return near(wharf.mooring.x,wharf.mooring.z,3)?'Haven Wharf':'Open Water'
+  if(afloat)return near(wharf.mooring.x,wharf.mooring.z,3)?'헤이븐 부두':'먼 바다'
   if(z>=wharf.start&&z<=wharf.end&&Math.abs(x-wharf.x)<=wharf.half)return 'Haven Wharf'
   if(near(POOL.x,POOL.z,7))return 'Tide Pool'
   // The last two field terraces sit inside the north bank terrain mask.

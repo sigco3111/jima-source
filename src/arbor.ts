@@ -1513,7 +1513,7 @@ function chime(a:Tree){
   clapper.name='Bell heart'
   clapper.position.y=-.542
   const anchor=at(pivot,[0,-1.056,0])
-  anchor.name='Ring the flower bell'
+  anchor.name='꽃 종 울리기'
   a.block(mount,.467)
   a.block(base.clone().lerp(mount,.52),.121)
   let focused=false,struck=-100

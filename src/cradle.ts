@@ -604,7 +604,7 @@ export function cradle(w:World,bounds:Boundaries,reduced=()=>false):Update {
     bounds.block(px+cos(yaw)*x+sin(yaw)*z,pz-sin(yaw)*x+cos(yaw)*z,r)
   }
   const anchor=at(root,[0,1.031,.043])
-  anchor.name='Whistle softly'
+  anchor.name='살며시 휘파람 불기'
   const soundAt=V()
   let present=false,age=20,attention=0,look=0,small=false,waiting=false
   let last=-1,young=0,alert=0

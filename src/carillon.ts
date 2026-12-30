@@ -14,9 +14,9 @@ const brass=0xe49a43, gold=0xffca5c, honey=0xb8612d, ivory=0xffefbb
 const jade=0x467c63, teal=0x246761, ember=0xd84430, bark=0x6d382b
 const up=V(0,1,0), front=V(0,0,1)
 const colors=[
-  {name:'WING',glaze:0xfffae3,deep:0x8fb1cf,ink:0x394878,dye:0x888bc1,flare:0xc8eaff},
-  {name:'SUN',glaze:0xffcf4e,deep:0xc9621e,ink:0x983427,dye:0xcf4423,flare:0xffc344},
-  {name:'WAVE',glaze:0x43d8ca,deep:0x176273,ink:0x13516c,dye:0x1a8e88,flare:0x52fcde}
+  {name:'날개',glaze:0xfffae3,deep:0x8fb1cf,ink:0x394878,dye:0x888bc1,flare:0xc8eaff},
+  {name:'해',glaze:0xffcf4e,deep:0xc9621e,ink:0x983427,dye:0xcf4423,flare:0xffc344},
+  {name:'파도',glaze:0x43d8ca,deep:0x176273,ink:0x13516c,dye:0x1a8e88,flare:0x52fcde}
 ]
 const order=[2,0,1]
 type Point2=[number,number]

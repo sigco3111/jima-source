@@ -12,7 +12,7 @@ export function porches(w:World,crew:ReturnType<typeof islanders>,enabled:()=>bo
     const pose=porchLeaves(w,i,root),panel=new PocketDoor()
     const anchor=at(root,[0,1.31,.09]),sight=V(),peg=V()
     let focus=false
-    const label=()=>anchor.name=(panel.latched?'Close ':'Open ')+door.name
+    const label=()=>anchor.name=(panel.latched?'닫기: ':'열기: ')+door.name
     label()
     w.addAction({
       anchor,radius:.65,reach:2.52,focus:f=>{focus=f},

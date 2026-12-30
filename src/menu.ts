@@ -368,18 +368,18 @@ export class Menu{
   }
   private guide(){
     const list=[
-      ['Move   /   Run','W A S D   /   Shift'],
-      ['Look','마우스 또는 방향키'],
-      ['Zoom','Q 길게'],
-      ['Jump','Space'],
-      ['Talk   /   Interact','E'],
-      ['Sound','M'],
-      ['Pause   /   Save','P   또는   Esc'],
-      ['Replay   /   Skip','J   /   K'],
+      ['이동   /   달리기','W A S D   /   Shift'],
+      ['시점','마우스 또는 방향키'],
+      ['확대','Q 길게'],
+      ['점프','Space'],
+      ['대화   /   조작','E'],
+      ['소리','M'],
+      ['일시정지   /   저장','P   또는   Esc'],
+      ['다시 보기   /   건너뛰기','J   /   K'],
       ['모모에게 돌아가기','R']
     ]
-    if(this.hooks.openBook&&this.hooks.openBag)list.splice(5,0,['Journal   /   Satchel','B   /   I'])
-    else if(this.hooks.openBook)list.splice(5,0,['Journal   /   Photo','B   /   C'])
+    if(this.hooks.openBook&&this.hooks.openBag)list.splice(5,0,['일지   /   가방','B   /   I'])
+    else if(this.hooks.openBook)list.splice(5,0,['일지   /   사진','B   /   C'])
     const guide=print(this.body,607,567,c=>{
       c.fillStyle='#113338ee'
       c.strokeStyle='#ffdc88'

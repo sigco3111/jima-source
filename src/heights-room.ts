@@ -227,7 +227,7 @@ export function readingTable(h:Court){
   const hinge=at(h.detail,[0,y+.029,atZ]),page=new Draw()
   leaf(page,1,true)
   mount(hinge,page,'paint','Stitched leaf',false)
-  const state=h.action('heights-atlas','Turn a page',[0,1.101,atZ],'flutter',1.05,.51,2.3,true)
+  const state=h.action('heights-atlas','책장 넘기기',[0,1.101,atZ],'flutter',1.05,.51,2.3,true)
   // Keep the spread open for inspection. This is a table prop, never a
   // story flag. Rewinding the scene restores the morning illustration.
   let last=-Infinity,night=false

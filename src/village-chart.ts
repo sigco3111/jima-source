@@ -75,13 +75,13 @@ export function places(read:JournalReading):Place[]{
   const [approachX,approachZ]=sunfoldTrail.at(-1)!
   return [
     {...read.goal,id:'story',note:storyNote(read)},
-    {id:'momo',x:read.momo.x,z:read.momo.z,label:'Momo',
+    {id:'momo',x:read.momo.x,z:read.momo.z,label:'모모',
       note:'선실 위의 작은 붉은 깃발을 찾아보세요. 계단은 등껍질 뒤쪽에 있어요.'},
     {id:'beach',x:POOL.x,z:POOL.z,label:'물웅덩이',
       note:'백합 사이 얕은 물에서 깨어났어요. 조개 해변에서 서쪽 모래를 따라 바위 사이 물웅덩이로 가세요.'},
     {id:'bridge',x:EXPANSE+ford.x,z:ford.z,label:'돌다리',
       note:'샘이 작업실 사이를 지나 바다로 흘러요. 돌아치를 건너면 시장이에요.'},
-    {id:'hall',...springHall,label:'Spring Hall',
+    {id:'hall',...springHall,label:'봄의 집',
       note:'시장 길을 따라 동쪽으로 가세요. 길은 아치 아래로 이어져요. 왼쪽 계단을 오르면 나뭇가지 위 집들이 있어요.'},
     {id:'wharf',x:pier.x,z:pier.z,label:'거북 부두',
       note:read.turtle?.returning?'거북이가 당신을 부두로 데려다주고 있어요. “항해 계속하기”를 골라 다시 키를 잡으세요.':
@@ -99,7 +99,7 @@ export function places(read:JournalReading):Place[]{
       note:'차 테라스 아래 바다 아몬드 나무를 지나세요. 집들의 나무 계단을 찾아보세요.'},
     {id:'fields',x:approachX,z:approachZ,label:'해살골 밭',
       note:'바람숲에서 모모의 길이 북쪽으로 휘는 곳, 오르막 갈림길로 가세요. 돌아치 아래로 걸어 말리는 마루로 가세요.'},
-    {id:'bear',x:bear.x,z:bear.z,label:'Latchback',
+    {id:'bear',x:bear.x,z:bear.z,label:'래치백',
       note:'해살골의 말리는 마루 옆에서 래치백을 찾으세요. 동그란 배 문에 놋쇠 자물쇠가 있어요.'}
   ]
 }

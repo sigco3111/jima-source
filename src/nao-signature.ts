@@ -1,5 +1,5 @@
 // The ink broadens on each downstroke. The little hibiscus echoes Nao’s hairpin.
-export const naoSignature = `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Nao" viewBox="0 0 240 100">
+export const naoSignature = `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="나오" viewBox="0 0 240 100">
   <g fill="#154c50" stroke="none">
     <path d="M25 38C15 45 5 43 9 35C14 22 41 9 53 18C65 27 59 59 69 68
       C74 49 89 14 103 8C107 6 111 7 110 10C108 14 104 12 101 15
